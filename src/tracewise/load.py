@@ -191,7 +191,7 @@ def load(xes_path: Path, out_dir: Path, verify: bool = True, keep=None) -> dict:
 
 def sample_parquet(full_dir: Path, out_dir: Path, prefixes: tuple[str, ...] = ("00", "01", "02")) -> dict:
     """Write a deterministic sample of whole purchasing documents: those whose MD5 starts with one of
-    `prefixes` (3 of 256 two-hex-digit prefixes is about 1.2%)."""
+    `prefixes` (3 of 256 two-hex-digit prefixes: 2,883 of 251,734 items, 1.1%)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     con = connect(None)
     pick = "substr(md5(purchasing_document), 1, 2) IN (" + ", ".join(f"'{p}'" for p in prefixes) + ")"

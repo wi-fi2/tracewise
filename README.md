@@ -32,8 +32,10 @@ flowchart LR
 
 ## Try it in a minute (no API key)
 
-A 1.2% sample of the real log (2,883 cases, whole purchase orders, 120 KB of Parquet) ships in the
-repository, and every LLM response used for the results is committed.
+A sample of the real log ships in the repository: whole purchase orders whose purchasing-document
+MD5 starts with one of 3 of the 256 two-hex-digit prefixes (2,883 of 251,734 items, 1.1%; 120 KB of
+Parquet; attribution in [`data/sample/NOTICE`](data/sample/NOTICE)). Every LLM response used for the
+results is committed.
 
 ```bash
 pip install -e .
@@ -55,13 +57,15 @@ On the full log:
 ```bash
 curl -L -o data/BPI_Challenge_2019.xes \
   https://data.4tu.nl/file/35ed7122-966a-484e-a0e1-749b64e3366d/864493d1-3a58-47f6-ad6f-27f95f995828
-tracewise load data/BPI_Challenge_2019.xes          # checks MD5 and SHA-256, writes data/full/ (about 2.5 min)
+tracewise load data/BPI_Challenge_2019.xes          # checks MD5 and SHA-256, writes data/full/ (234 s when measured)
 tracewise value                                      # inputs to docs/value-case.md
 tracewise audit paid_before_gr -n 10                 # flagged cases with full histories, for reading by hand
 GEMINI_API_KEY=... tracewise ask "For vendor vendorID_0778, which case has the most 'Change Price' events?"
 ```
 
-Loading streams the XES file one trace at a time; peak resident memory was 442 MB.
+Loading streams the XES file one trace at a time. Measured with `python scripts/measure_load.py
+data/BPI_Challenge_2019.xes` on an M1 shared with other work: peak resident memory 452 MB, 234 s
+wall time including the checksum ([`results/load_stats.json`](results/load_stats.json)).
 
 ## Results
 
@@ -132,9 +136,9 @@ not reject. The conclusion stays "the tools did not help", not "the tools made i
   out. The tool (and the other mining tools that list example IDs) now says "5 of N case IDs shown".
   The results above were run before that change and are not rescored. **Planned, not done:** re-run
   the PM arm on the held-out split with the labelled tool and report it next to the as-run numbers.
-- **Token cost.** Flat CSV: 438,194 prompt tokens for 48 questions. Text-to-SQL: 328,986 for 48.
-  PM tools: about 725,000 for the 44 that ran (taken from the cache, see below). The tool
-  descriptions make every agent call larger.
+- **Token cost.** Flat CSV: 438,194 prompt tokens for 48 questions. Text-to-SQL: 328,986 for 48
+  (both recorded by the run). PM tools: about 725,301 for the 44 that ran, a cache residual, not a
+  recorded figure (see below). The tool descriptions make every agent call larger.
 
 **Exceptions in the full log** (measured, from `tracewise value`; see the [audit](docs/audit.md) and
 the [value case](docs/value-case.md)):
@@ -156,10 +160,11 @@ Invoice-to-clear time: median 42.1 days, 90th percentile 97.1 days, over 183,269
 ### What did not go to plan
 
 - **Free-tier quotas ended both model runs early.** The evaluation was started on
-  `gemini-3.5-flash-lite`. Its 500-requests-per-day free quota (shared with other work on the same
-  key) ran out after the flat-CSV arm and 8 text-to-SQL questions. Those outputs are kept in
-  [`results/eval/runs/gemini-3.5-flash-lite`](results/eval/runs/gemini-3.5-flash-lite) but are not
-  compared with anything. The whole held-out split was then rerun on `gemini-3.1-flash-lite`, whose
+  `gemini-3.5-flash-lite`. Its free-tier daily request quota (shared with other work on the same
+  key) ran out after the flat-CSV arm and 8 text-to-SQL questions. Those outputs are kept, labelled
+  as a superseded partial run, in
+  [`results/eval/runs/gemini-3.5-flash-lite/superseded-partial-test`](results/eval/runs/gemini-3.5-flash-lite/superseded-partial-test),
+  and are not compared with anything. The whole held-out split was then rerun on `gemini-3.1-flash-lite`, whose
   quota ran out with 4 `paid_before_gr` questions left in the PM-tool arm. Those 4 are left out of
   every arm, which is why the table has 44 questions, not 48, and `paid_before_gr` only 2. To finish
   them when the quota resets: `tracewise eval run --split test --arms pm --retry-errors`, then
@@ -174,8 +179,12 @@ Invoice-to-clear time: median 42.1 days, 90th percentile 97.1 days, over 183,269
   them are in the 44-question set: text-to-SQL 3, PM tools 5) shows that in every one the 10th reply
   was another `sql` call, not a `final_answer`. So the bug could have affected at most those 10, and
   on this run it changed none of them.
-- **The token count for the PM-tool arm** was not written by the run that hit the quota; the figure
-  above is the cache total for that model minus the other two arms' recorded usage.
+- **The token count for the PM-tool arm** was not written by the run that hit the quota. The figure
+  above is a cache residual: all cached responses for the model (1,492,481 prompt tokens) minus the
+  other two arms' recorded usage, leaving 725,301 prompt tokens over 188 cached responses, against
+  186 model calls in the PM outputs. The 2 extra responses are other calls on the same model, so the
+  residual slightly overstates the arm (`python scripts/token_residual.py`,
+  [`pm-usage-residual.json`](results/eval/runs/gemini-3.1-flash-lite/pm-usage-residual.json)).
 - **The dev split** (12 questions, 4 templates) was run on `gemini-3.5-flash-lite` before the quota
   ran out: flat CSV 9/12, text-to-SQL 12/12, PM tools 12/12. It showed no gap between the two agents,
   so prompts and tools were not changed after it, except for a parser fix that let numeric answers
@@ -191,7 +200,8 @@ every event and is dropped.
 
 **Event order and ties.** Timestamps have minute precision and 19,365 cases contain events with
 equal timestamps. Events are ordered by `(timestamp, position in the source file)`; in the file, each
-trace is already in timestamp order (0 inversions). KPI comparisons are strict, so two milestones
+trace is already in timestamp order (0 inversions; both counts in
+[`results/load_stats.json`](results/load_stats.json)). KPI comparisons are strict, so two milestones
 with the same timestamp are never "before" each other. 'Vendor creates invoice' carries a date, not
 a time: it always sits at 23:59 local time, so an invoice dated the same day as its PO is never
 flagged.
@@ -207,7 +217,8 @@ full history of a random sample of flagged cases. The audit changed one definiti
 before goods receipt" flagged 655 cases, but only 2 of the 10 read were payments for undelivered goods
 (most were clearings of cancelled invoices and debit memos). The replacement, `paid_before_gr`,
 requires an uncancelled invoice receipt before the clearing: 97 cases, 10 of 10 genuine on a fresh
-sample. Details in [docs/audit.md](docs/audit.md).
+sample. Details in [docs/audit.md](docs/audit.md); the sampled case IDs, per-case verdicts and the
+log-wide counts are in [`results/audit.json`](results/audit.json) (`python scripts/audit_record.py`).
 
 **Agent.** A LangGraph graph `model → tools → model … → final_answer`. The tools are read-only.
 SQL runs on a read-only DuckDB connection with file access disabled and its configuration locked, and
@@ -289,4 +300,7 @@ pytest -q && ruff check .
 The tests use a hand-written XES fixture and the committed sample; one more test runs on the full
 log when `data/full` exists. CI runs without any API key.
 
-MIT licence. The BPI Challenge 2019 data is CC BY 4.0 (van Dongen, B.F., 2019, 4TU.ResearchData).
+MIT licence for the code. The BPI Challenge 2019 data, including the committed sample, is
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (van Dongen, B.F., 2019, 4TU.ResearchData,
+[doi:10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1](https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1));
+see [`data/sample/NOTICE`](data/sample/NOTICE).

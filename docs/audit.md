@@ -5,7 +5,9 @@ Each flag was checked by reading the full event history of a random sample of fl
 of each case: does the event history show what the flag claims, or is the flag an artefact of the
 definition or the data?
 
-All counts are over the full log (251,734 cases, 1,595,923 events).
+All counts are over the full log (251,734 cases, 1,595,923 events). The samples (case IDs and per-case
+verdicts) and every log-wide count below are in [`results/audit.json`](../results/audit.json), written by
+`python scripts/audit_record.py`.
 
 ## Summary
 

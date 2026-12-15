@@ -1,0 +1,15 @@
+The files in this directory (cases.parquet, events.parquet) are a subset of:
+
+  BPI Challenge 2019 event log
+  van Dongen, B.F. (Boudewijn) (2019). Dataset BPI Challenge 2019. 4TU.ResearchData.
+  https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1
+
+licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Changes made: the XES log was converted to two tables (one row per purchase order item, one row per
+event); the 'User' event attribute, which equals 'org:resource' on every event, was dropped; only the
+purchase order items whose purchasing document's MD5 starts with 00, 01 or 02 (3 of 256 prefixes;
+2,883 of 251,734 items, 1.1%) are included. See src/tracewise/load.py (load, sample_parquet).
+
+The tracewise code is MIT-licensed (see LICENSE); this licence does not cover the data.

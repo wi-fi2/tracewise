@@ -90,7 +90,7 @@ def fixture_db(tmp_path_factory) -> Path:
 
 @pytest.fixture(scope="session")
 def sample_db(tmp_path_factory) -> Path:
-    """The committed 1.2% sample of the real log, rebuilt into a temporary DuckDB file."""
+    """The committed sample of the real log (3/256 purchase-document prefixes, 1.1% of items), rebuilt into a temporary DuckDB file."""
     d = tmp_path_factory.mktemp("sample")
     for name in ("cases.parquet", "events.parquet"):
         (d / name).write_bytes((SAMPLE / name).read_bytes())

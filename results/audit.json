@@ -1,0 +1,315 @@
+{
+ "seed": "7",
+ "sample_order": "md5(case_id || '7')",
+ "samples": {
+  "invoice_before_po": {
+   "n_read": 10,
+   "n_genuine": 10,
+   "cases": [
+    {
+     "case_id": "4508076247_00020",
+     "genuine": true,
+     "invoice_date": "2018-11-27",
+     "po_created": "2018-12-17 13:09:00",
+     "days_before": 20,
+     "verdict": "vendor invoice dated before the PO item"
+    },
+    {
+     "case_id": "4507001069_00370",
+     "genuine": true,
+     "invoice_date": "2018-01-15",
+     "po_created": "2018-01-17 14:20:00",
+     "days_before": 2,
+     "verdict": "vendor invoice dated before the PO item"
+    },
+    {
+     "case_id": "4507076090_00010",
+     "genuine": true,
+     "invoice_date": "2018-03-08",
+     "po_created": "2018-04-04 12:58:00",
+     "days_before": 27,
+     "verdict": "vendor invoice dated before the PO item"
+    },
+    {
+     "case_id": "4507032119_00001",
+     "genuine": true,
+     "invoice_date": "2018-05-25",
+     "po_created": "2018-05-28 14:40:00",
+     "days_before": 3,
+     "verdict": "vendor invoice dated before the PO item"
+    },
+    {
+     "case_id": "4507029759_00140",
+     "genuine": true,
+     "invoice_date": "2018-04-07",
+     "po_created": "2018-05-17 06:55:00",
+     "days_before": 40,
+     "verdict": "vendor invoice dated before the PO item"
+    },
+    {
+     "case_id": "4507022315_00010",
+     "genuine": true,
+     "invoice_date": "2018-03-29",
+     "po_created": "2018-04-11 10:02:00",
+     "days_before": 13,
+     "verdict": "vendor invoice dated before the PO item"
+    },
+    {
+     "case_id": "4507001695_00010",
+     "genuine": true,
+     "invoice_date": "2017-05-09",
+     "po_created": "2018-01-09 10:31:00",
+     "days_before": 245,
+     "verdict": "vendor invoice dated before the PO item; invoice date over 6 months earlier, likely a wrong or reused date"
+    },
+    {
+     "case_id": "4507006297_00001",
+     "genuine": true,
+     "invoice_date": "2018-01-26",
+     "po_created": "2018-01-30 10:42:00",
+     "days_before": 4,
+     "verdict": "vendor invoice dated before the PO item"
+    },
+    {
+     "case_id": "4507014945_00010",
+     "genuine": true,
+     "invoice_date": "2018-03-05",
+     "po_created": "2018-03-08 08:34:00",
+     "days_before": 3,
+     "verdict": "vendor invoice dated before the PO item"
+    },
+    {
+     "case_id": "4507029759_00280",
+     "genuine": true,
+     "invoice_date": "2018-04-07",
+     "po_created": "2018-05-17 06:55:00",
+     "days_before": 40,
+     "verdict": "vendor invoice dated before the PO item"
+    }
+   ]
+  },
+  "clear_before_gr (first definition)": {
+   "n_read": 10,
+   "n_genuine": 2,
+   "cases": [
+    {
+     "case_id": "4507015326_00060",
+     "genuine": false,
+     "verdict": "no invoice receipt before the clearing: it settles a reversal (cancelled goods receipt, debit memo, cancelled invoice receipt)"
+    },
+    {
+     "case_id": "4508054646_00260",
+     "genuine": false,
+     "verdict": "invoice receipt cancelled and the cancellation cleared; the real goods receipt, invoice and payment follow in order"
+    },
+    {
+     "case_id": "4507028436_00030",
+     "genuine": true,
+     "verdict": "invoice recorded, payment block removed, invoice cleared before any goods receipt"
+    },
+    {
+     "case_id": "4507036089_00130",
+     "genuine": false,
+     "verdict": "invoice receipt cancelled and the cancellation cleared; the real goods receipt, invoice and payment follow in order"
+    },
+    {
+     "case_id": "4508065840_00010",
+     "genuine": false,
+     "verdict": "no invoice receipt before the clearing: it settles a reversal (cancelled goods receipt, debit memo, cancelled invoice receipt)"
+    },
+    {
+     "case_id": "4507016428_00060",
+     "genuine": false,
+     "verdict": "no invoice receipt before the clearing: it settles a reversal (cancelled goods receipt, debit memo, cancelled invoice receipt)"
+    },
+    {
+     "case_id": "4507012059_00010",
+     "genuine": false,
+     "verdict": "no invoice receipt before the clearing: it settles a reversal (cancelled goods receipt, debit memo, cancelled invoice receipt)"
+    },
+    {
+     "case_id": "4508069747_00010",
+     "genuine": false,
+     "verdict": "no invoice receipt before the clearing: it settles a reversal (cancelled goods receipt, debit memo, cancelled invoice receipt)"
+    },
+    {
+     "case_id": "4508044183_00020",
+     "genuine": true,
+     "verdict": "invoice recorded, payment block removed, invoice cleared before any goods receipt"
+    },
+    {
+     "case_id": "4508057520_00030",
+     "genuine": false,
+     "verdict": "no invoice receipt before the clearing: it settles a reversal (cancelled goods receipt, debit memo, cancelled invoice receipt)"
+    }
+   ]
+  },
+  "paid_before_gr": {
+   "n_read": 10,
+   "n_genuine": 10,
+   "cases": [
+    {
+     "case_id": "4507028436_00030",
+     "genuine": true,
+     "verdict": "invoice recorded, payment block removed by hand, cleared, goods received later"
+    },
+    {
+     "case_id": "4508044183_00020",
+     "genuine": true,
+     "verdict": "invoice recorded, payment block removed by hand, cleared, goods received never"
+    },
+    {
+     "case_id": "4507031277_00010",
+     "genuine": true,
+     "verdict": "invoice recorded, payment block removed by hand, cleared, goods received never; the invoice was cancelled after the payment"
+    },
+    {
+     "case_id": "4508044180_00010",
+     "genuine": true,
+     "verdict": "invoice recorded, payment block removed by hand, cleared, goods received never"
+    },
+    {
+     "case_id": "4508044180_00020",
+     "genuine": true,
+     "verdict": "invoice recorded, payment block removed by hand, cleared, goods received never"
+    },
+    {
+     "case_id": "4508044178_00010",
+     "genuine": true,
+     "verdict": "invoice recorded, payment block removed by hand, cleared, goods received never"
+    },
+    {
+     "case_id": "4507016299_00020",
+     "genuine": true,
+     "verdict": "invoice recorded, payment block removed by hand, cleared, goods received later"
+    },
+    {
+     "case_id": "4508051517_00010",
+     "genuine": true,
+     "verdict": "invoice recorded, payment block removed by hand, cleared, goods received never"
+    },
+    {
+     "case_id": "4508051508_00010",
+     "genuine": true,
+     "verdict": "invoice recorded, payment block removed by hand, cleared, goods received never"
+    },
+    {
+     "case_id": "4508044521_00010",
+     "genuine": true,
+     "verdict": "invoice recorded, payment block removed by hand, cleared, goods received never"
+    }
+   ]
+  },
+  "rework": {
+   "n_read": 6,
+   "n_genuine": 6,
+   "cases": [
+    {
+     "case_id": "4508043815_00020",
+     "genuine": true,
+     "change_price": 1,
+     "change_quantity": 0,
+     "verdict": "a price or quantity change event exists"
+    },
+    {
+     "case_id": "4508056976_00010",
+     "genuine": true,
+     "change_price": 0,
+     "change_quantity": 1,
+     "verdict": "a price or quantity change event exists"
+    },
+    {
+     "case_id": "4508065177_00830",
+     "genuine": true,
+     "change_price": 0,
+     "change_quantity": 1,
+     "verdict": "a price or quantity change event exists"
+    },
+    {
+     "case_id": "4508050395_00010",
+     "genuine": true,
+     "change_price": 0,
+     "change_quantity": 1,
+     "verdict": "a price or quantity change event exists"
+    },
+    {
+     "case_id": "4507034604_00040",
+     "genuine": true,
+     "change_price": 0,
+     "change_quantity": 1,
+     "verdict": "a price or quantity change event exists"
+    },
+    {
+     "case_id": "4507023045_00460",
+     "genuine": true,
+     "change_price": 1,
+     "change_quantity": 1,
+     "verdict": "a price or quantity change event exists"
+    }
+   ]
+  }
+ },
+ "log_wide": {
+  "events": 1595923,
+  "cases": 251734,
+  "invoice_before_po": {
+   "n_cases": 3693,
+   "flagged_by_recorded_invoice_receipt": 0,
+   "vendor_creates_invoice_events": 219919,
+   "vendor_creates_invoice_at_2159_or_2259_utc": 219919,
+   "flagged_by_local_calendar_date": 3693,
+   "n_vendors": 581,
+   "largest_vendor": {
+    "vendor": "vendorID_0550",
+    "n_cases": 1215
+   },
+   "invoice_dated_before_2017": {
+    "n_cases": 72,
+    "by_year": {
+     "1948": 5,
+     "1993": 9,
+     "2001": 9,
+     "2008": 45,
+     "2015": 2,
+     "2016": 2
+    },
+    "po_value_eur": 223761.0
+   },
+   "po_value_eur": 49659054.0,
+   "top5_po_value_eur": 18789852.0
+  },
+  "invoice_before_gr": {
+   "n_cases": 0,
+   "n_in_scope": 15182,
+   "in_scope_with_invoice_receipt": 11128,
+   "invoice_receipt_at_or_before_goods_receipt": 0
+  },
+  "clear_before_gr_first_definition": {
+   "n_cases": 655,
+   "without_invoice_receipt": 376,
+   "with_cancel_invoice_receipt_at_or_before_clearing": 558
+  },
+  "paid_before_gr": {
+   "n_cases": 97,
+   "po_value_eur": 178261.0,
+   "item_categories": {
+    "3-way match, invoice before GR": 97
+   },
+   "largest_vendor": {
+    "vendor": "vendorID_0660",
+    "n_cases": 42
+   },
+   "with_manual_block_release_before_clearing": 94
+  },
+  "scope": {
+   "po_items_created_in_2018": 251352,
+   "po_items_created_in_2019": 382,
+   "change_payment_term_events": 7
+  },
+  "rework": {
+   "n_cases": 26489,
+   "with_change_price": 11224,
+   "with_change_quantity": 17590
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "xes_bytes": 728558522,
+ "load": {
+  "md5": "4eb909242351193a61e1c15b9c3cc814",
+  "sha256": "af63bc687fc4152f2123b05c3af7772b37ef3fce2d3f67f812666c9e356baae7",
+  "cases": 251734,
+  "events": 1595923
+ },
+ "wall_seconds": 233.5,
+ "peak_rss_bytes": 452395008,
+ "peak_rss_mb": 452.4,
+ "inversions_in_file_order": 0,
+ "adjacent_equal_timestamps": 233463,
+ "cases_with_tied_timestamps": 19365,
+ "events_with_seconds": 0,
+ "machine": {
+  "system": "Darwin",
+  "machine": "arm64",
+  "python": "3.12.14",
+  "duckdb": "2.0.1",
+  "duckdb_threads": 3,
+  "duckdb_memory_limit": "2GB"
+ },
+ "measured_on": "2026-12-16"
+}

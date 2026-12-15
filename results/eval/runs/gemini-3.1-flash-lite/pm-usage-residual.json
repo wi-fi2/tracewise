@@ -1,0 +1,27 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "cache_total": {
+  "responses": 418,
+  "prompt_tokens": 1492481,
+  "completion_tokens": 63104
+ },
+ "recorded": {
+  "flat": {
+   "calls": 48,
+   "prompt_tokens": 438194,
+   "completion_tokens": 7536
+  },
+  "sql": {
+   "calls": 182,
+   "prompt_tokens": 328986,
+   "completion_tokens": 32479
+  }
+ },
+ "pm_residual": {
+  "responses": 188,
+  "prompt_tokens": 725301,
+  "completion_tokens": 23089
+ },
+ "pm_model_calls_in_outputs": 186,
+ "note": "Residual, not a recorded measurement: it includes any other cached call on this model."
+}
