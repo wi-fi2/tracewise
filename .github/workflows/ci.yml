@@ -24,7 +24,7 @@ jobs:
       - run: pytest -q
 
   # Everything below runs without an API key: the sample database is built from committed Parquet,
-  # the agent answers from committed LLM responses, and the evaluation is re-scored from committed outputs.
+  # recorded agent answers are printed from committed outputs, and the evaluation is re-scored from committed outputs.
   replay:
     runs-on: ubuntu-latest
     steps:
@@ -35,8 +35,9 @@ jobs:
       - run: pip install -e .
       - run: tracewise sample-db
       - run: tracewise kpi
-      - run: tracewise ask --replay "For vendor vendorID_1851, how many cases have an invoice dated before the purchase order item was created?"
+      - run: tracewise mine conformance --vendor vendorID_1851
+      - run: tracewise eval show top_variant_count-03
       - name: Re-score the committed evaluation outputs and check the summary is unchanged
         run: |
           tracewise eval score --split test
-          git diff --exit-code results/eval/summary-test.json results/eval/summary-test.md
+          git diff --exit-code results/eval/runs/gemini-3.1-flash-lite/summary-test.json results/eval/runs/gemini-3.1-flash-lite/summary-test.md

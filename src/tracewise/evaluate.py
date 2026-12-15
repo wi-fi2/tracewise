@@ -137,12 +137,22 @@ def paired_bootstrap(a: list[float], b: list[float], reps: int = 10000, seed: in
     return sum(x - y for x, y in zip(a, b)) / n, diffs[int(0.025 * reps)], diffs[int(0.975 * reps) - 1]
 
 
+def not_run(out: dict) -> bool:
+    """The model was never asked or never answered for reasons outside the arm: quota, outage, missing cache.
+    These questions are left out of every arm (and listed), not scored as wrong. Running out of steps is the
+    arm's own failure and is scored as wrong."""
+    return out.get("answer") is None and (out.get("error") or "").startswith(("LLMError", "CacheMiss"))
+
+
 def summarize(questions: list[dict], outputs: dict[str, dict[str, dict]], split: str = "test") -> dict:
-    qs = [q for q in questions if q["split"] == split and all(q["id"] in outputs.get(a, {}) for a in outputs)]
+    split_qs = [q for q in questions if q["split"] == split]
+    qs = [q for q in split_qs if all(q["id"] in outputs[a] and not not_run(outputs[a][q["id"]]) for a in outputs)]
     arms = [a for a in ARMS if a in outputs]
     scores = {a: [score(q, outputs[a][q["id"]]) for q in qs] for a in arms}
+    excluded = {q["id"]: sorted(a for a in outputs if q["id"] not in outputs[a] or not_run(outputs[a][q["id"]]))
+                for q in split_qs if q not in qs}
     out: dict = {"split": split, "n_questions": len(qs), "n_templates": len({q["template"] for q in qs}), "arms": {}, "paired": {},
-                 "by_template": {}}
+                 "by_template": {}, "not_run": excluded}
     for a in arms:
         row = {}
         for metric in ("correct_supported", "correct", "supported"):
@@ -174,7 +184,8 @@ def markdown_table(summary: dict) -> str:
     names = {"flat": "Flat CSV in the prompt", "sql": "Text-to-SQL agent", "pm": "Process-mining-tool agent"}
     lines = [
         f"{'Held-out' if summary['split'] == 'test' else 'Dev'} split: {summary['n_questions']} questions from "
-        f"{summary['n_templates']} templates.",
+        f"{summary['n_templates']} templates."
+        + (f" Not run in every arm (quota or outage), so left out: {', '.join(summary['not_run'])}." if summary["not_run"] else ""),
         "",
         "| Arm | Correct + supported | 95% CI | Correct answer | Supported by cited cases | No answer | Mean model calls |",
         "|---|---|---|---|---|---|---|",

@@ -99,8 +99,13 @@ def cmd_eval_questions(args) -> None:
     print(f"{len(qs)} questions -> {path}")
 
 
+def _run_dir(model: str) -> Path:
+    """Outputs of each model live apart: arms are only ever compared within one model."""
+    return RESULTS / "eval" / "runs" / model
+
+
 def cmd_eval_run(args) -> None:
-    from .evaluate import load_jsonl, run_arm
+    from .evaluate import load_jsonl, not_run, run_arm
     from .tools import open_readonly
 
     questions = [q for q in load_jsonl(RESULTS / "eval" / "questions.jsonl") if q["split"] == args.split]
@@ -110,11 +115,13 @@ def cmd_eval_run(args) -> None:
     con = open_readonly(_db(args))
     for arm in args.arms.split(","):
         llm = _llm(args)
-        path = RESULTS / "eval" / f"{args.split}-{arm}.jsonl"
+        path = _run_dir(args.model) / f"{args.split}-{arm}.jsonl"
+        path.parent.mkdir(parents=True, exist_ok=True)
         done = {r["id"]: r for r in load_jsonl(path)}
         if args.retry_errors:
-            done = {k: v for k, v in done.items() if v.get("answer") is not None}
+            done = {k: v for k, v in done.items() if not not_run(v)}
         path.write_text("".join(json.dumps(r) + "\n" for r in done.values()))
+        quota_hit = False
         for q in questions:
             if q["id"] in done:
                 continue
@@ -126,25 +133,48 @@ def cmd_eval_run(args) -> None:
                 fh.write(json.dumps(rec, default=str) + "\n")
             print(f"{arm} {q['id']}: {ans.answer!r} (gold {q['gold']['answer']}) {ans.error or ''}", flush=True)
             if ans.error and "quota" in ans.error:
-                sys.exit("daily quota exhausted; rerun later to continue (finished questions are kept)")
+                quota_hit = True
+                break
         # API usage of this invocation (cached replies cost nothing and are counted separately)
-        usage_path = RESULTS / "eval" / f"{args.split}-{arm}-usage.jsonl"
+        usage_path = _run_dir(args.model) / f"{args.split}-{arm}-usage.jsonl"
         with usage_path.open("a") as fh:
             fh.write(json.dumps({"model": llm.name, **llm.usage.__dict__}) + "\n")
         print(arm, llm.usage)
+        if quota_hit:
+            sys.exit("daily quota exhausted; rerun with --retry-errors later to continue (finished questions are kept)")
 
 
 def cmd_eval_score(args) -> None:
     from .evaluate import ARMS, load_jsonl, markdown_table, summarize
 
     questions = load_jsonl(RESULTS / "eval" / "questions.jsonl")
-    outputs = {a: {r["id"]: r for r in load_jsonl(RESULTS / "eval" / f"{args.split}-{a}.jsonl")} for a in ARMS}
+    run = _run_dir(args.model)
+    outputs = {a: {r["id"]: r for r in load_jsonl(run / f"{args.split}-{a}.jsonl")} for a in ARMS}
     outputs = {a: v for a, v in outputs.items() if v}
     summary = summarize(questions, outputs, args.split)
-    (RESULTS / "eval" / f"summary-{args.split}.json").write_text(json.dumps(summary, indent=1))
+    summary["model"] = args.model
+    (run / f"summary-{args.split}.json").write_text(json.dumps(summary, indent=1) + "\n")
     md = markdown_table(summary)
-    (RESULTS / "eval" / f"summary-{args.split}.md").write_text(md + "\n")
+    (run / f"summary-{args.split}.md").write_text(md + "\n")
     print(md)
+
+
+def cmd_eval_show(args) -> None:
+    """Print one question with every arm's recorded answer, cited cases and queries (no API key needed)."""
+    from .evaluate import ARMS, load_jsonl, score
+
+    q = next(q for q in load_jsonl(RESULTS / "eval" / "questions.jsonl") if q["id"] == args.id)
+    print(f"{q['id']}: {q['question']}\ngold: {q['gold']['answer']} ({len(q['gold']['support'])} supporting cases)\n")
+    for arm in ARMS:
+        rec = next((r for r in load_jsonl(_run_dir(args.model) / f"{q['split']}-{arm}.jsonl") if r["id"] == q["id"]), None)
+        if rec is None:
+            continue
+        s = score(q, rec)
+        print(f"[{arm}] answer {rec['answer']!r}  correct={s['correct']} supported={s['supported']}  cited {rec['case_ids'][:5]}"
+              + (f"  error: {rec['error'][:80]}" if rec.get("error") else ""))
+        for e in rec["evidence"]:
+            print(f"  - {e['tool']}: " + (e.get("error") or (e.get("sql") or "").replace("\n", " ")[:300]))
+    print()
 
 
 def cmd_demo(args) -> None:
@@ -213,8 +243,13 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--retry-errors", action="store_true")
     llm_args(s)
     s.set_defaults(fn=cmd_eval_run)
+    s = ev.add_parser("show", help="one question with every arm's recorded answer and queries")
+    s.add_argument("id")
+    s.add_argument("--model", default=DEFAULT_MODEL)
+    s.set_defaults(fn=cmd_eval_show)
     s = ev.add_parser("score")
     s.add_argument("--split", choices=["dev", "test"], default="test")
+    s.add_argument("--model", default=DEFAULT_MODEL, help="whose run to score")
     s.set_defaults(fn=cmd_eval_score)
 
     sub.add_parser("demo", help="Streamlit 'ask your process' page").set_defaults(fn=cmd_demo)

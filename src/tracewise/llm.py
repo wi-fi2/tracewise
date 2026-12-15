@@ -23,8 +23,9 @@ PROVIDERS = {
     "openrouter": ("https://openrouter.ai/api/v1", "OPENROUTER_API_KEY"),
     "ollama": ("http://localhost:11434/v1", None),
 }
-# Pinned default: the model every reported number was produced with.
-DEFAULT_PROVIDER, DEFAULT_MODEL = "gemini", "gemini-3.5-flash-lite"
+# Pinned default: the model the headline results were produced with. The run was started on
+# gemini-3.5-flash-lite, whose free-tier daily quota ran out part-way; see results/eval/runs/.
+DEFAULT_PROVIDER, DEFAULT_MODEL = "gemini", "gemini-3.1-flash-lite"
 
 
 class CacheMiss(RuntimeError):
