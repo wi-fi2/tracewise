@@ -134,6 +134,15 @@ Invoice-to-clear time: median 42.1 days, 90th percentile 97.1 days, over 183,269
   them when the quota resets: `tracewise eval run --split test --arms pm --retry-errors`, then
   `tracewise eval score`. Questions that ran out of steps count as wrong; only quota and outage
   errors are left out.
+- **An agent bug existed during the run.** When the last permitted model call (the 10th) returned a
+  valid `final_answer`, the graph stopped before dispatching it, and the question was recorded as "no
+  final answer within the step limit". It is fixed in `agent.py`, with a regression test. The results
+  above are **as run**, not rescored. Replaying all 10 recorded step-limit failures from the committed
+  cache (`python scripts/replay_step_limit.py`, output in
+  [`step-limit-replay.json`](results/eval/runs/gemini-3.1-flash-lite/step-limit-replay.json); 8 of
+  them are in the 44-question set: text-to-SQL 3, PM tools 5) shows that in every one the 10th reply
+  was another `sql` call, not a `final_answer`. So the bug could have affected at most those 10, and
+  on this run it changed none of them.
 - **The token count for the PM-tool arm** was not written by the run that hit the quota; the figure
   above is the cache total for that model minus the other two arms' recorded usage.
 - **The dev split** (12 questions, 4 templates) was run on `gemini-3.5-flash-lite` before the quota

@@ -89,6 +89,25 @@ def test_agent_stops_at_step_limit(fixture_db):
     assert ans.answer is None and ans.steps == 3 and "step limit" in ans.error
 
 
+def test_agent_accepts_final_answer_on_the_last_permitted_call(fixture_db):
+    # Regression: the graph used to stop when the step limit was reached, before dispatching a valid
+    # final_answer returned by that last call.
+    llm = ScriptedLLM([
+        tool_call("sql", {"query": "SELECT count(*) AS n FROM events"}),
+        tool_call("sql", {"query": "SELECT count(*) AS n FROM cases"}, "c2"),
+        tool_call("final_answer", {"answer": 7, "case_ids": ["4500000001_00010"]}, "c3"),
+    ])
+    ans = ask(llm, open_readonly(fixture_db), "How many cases?", toolset="sql", max_steps=3)
+    assert ans.answer == "7" and ans.case_ids == ["4500000001_00010"] and ans.error is None
+    assert ans.steps == 3 and len(llm.requests) == 3 and [e.tool for e in ans.evidence] == ["sql", "sql"]
+
+
+def test_agent_does_not_run_other_tools_after_the_step_limit(fixture_db):
+    llm = ScriptedLLM([tool_call("sql", {"query": "SELECT 1"}, f"c{i}") for i in range(3)])
+    ans = ask(llm, open_readonly(fixture_db), "q", toolset="sql", max_steps=2)
+    assert ans.answer is None and ans.steps == 2 and len(ans.evidence) == 1
+
+
 def test_agent_records_llm_failure_as_no_answer(fixture_db):
     ans = ask(ScriptedLLM([]), open_readonly(fixture_db), "q")
     assert ans.answer is None and "script exhausted" in ans.error

@@ -1,0 +1,118 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "db": "data/full/tracewise.duckdb",
+ "step_limit_failures": 10,
+ "last_call_was_valid_final_answer": 0,
+ "failures": [
+  {
+   "arm": "sql",
+   "id": "most_price_changes-02",
+   "in_headline_set": true,
+   "last_call_tools": [
+    "sql"
+   ],
+   "last_call_final_answer": null,
+   "text_reply": false,
+   "would_score": null
+  },
+  {
+   "arm": "sql",
+   "id": "most_price_changes-04",
+   "in_headline_set": true,
+   "last_call_tools": [
+    "sql"
+   ],
+   "last_call_final_answer": null,
+   "text_reply": false,
+   "would_score": null
+  },
+  {
+   "arm": "sql",
+   "id": "paid_before_gr-01",
+   "in_headline_set": true,
+   "last_call_tools": [
+    "sql"
+   ],
+   "last_call_final_answer": null,
+   "text_reply": false,
+   "would_score": null
+  },
+  {
+   "arm": "sql",
+   "id": "paid_before_gr-03",
+   "in_headline_set": false,
+   "last_call_tools": [
+    "sql"
+   ],
+   "last_call_final_answer": null,
+   "text_reply": false,
+   "would_score": null
+  },
+  {
+   "arm": "sql",
+   "id": "paid_before_gr-06",
+   "in_headline_set": false,
+   "last_call_tools": [
+    "sql"
+   ],
+   "last_call_final_answer": null,
+   "text_reply": false,
+   "would_score": null
+  },
+  {
+   "arm": "pm",
+   "id": "most_price_changes-01",
+   "in_headline_set": true,
+   "last_call_tools": [
+    "sql"
+   ],
+   "last_call_final_answer": null,
+   "text_reply": false,
+   "would_score": null
+  },
+  {
+   "arm": "pm",
+   "id": "most_price_changes-03",
+   "in_headline_set": true,
+   "last_call_tools": [
+    "sql"
+   ],
+   "last_call_final_answer": null,
+   "text_reply": false,
+   "would_score": null
+  },
+  {
+   "arm": "pm",
+   "id": "most_price_changes-04",
+   "in_headline_set": true,
+   "last_call_tools": [
+    "sql"
+   ],
+   "last_call_final_answer": null,
+   "text_reply": false,
+   "would_score": null
+  },
+  {
+   "arm": "pm",
+   "id": "paid_before_gr-01",
+   "in_headline_set": true,
+   "last_call_tools": [
+    "sql"
+   ],
+   "last_call_final_answer": null,
+   "text_reply": false,
+   "would_score": null
+  },
+  {
+   "arm": "pm",
+   "id": "paid_before_gr-02",
+   "in_headline_set": true,
+   "last_call_tools": [
+    "sql"
+   ],
+   "last_call_final_answer": null,
+   "text_reply": false,
+   "would_score": null
+  }
+ ]
+}

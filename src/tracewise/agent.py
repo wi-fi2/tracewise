@@ -106,10 +106,15 @@ def build_graph(llm, con, toolset: str = "pm", max_steps: int = 10):
         return update
 
     def route_after_model(state: State) -> str:
-        if state["final"] is not None or state["steps"] >= max_steps:
+        if state["final"] is not None:
             return END
         last = state["messages"][-1]
-        if last.get("role") == "assistant" and last.get("tool_calls"):
+        calls = last.get("tool_calls") if last.get("role") == "assistant" else None
+        if state["steps"] >= max_steps:
+            # Out of model calls, but a final_answer in this last reply still counts: dispatch it.
+            # (Before this check the graph stopped here and dropped it.)
+            return "tools" if calls and any(c["function"]["name"] == FINAL_TOOL.name for c in calls) else END
+        if calls:
             return "tools"
         return "model" if state["nudged"] and last.get("role") == "user" else END
 
