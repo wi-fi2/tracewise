@@ -65,8 +65,9 @@ Log-wide, 376 of the 655 have no invoice receipt and 558 have a 'Cancel Invoice 
 the clearing.
 
 **Current definition (`paid_before_gr`):** additionally require a 'Record Invoice Receipt' strictly
-before the first 'Clear Invoice', and no 'Cancel Invoice Receipt' at or before it. 97 cases, EUR
-178,261, all in '3-way match, invoice before GR'.
+before the first 'Clear Invoice', and no 'Cancel Invoice Receipt' at or before it. 97 cases with
+EUR 178,261 of PO item value (net worth at PO creation, not the amount paid), all in '3-way match,
+invoice before GR'.
 
 A fresh sample of 10 (same seed) was read: all 10 show an invoice recorded, a 'Remove Payment Block'
 (a manual release, in a category where the invoice should stay blocked until the goods arrive),

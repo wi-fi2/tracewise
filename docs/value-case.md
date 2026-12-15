@@ -14,7 +14,7 @@ and users are anonymised.
 
 ## Observed
 
-| Exception | Items | Share of items | PO value, EUR | What the log shows |
+| Exception | Items | Share of items | Flagged PO item value, EUR | What the log shows |
 |---|---|---|---|---|
 | Invoice dated before the PO (after-the-fact PO) | 3,693 | 1.5% | 49,659,054 | Vendor invoice date earlier than PO item creation; 581 vendors; one vendor holds 1,215 of the items |
 | Paid before goods received | 97 | 0.04% | 178,261 | Invoice recorded and cleared before any goods receipt; 94 of the 97 had a payment block removed by hand first |
@@ -52,8 +52,9 @@ price:
 | 50% | 2% | 494,353 |
 | 50% | 5% | 1,235,882 |
 
-**Paid before goods received.** EUR 178,261 paid before receipt is an exposure (supplier credit
-risk, cash out early), not a loss. The actionable finding is the process: 94 of the 97 payments
+**Paid before goods received.** The 97 items paid before receipt carry EUR 178,261 of flagged PO
+item value (net worth at PO creation). That is not the amount paid, which the log does not record
+per payment, and not a loss; it sizes an exposure (supplier credit risk, cash out early). The actionable finding is the process: 94 of the 97 payments
 followed a manual payment-block release. A rule that alerts on a block release without a goods
 receipt would cover those 94.
 

@@ -118,3 +118,11 @@ def test_example_case_ids_say_how_many_are_shown(sample_db):
     assert all(r[shown] == f"{len(r[i])} of {r[n]} case IDs shown" for r in v.rows)
     c = {r[0]: r for r in mine.conformance(con, f).rows}
     assert c["invoice_before_po"][4] == "5 of 8 case IDs shown"  # the listed IDs are a sample, and it says so
+
+
+def test_exception_queue_filters_by_flag_before_the_limit(fixture_db):
+    con = duckdb.connect(str(fixture_db), read_only=True)
+    _, top = kpi.exception_queue(con, limit=1)
+    assert top[0]["case_id"] != "4500000004_00010"  # a larger flagged case comes first overall
+    _, rows = kpi.exception_queue(con, limit=1, flag="paid_before_gr")
+    assert [r["case_id"] for r in rows] == ["4500000004_00010"]

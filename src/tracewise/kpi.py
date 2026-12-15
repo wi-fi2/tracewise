@@ -53,14 +53,19 @@ def case_kpis(con, case_id: str) -> Result:
     return run(con, sql, "case_id")
 
 
-def exception_queue(con, limit: int = 500):
-    """Every flagged case with its flags, largest value first. Returns (sql, list of dicts)."""
+def exception_queue(con, limit: int = 500, flag: str | None = None):
+    """Flagged cases with their flags, largest value first: every flag, or only `flag`. The flag filter is
+    applied in SQL before the limit, so a flag with small-value cases is not crowded out by the others.
+    Returns (sql, list of dicts)."""
     flags = list(FLAGS)
+    if flag is not None and flag not in FLAGS:
+        raise ValueError(f"unknown flag {flag!r}; one of {sorted(FLAGS)}")
+    where = flag if flag is not None else " OR ".join(flags)
     sql = f"""
 SELECT case_id, vendor, item_category, po_value,
        [f FOR f IN [{', '.join(f"CASE WHEN {x} THEN '{x}' END" for x in flags)}] IF f IS NOT NULL] AS flags,
        round(invoice_to_clear_days, 2) AS invoice_to_clear_days
-FROM case_kpis WHERE {' OR '.join(flags)}
+FROM case_kpis WHERE {where}
 ORDER BY po_value DESC NULLS LAST, case_id LIMIT {int(limit)}"""
     cur = con.execute(sql)
     cols = [d[0] for d in cur.description]

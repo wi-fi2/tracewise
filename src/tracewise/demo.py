@@ -38,7 +38,7 @@ cols = st.columns(len(mine.FLAGS) + 1)
 cols[0].metric("Cases", f"{totals['all_cases']['n_cases']:,}")
 for col, flag in zip(cols[1:], mine.FLAGS):
     t = totals[flag]
-    col.metric(flag.replace("_", " "), f"{t['n_cases']:,}", f"EUR {t['po_value_eur']:,.0f} PO value", delta_color="off",
+    col.metric(flag.replace("_", " "), f"{t['n_cases']:,}", f"EUR {t['po_value_eur']:,.0f} flagged PO item value", delta_color="off",
                help=mine.FLAGS[flag])
 
 tab_ask, tab_queue = st.tabs(["Ask", "Exception queue"])
@@ -64,10 +64,9 @@ with tab_ask:
 
 with tab_queue:
     flag = st.selectbox("Flag", ["any", *mine.FLAGS])
-    sql, rows = kpi.exception_queue(con, limit=1000)
-    if flag != "any":
-        rows = [r for r in rows if flag in r["flags"]]
-    st.write(f"{len(rows)} cases shown (largest PO value first, at most 1,000).")
+    sql, rows = kpi.exception_queue(con, limit=1000, flag=None if flag == "any" else flag)
+    st.write(f"{len(rows)} cases shown (largest PO item value first, at most 1,000). "
+             "Value is the PO item's net worth at creation, not an amount paid or lost.")
     st.dataframe(rows, use_container_width=True, height=320)
     with st.expander("Query"):
         st.code(sql, language="sql")

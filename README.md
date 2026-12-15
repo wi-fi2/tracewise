@@ -38,7 +38,7 @@ repository, and every LLM response used for the results is committed.
 ```bash
 pip install -e .
 tracewise sample-db                                  # build data/sample/tracewise.duckdb from the Parquet
-tracewise kpi                                        # exception counts and PO value on the sample
+tracewise kpi                                        # exception counts and flagged PO item value on the sample
 tracewise mine variants --vendor vendorID_1851 --top 3
 tracewise mine conformance --vendor vendorID_1851
 tracewise eval show top_variant_count-03             # one held-out question: every arm's answer, citations, SQL
@@ -46,7 +46,8 @@ tracewise eval score --split test                    # re-score the committed he
 ```
 
 The page (`pip install -e ".[demo]"`, then `tracewise demo`) shows KPI tiles, an exception queue
-sorted by PO value, a drill-down from any case to its source events, and an "ask" box that runs the
+sorted by PO item value and filtered by flag in SQL (on the full log, "paid before goods received"
+lists all 97 cases), a drill-down from any case to its source events, and an "ask" box that runs the
 agent (this needs `GEMINI_API_KEY`).
 
 On the full log:
@@ -138,13 +139,17 @@ not reject. The conclusion stays "the tools did not help", not "the tools made i
 **Exceptions in the full log** (measured, from `tracewise value`; see the [audit](docs/audit.md) and
 the [value case](docs/value-case.md)):
 
-| Exception | Cases | PO value, EUR |
+| Exception | Cases | Flagged PO item value, EUR |
 |---|---|---|
 | Invoice dated before the PO item (after-the-fact PO) | 3,693 | 49,659,054 |
 | Paid before goods received (3-way match) | 97 | 178,261 |
 | Invoice receipt before goods receipt where the category forbids it | 0 of 15,182 | 0 |
 | Price or quantity changed after the PO | 26,489 | 229,997,549 |
 | Any of the above | 30,082 | 253,480,570 |
+
+Value is the PO item's net worth at creation, summed over flagged items. It is not the amount paid
+(for "paid before goods received", EUR 178,261 is the PO item value of the 97 items, not what was
+paid) and not money lost.
 
 Invoice-to-clear time: median 42.1 days, 90th percentile 97.1 days, over 183,269 cases.
 
@@ -251,7 +256,8 @@ discordant questions (for the headline and for answer correctness alone).
   p = 0.109).
 - **paid_before_gr is thin.** Its gold answer is 1 for every instance, so a guess scores the answer;
   only the citation check separates the arms there.
-- **Value is not loss.** "PO value of flagged cases" is the value flowing through an exception, and
+- **Value is not loss.** "Flagged PO item value" is the value flowing through an exception, not an
+  amount paid, and
   the savings in the value case are scenarios on stated assumptions.
 - **No predictive monitoring, no object-centric logs, no live ERP connector, no write-back.** The
   tools read a static log.
