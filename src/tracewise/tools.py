@@ -48,15 +48,68 @@ _FORBIDDEN = re.compile(
 )
 
 
+def _code_only(q: str) -> str:
+    """The query with string literals and quoted identifiers blanked ('' and "") and comments replaced by a
+    space, lexed the way DuckDB does: '' and "" escapes, -- line comments, nested /* */ comments. What
+    DuckDB could read differently is refused: E'...' strings with backslash escapes, dollar quoting."""
+    out, i, n = [], 0, len(q)
+    while i < n:
+        c = q[i]
+        if c in "'\"":
+            if c == "'" and i > 0 and q[i - 1] in "eE" and (i == 1 or not (q[i - 2].isalnum() or q[i - 2] == "_")):
+                end = q.find("'", i + 1)
+                if end < 0 or "\\" in q[i + 1:end]:
+                    raise SQLError("escape strings (E'...') with backslashes are not allowed")
+            j = i + 1
+            while True:
+                j = q.find(c, j)
+                if j < 0:
+                    raise SQLError("unterminated quoted string or identifier")
+                if q.startswith(c * 2, j):
+                    j += 2
+                    continue
+                break
+            out.append(c * 2)
+            i = j + 1
+        elif q.startswith("--", i):
+            j = q.find("\n", i)
+            i = n if j < 0 else j
+            out.append(" ")
+        elif q.startswith("/*", i):
+            depth, j = 1, i + 2
+            while depth:
+                if j >= n:
+                    raise SQLError("unterminated /* comment")
+                if q.startswith("/*", j):
+                    depth, j = depth + 1, j + 2
+                elif q.startswith("*/", j):
+                    depth, j = depth - 1, j + 2
+                else:
+                    j += 1
+            out.append(" ")
+            i = j
+        elif c == "$":
+            raise SQLError("dollar quoting and parameters are not allowed")
+        else:
+            out.append(c)
+            i += 1
+    return "".join(out)
+
+
 def check_sql(query: str) -> str:
-    q = query.strip().rstrip(";").strip()
-    if ";" in q:
+    """Accept one read-only SELECT/WITH statement (leading comments allowed); return it without a trailing
+    semicolon. Keywords are checked outside string literals, quoted identifiers and comments. This is a
+    first line of defence: the connection itself is read-only with file access disabled."""
+    code = _code_only(query).strip()
+    while code.endswith(";"):
+        code = code[:-1].rstrip()
+    if ";" in code:
         raise SQLError("one statement only")
-    if not re.match(r"^(select|with)\b", q, re.I):
+    if not re.match(r"^\(*\s*(select|with)\b", code, re.I):
         raise SQLError("only SELECT or WITH queries are allowed")
-    if _FORBIDDEN.search(re.sub(r"'[^']*'", "''", q)):
+    if _FORBIDDEN.search(code):
         raise SQLError("query contains a forbidden keyword")
-    return q
+    return query.strip().rstrip(";").strip()
 
 
 def open_readonly(db_path) -> duckdb.DuckDBPyConnection:

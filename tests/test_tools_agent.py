@@ -26,6 +26,33 @@ def test_sql_guard_allows_keywords_inside_strings():
     assert check_sql("SELECT count(*) FROM events WHERE activity = 'Delete Purchase Order Item';")
 
 
+@pytest.mark.parametrize("query", [
+    "SELECT 'it''s' AS a, install AS b, 'x' AS c",  # keywords next to escaped quotes stay visible
+    "SELECT 'a''' AS a, 1 AS copy, 'b' AS c",
+    "-- just a comment\nDELETE FROM events",
+    "/* note */ DROP TABLE events",
+    "SELECT 1 /* outer /* inner */ ' */ , 1 AS copy --'",  # DuckDB reads `, 1 AS copy` as code; the old regex missed it
+    "SELECT 1 -- '\n; DROP TABLE events",
+    "SELECT $$x$$ AS a",
+    "SELECT E'a\\'' AS a",
+    "SELECT 'unterminated",
+    "SELECT 1 /* unterminated",
+])
+def test_sql_guard_lexes_quotes_and_comments_like_duckdb(query):
+    with pytest.raises(SQLError):
+        check_sql(query)
+
+
+@pytest.mark.parametrize("query, rows", [
+    ("-- cases in the fixture\nSELECT count(*) AS n FROM cases WHERE case_id LIKE '45%'", [[7]]),
+    ("/* a /* nested */ comment */ SELECT 'it''s; fine -- really' AS s", [["it's; fine -- really"]]),
+    ("SELECT 1 AS \"update\", 'DROP' AS \"x\"\"y\";", [[1, "DROP"]]),
+    ("SELECT 1 AS n -- trailing comment;", [[1]]),
+])
+def test_sql_guard_accepts_comments_and_escaped_quotes(fixture_db, query, rows):
+    assert run_sql(open_readonly(fixture_db), query).rows == rows
+
+
 def test_readonly_connection_blocks_file_access(fixture_db, tmp_path):
     con = open_readonly(fixture_db)
     secret = tmp_path / "secret.csv"
