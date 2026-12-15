@@ -124,21 +124,69 @@
    "ci95": [
     0.0,
     0.0
-   ]
+   ],
+   "ci95_template_bootstrap": [
+    0.0,
+    0.0
+   ],
+   "mcnemar": {
+    "correct_supported": {
+     "a_only": 0,
+     "b_only": 0,
+     "p_exact": 1.0
+    },
+    "correct": {
+     "a_only": 0,
+     "b_only": 0,
+     "p_exact": 1.0
+    }
+   }
   },
   "pm-flat": {
    "diff": 0.25,
    "ci95": [
     0.0,
     0.5
-   ]
+   ],
+   "ci95_template_bootstrap": [
+    0.0,
+    0.5
+   ],
+   "mcnemar": {
+    "correct_supported": {
+     "a_only": 3,
+     "b_only": 0,
+     "p_exact": 0.25
+    },
+    "correct": {
+     "a_only": 2,
+     "b_only": 0,
+     "p_exact": 0.5
+    }
+   }
   },
   "sql-flat": {
    "diff": 0.25,
    "ci95": [
     0.0,
     0.5
-   ]
+   ],
+   "ci95_template_bootstrap": [
+    0.0,
+    0.5
+   ],
+   "mcnemar": {
+    "correct_supported": {
+     "a_only": 3,
+     "b_only": 0,
+     "p_exact": 0.25
+    },
+    "correct": {
+     "a_only": 2,
+     "b_only": 0,
+     "p_exact": 0.5
+    }
+   }
   }
  },
  "by_template": {
@@ -164,5 +212,6 @@
   }
  },
  "not_run": {},
+ "not_run_scores": {},
  "model": "gemini-3.5-flash-lite"
 }

@@ -124,21 +124,69 @@
    "ci95": [
     -0.2727272727272727,
     0.0
-   ]
+   ],
+   "ci95_template_bootstrap": [
+    -0.2777777777777778,
+    -0.022727272727272728
+   ],
+   "mcnemar": {
+    "correct_supported": {
+     "a_only": 2,
+     "b_only": 8,
+     "p_exact": 0.109375
+    },
+    "correct": {
+     "a_only": 2,
+     "b_only": 5,
+     "p_exact": 0.453125
+    }
+   }
   },
   "pm-flat": {
    "diff": 0.36363636363636365,
    "ci95": [
     0.20454545454545456,
     0.5227272727272727
-   ]
+   ],
+   "ci95_template_bootstrap": [
+    0.13636363636363635,
+    0.5681818181818182
+   ],
+   "mcnemar": {
+    "correct_supported": {
+     "a_only": 17,
+     "b_only": 1,
+     "p_exact": 0.00014495849609375
+    },
+    "correct": {
+     "a_only": 19,
+     "b_only": 1,
+     "p_exact": 4.00543212890625e-05
+    }
+   }
   },
   "sql-flat": {
    "diff": 0.5,
    "ci95": [
     0.3409090909090909,
     0.6590909090909091
-   ]
+   ],
+   "ci95_template_bootstrap": [
+    0.25,
+    0.75
+   ],
+   "mcnemar": {
+    "correct_supported": {
+     "a_only": 23,
+     "b_only": 1,
+     "p_exact": 2.9802322387695312e-06
+    },
+    "correct": {
+     "a_only": 22,
+     "b_only": 1,
+     "p_exact": 5.7220458984375e-06
+    }
+   }
   }
  },
  "by_template": {
@@ -196,6 +244,20 @@
   "paid_before_gr-06": [
    "pm"
   ]
+ },
+ "not_run_scores": {
+  "flat": {
+   "k": 0,
+   "n": 4
+  },
+  "sql": {
+   "k": 2,
+   "n": 4
+  },
+  "pm": {
+   "k": 0,
+   "n": 0
+  }
  },
  "model": "gemini-3.1-flash-lite"
 }

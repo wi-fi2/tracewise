@@ -7,10 +7,13 @@ rework and conformance in SQL, computes P2P exception KPIs, and puts a LangGraph
 on top that cites the query and case IDs behind every answer. An evaluation with answers computed by
 code compares that agent against a text-to-SQL agent and against plain prompting with the data as CSV.
 
-**Result.** On 44 held-out questions, text-to-SQL was the most accurate arm (90.9%), the
-process-mining-tool agent came second (77.3%) and flat-CSV prompting last (40.9%). The process-mining
-tools did not help this model: the agent with them scored 13.6 points below the agent without them
-(95% CI −27.3 to 0.0), mostly by running out of steps and by citing case IDs it had not seen.
+**Result.** On 44 held-out questions (correct answer with gold-matching citations), text-to-SQL
+scored 90.9%, the process-mining-tool agent 77.3% and flat-CSV prompting 40.9%. The process-mining
+tools did not help this model: the agent with them scored 13.6 points lower than the agent without
+them (95% CI −27.3 to 0.0 over questions), from 8 questions only text-to-SQL got right against 2 only
+the PM agent got right (exact McNemar p = 0.109; on answer correctness alone 5 vs 2, p = 0.453). That
+is not enough to call the tools worse. Four more questions were not run in the PM arm (quota); see
+below.
 
 ```mermaid
 flowchart LR
@@ -80,11 +83,22 @@ the check does not apply. Intervals are 95% percentile bootstraps over questions
 | Text-to-SQL agent | **40/44 (90.9%)** | 81.8–97.7% | 40/44 | 41/44 | 41/44 | 0 | 3 | 3.5 |
 | Process-mining-tool agent | 34/44 (77.3%) | 63.6–88.6% | 37/44 | 36/44 | 36/44 | 0 | 5 | 4.2 |
 
-| Paired difference (correct with gold-matching citations) | Mean | 95% CI |
-|---|---|---|
-| PM tools − text-to-SQL | −13.6 pts | −27.3 to 0.0 pts |
-| PM tools − flat CSV | +36.4 pts | +20.5 to +52.3 pts |
-| Text-to-SQL − flat CSV | +50.0 pts | +34.1 to +65.9 pts |
+**The 4 questions left out** (`paid_before_gr-03` to `-06`, not run in the PM arm because the daily
+quota ran out): flat CSV scored 0/4 on them and text-to-SQL 2/4 (the other 2 ran out of steps). Over
+all 48, flat CSV is 18/48 and text-to-SQL 42/48; the PM agent would be between 34/48 (none right) and
+38/48 (all right).
+
+| Paired difference (correct with gold-matching citations) | Mean | 95% CI, questions | 95% CI, templates | Discordant pairs (x only / y only) | Exact McNemar p | Answer only: discordant pairs | Exact McNemar p |
+|---|---|---|---|---|---|---|---|
+| PM tools − text-to-SQL | −13.6 pts | −27.3 to 0.0 pts | −27.8 to −2.3 pts | 2 / 8 | 0.109 | 2 / 5 | 0.453 |
+| PM tools − flat CSV | +36.4 pts | +20.5 to +52.3 pts | +13.6 to +56.8 pts | 17 / 1 | <0.001 | 19 / 1 | <0.001 |
+| Text-to-SQL − flat CSV | +50.0 pts | +34.1 to +65.9 pts | +25.0 to +75.0 pts | 23 / 1 | <0.001 | 22 / 1 | <0.001 |
+
+The template interval resamples whole templates (8 clusters) instead of questions, as a sensitivity
+check for the correlation between questions of one template. For PM − text-to-SQL it excludes zero
+only because no template has a positive net difference (4 are tied, 4 favour text-to-SQL), so no
+resample can come out positive; with 8 clusters it is coarse, and the exact paired test above does
+not reject. The conclusion stays "the tools did not help", not "the tools made it worse".
 
 | Template (held out) | Flat CSV | Text-to-SQL | PM tools |
 |---|---|---|---|
@@ -214,7 +228,8 @@ one of the tied gold cases; an activity must match ignoring case and quotes. A q
 the gold support set (the cases that make up the answer). The headline, correct with gold-matching
 citations, needs both. Citation provenance is reported beside it: every cited ID must appear in the
 case IDs recorded from the agent's own successful tool calls. Arm differences use a paired bootstrap
-over questions.
+over questions, a sensitivity bootstrap over whole templates, and an exact McNemar test on the
+discordant questions (for the headline and for answer correctness alone).
 
 ## Limits
 
@@ -224,9 +239,10 @@ over questions.
 - **Small scopes favour flat CSV and plain SQL.** Every question is about one vendor or one case,
   so the flat-CSV arm always had the complete data and the SQL arm never had to write a large join.
   Log-wide questions, where a CSV excerpt cannot hold the data, were not tested.
-- **44 questions, 8 templates.** Intervals are wide. Questions from one template are correlated,
-  and the bootstrap over questions does not account for that, so the intervals are, if anything,
-  too narrow.
+- **44 questions, 8 templates.** Intervals are wide. Questions from one template are correlated;
+  the bootstrap over questions ignores that, and the template-level bootstrap that accounts for it
+  has only 8 clusters. The PM − text-to-SQL gap rests on 10 discordant questions (exact McNemar
+  p = 0.109).
 - **paid_before_gr is thin.** Its gold answer is 1 for every instance, so a guess scores the answer;
   only the citation check separates the arms there.
 - **Value is not loss.** "PO value of flagged cases" is the value flowing through an exception, and

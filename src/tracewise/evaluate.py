@@ -17,6 +17,7 @@ paired bootstrap (the same resampled questions for both arms).
 from __future__ import annotations
 
 import json
+import math
 import random
 import re
 from pathlib import Path
@@ -155,6 +156,32 @@ def paired_bootstrap(a: list[float], b: list[float], reps: int = 10000, seed: in
     return sum(x - y for x, y in zip(a, b)) / n, diffs[int(0.025 * reps)], diffs[int(0.975 * reps) - 1]
 
 
+def cluster_paired_bootstrap(a: list[float], b: list[float], clusters: list[str], reps: int = 10000,
+                             seed: int = 0) -> tuple[float, float]:
+    """95% percentile interval of mean(a - b) resampling whole clusters (question templates) with
+    replacement: questions from one template are correlated, so this is the more honest interval."""
+    rng = random.Random(seed)
+    groups: dict[str, list[int]] = {}
+    for i, c in enumerate(clusters):
+        groups.setdefault(c, []).append(i)
+    keys = sorted(groups)
+    diffs = []
+    for _ in range(reps):
+        idx = [i for _ in keys for i in groups[keys[rng.randrange(len(keys))]]]
+        diffs.append(sum(a[i] - b[i] for i in idx) / len(idx))
+    diffs.sort()
+    return diffs[int(0.025 * reps)], diffs[int(0.975 * reps) - 1]
+
+
+def mcnemar_exact(a: list[bool], b: list[bool]) -> dict:
+    """Discordant pairs and the exact two-sided McNemar p-value (binomial test on the discordant pairs)."""
+    a_only = sum(1 for x, y in zip(a, b) if x and not y)
+    b_only = sum(1 for x, y in zip(a, b) if y and not x)
+    n = a_only + b_only
+    p = 1.0 if n == 0 else min(1.0, 2 * sum(math.comb(n, k) for k in range(min(a_only, b_only) + 1)) / 2 ** n)
+    return {"a_only": a_only, "b_only": b_only, "p_exact": p}
+
+
 def not_run(out: dict) -> bool:
     """The model was never asked or never answered for reasons outside the arm: quota, outage, missing cache.
     These questions are left out of every arm (and listed), not scored as wrong. Running out of steps is the
@@ -186,11 +213,22 @@ def summarize(questions: list[dict], outputs: dict[str, dict[str, dict]], split:
         steps = [outputs[a][q["id"]].get("steps", 0) for q in qs]
         row["mean_steps"] = sum(steps) / len(steps)
         out["arms"][a] = row
+    templates = [q["template"] for q in qs]
     for x, y in (("pm", "sql"), ("pm", "flat"), ("sql", "flat")):
         if x in scores and y in scores:
-            d, lo, hi = paired_bootstrap([float(s["correct_supported"]) for s in scores[x]],
-                                         [float(s["correct_supported"]) for s in scores[y]])
-            out["paired"][f"{x}-{y}"] = {"diff": d, "ci95": [lo, hi]}
+            a, b = [float(s["correct_supported"]) for s in scores[x]], [float(s["correct_supported"]) for s in scores[y]]
+            d, lo, hi = paired_bootstrap(a, b)
+            clo, chi = cluster_paired_bootstrap(a, b, templates)
+            out["paired"][f"{x}-{y}"] = {
+                "diff": d, "ci95": [lo, hi], "ci95_template_bootstrap": [clo, chi],
+                "mcnemar": {m: mcnemar_exact([s[m] for s in scores[x]], [s[m] for s in scores[y]])
+                            for m in ("correct_supported", "correct")}}
+    # Questions left out because one arm never ran them: what the arms that did run scored on them.
+    excl = [q for q in split_qs if q not in qs]
+    out["not_run_scores"] = {a: {"k": sum(score(q, outputs[a][q["id"]])["correct_supported"] for q in excl
+                                         if q["id"] in outputs[a] and not not_run(outputs[a][q["id"]])),
+                                 "n": sum(1 for q in excl if q["id"] in outputs[a] and not not_run(outputs[a][q["id"]]))}
+                             for a in arms} if excl else {}
     for t in sorted({q["template"] for q in qs}):
         idx = [i for i, q in enumerate(qs) if q["template"] == t]
         out["by_template"][t] = {a: f"{sum(scores[a][i]['correct_supported'] for i in idx)}/{len(idx)}" for a in arms}
@@ -201,6 +239,10 @@ def load_jsonl(path: Path) -> list[dict]:
     if not path.exists():
         return []
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
+def _p(p: float) -> str:
+    return "<0.001" if p < 0.001 else f"{p:.3f}"
 
 
 def markdown_table(summary: dict) -> str:
@@ -221,9 +263,19 @@ def markdown_table(summary: dict) -> str:
             f"| {names[a]} | {cs['k']}/{cs['n']} ({100 * cs['rate']:.1f}%) | {100 * cs['ci95'][0]:.1f}–{100 * cs['ci95'][1]:.1f}% "
             f"| {c['k']}/{c['n']} | {s['k']}/{s['n']} | {prov} | {r['answered_without_tool_evidence']} | {r['no_answer']} "
             f"| {r['mean_steps']:.1f} |")
-    lines += ["", "| Paired difference (correct with gold-matching citations) | Mean | 95% CI |", "|---|---|---|"]
+    if summary.get("not_run_scores"):
+        lines += ["", "On the questions left out, the arms that ran them scored (correct with gold-matching citations): "
+                  + ", ".join(f"{names[a]} " + (f"{v['k']}/{v['n']}" if v["n"] else "not run")
+                            for a, v in summary["not_run_scores"].items()) + "."]
+    lines += ["", "| Paired difference (correct with gold-matching citations) | Mean | 95% CI (questions) | 95% CI (templates) "
+              "| Discordant pairs, headline (x only / y only) | Exact McNemar p | Discordant pairs, answer only | Exact McNemar p |",
+              "|---|---|---|---|---|---|---|---|"]
     for k, v in summary["paired"].items():
-        lines.append(f"| {k} | {100 * v['diff']:+.1f} pts | {100 * v['ci95'][0]:+.1f} to {100 * v['ci95'][1]:+.1f} pts |")
+        mh, ma = v["mcnemar"]["correct_supported"], v["mcnemar"]["correct"]
+        ct = v["ci95_template_bootstrap"]
+        lines.append(f"| {k} | {100 * v['diff']:+.1f} pts | {100 * v['ci95'][0]:+.1f} to {100 * v['ci95'][1]:+.1f} pts "
+                     f"| {100 * ct[0]:+.1f} to {100 * ct[1]:+.1f} pts | {mh['a_only']} / {mh['b_only']} | {_p(mh['p_exact'])} "
+                     f"| {ma['a_only']} / {ma['b_only']} | {_p(ma['p_exact'])} |")
     arms = list(summary["arms"])
     lines += ["", "| Template | " + " | ".join(arms) + " |", "|---|" + "---|" * len(arms)]
     for t, row in summary["by_template"].items():

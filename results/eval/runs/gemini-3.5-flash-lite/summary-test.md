@@ -5,9 +5,11 @@ Held-out split: 8 questions from 2 templates. Not run in every arm (quota or out
 | Flat CSV in the prompt | 5/8 (62.5%) | 25.0–100.0% | 5/8 | 7/8 | n/a (no tools) | 8 | 0 | 1.0 |
 | Text-to-SQL agent | 8/8 (100.0%) | 100.0–100.0% | 8/8 | 8/8 | 8/8 | 0 | 0 | 3.1 |
 
-| Paired difference (correct with gold-matching citations) | Mean | 95% CI |
-|---|---|---|
-| sql-flat | +37.5 pts | +0.0 to +75.0 pts |
+On the questions left out, the arms that ran them scored (correct with gold-matching citations): Flat CSV in the prompt 11/40, Text-to-SQL agent not run.
+
+| Paired difference (correct with gold-matching citations) | Mean | 95% CI (questions) | 95% CI (templates) | Discordant pairs, headline (x only / y only) | Exact McNemar p | Discordant pairs, answer only | Exact McNemar p |
+|---|---|---|---|---|---|---|---|
+| sql-flat | +37.5 pts | +0.0 to +75.0 pts | +33.3 to +50.0 pts | 3 / 0 | 0.250 | 3 / 0 | 0.250 |
 
 | Template | flat | sql |
 |---|---|---|

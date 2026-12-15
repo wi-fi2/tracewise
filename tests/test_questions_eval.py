@@ -5,7 +5,18 @@ import duckdb
 import pytest
 
 from tracewise import kpi, mine
-from tracewise.evaluate import answer_correct, bootstrap, paired_bootstrap, provenance_ok, scope_csv, score, summarize, support_ok
+from tracewise.evaluate import (
+    answer_correct,
+    bootstrap,
+    cluster_paired_bootstrap,
+    mcnemar_exact,
+    paired_bootstrap,
+    provenance_ok,
+    scope_csv,
+    score,
+    summarize,
+    support_ok,
+)
 from tracewise.mine import CaseFilter
 from tracewise.questions import (
     build_questions,
@@ -125,6 +136,23 @@ def test_bootstrap_intervals():
     assert d == lo == hi == 0.0
     d, lo, hi = paired_bootstrap([1.0] * 30 + [0.0] * 10, [0.0] * 40)
     assert d == 0.75 and 0.55 <= lo < d < hi <= 0.9  # binomial SE at n=40 is about 0.07
+
+
+def test_exact_mcnemar_counts_discordant_pairs():
+    a = [True] * 30 + [True, True] + [False] * 8
+    b = [True] * 30 + [False, False] + [True] * 8
+    m = mcnemar_exact(a, b)
+    assert (m["a_only"], m["b_only"]) == (2, 8)
+    assert abs(m["p_exact"] - 2 * (1 + 10 + 45) / 2 ** 10) < 1e-12  # 0.109375
+    assert mcnemar_exact([True, False], [True, False])["p_exact"] == 1.0
+
+
+def test_template_bootstrap_resamples_whole_templates():
+    # Within each template both arms agree on every question: no resample of templates can show a difference.
+    a, b = [1.0, 1.0, 0.0, 0.0], [1.0, 1.0, 0.0, 0.0]
+    assert cluster_paired_bootstrap(a, b, ["t1", "t1", "t2", "t2"]) == (0.0, 0.0)
+    lo, hi = cluster_paired_bootstrap([1.0, 1.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0], ["t1", "t1", "t2", "t2"])
+    assert lo == 0.0 and hi == 1.0
 
 
 def test_summarize_pairs_arms_question_by_question():

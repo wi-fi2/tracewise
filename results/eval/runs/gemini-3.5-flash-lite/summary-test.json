@@ -83,7 +83,23 @@
    "ci95": [
     0.0,
     0.75
-   ]
+   ],
+   "ci95_template_bootstrap": [
+    0.3333333333333333,
+    0.5
+   ],
+   "mcnemar": {
+    "correct_supported": {
+     "a_only": 3,
+     "b_only": 0,
+     "p_exact": 0.25
+    },
+    "correct": {
+     "a_only": 3,
+     "b_only": 0,
+     "p_exact": 0.25
+    }
+   }
   }
  },
  "by_template": {
@@ -217,6 +233,16 @@
   "paid_before_gr-06": [
    "sql"
   ]
+ },
+ "not_run_scores": {
+  "flat": {
+   "k": 11,
+   "n": 40
+  },
+  "sql": {
+   "k": 0,
+   "n": 0
+  }
  },
  "model": "gemini-3.5-flash-lite"
 }

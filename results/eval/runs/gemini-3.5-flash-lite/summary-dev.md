@@ -6,11 +6,11 @@ Dev split: 12 questions from 4 templates.
 | Text-to-SQL agent | 12/12 (100.0%) | 100.0–100.0% | 12/12 | 12/12 | 11/12 | 0 | 0 | 2.7 |
 | Process-mining-tool agent | 12/12 (100.0%) | 100.0–100.0% | 12/12 | 12/12 | 11/12 | 0 | 0 | 2.6 |
 
-| Paired difference (correct with gold-matching citations) | Mean | 95% CI |
-|---|---|---|
-| pm-sql | +0.0 pts | +0.0 to +0.0 pts |
-| pm-flat | +25.0 pts | +0.0 to +50.0 pts |
-| sql-flat | +25.0 pts | +0.0 to +50.0 pts |
+| Paired difference (correct with gold-matching citations) | Mean | 95% CI (questions) | 95% CI (templates) | Discordant pairs, headline (x only / y only) | Exact McNemar p | Discordant pairs, answer only | Exact McNemar p |
+|---|---|---|---|---|---|---|---|
+| pm-sql | +0.0 pts | +0.0 to +0.0 pts | +0.0 to +0.0 pts | 0 / 0 | 1.000 | 0 / 0 | 1.000 |
+| pm-flat | +25.0 pts | +0.0 to +50.0 pts | +0.0 to +50.0 pts | 3 / 0 | 0.250 | 2 / 0 | 0.500 |
+| sql-flat | +25.0 pts | +0.0 to +50.0 pts | +0.0 to +50.0 pts | 3 / 0 | 0.250 | 2 / 0 | 0.500 |
 
 | Template | flat | sql | pm |
 |---|---|---|---|
