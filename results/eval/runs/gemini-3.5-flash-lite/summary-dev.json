@@ -31,6 +31,7 @@
      1.0
     ]
    },
+   "answered_without_tool_evidence": 12,
    "no_answer": 0,
    "mean_steps": 1.0
   },
@@ -62,6 +63,16 @@
      1.0
     ]
    },
+   "provenance": {
+    "k": 11,
+    "n": 12,
+    "rate": 0.9166666666666666,
+    "ci95": [
+     0.75,
+     1.0
+    ]
+   },
+   "answered_without_tool_evidence": 0,
    "no_answer": 0,
    "mean_steps": 2.6666666666666665
   },
@@ -93,6 +104,16 @@
      1.0
     ]
    },
+   "provenance": {
+    "k": 11,
+    "n": 12,
+    "rate": 0.9166666666666666,
+    "ci95": [
+     0.75,
+     1.0
+    ]
+   },
+   "answered_without_tool_evidence": 0,
    "no_answer": 0,
    "mean_steps": 2.5833333333333335
   }
@@ -142,5 +163,6 @@
    "pm": "3/3"
   }
  },
+ "not_run": {},
  "model": "gemini-3.5-flash-lite"
 }

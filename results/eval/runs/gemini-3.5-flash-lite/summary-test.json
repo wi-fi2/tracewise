@@ -31,6 +31,7 @@
      1.0
     ]
    },
+   "answered_without_tool_evidence": 8,
    "no_answer": 0,
    "mean_steps": 1.0
   },
@@ -62,6 +63,16 @@
      1.0
     ]
    },
+   "provenance": {
+    "k": 8,
+    "n": 8,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "answered_without_tool_evidence": 0,
    "no_answer": 0,
    "mean_steps": 3.125
   }

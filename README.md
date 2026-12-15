@@ -65,17 +65,22 @@ Model: `gemini-3.1-flash-lite` (Gemini API free tier, temperature 0) for all thr
 response is cached under [`results/llm-cache`](results/llm-cache) and the per-question outputs are in
 [`results/eval/runs/gemini-3.1-flash-lite`](results/eval/runs/gemini-3.1-flash-lite).
 
-Held-out split: 44 questions from 8 templates. "Correct + supported" means the answer matches the
-code-computed answer **and** the answer cites at least one case ID, all of them in the set of cases
-that support the gold answer. Intervals are 95% percentile bootstraps over questions (10,000 draws).
+Held-out split: 44 questions from 8 templates. The headline metric, **correct with gold-matching
+citations**, means the answer matches the code-computed answer **and** the answer cites at least one
+case ID, all of them in the set of cases that support the gold answer. That checks the citations
+against the gold, not where the agent got them, so a second check, **citations seen in own tool
+output**, asks whether every cited ID appears in the case IDs recorded from the agent's own tool
+results (computed from the saved outputs; only case-ID columns are recorded, so it is a lower bound on
+what the agent saw). The flat-CSV arm has no tools, so none of its 44 answers has query evidence and
+the check does not apply. Intervals are 95% percentile bootstraps over questions (10,000 draws).
 
-| Arm | Correct + supported | 95% CI | Correct answer | Supported by cited cases | No answer | Model calls per question |
-|---|---|---|---|---|---|---|
-| Flat CSV in the prompt | 18/44 (40.9%) | 27.3–56.8% | 19/44 | 25/44 | 0 | 1.0 |
-| Text-to-SQL agent | **40/44 (90.9%)** | 81.8–97.7% | 40/44 | 41/44 | 3 | 3.5 |
-| Process-mining-tool agent | 34/44 (77.3%) | 63.6–88.6% | 37/44 | 36/44 | 5 | 4.2 |
+| Arm | Correct with gold-matching citations | 95% CI | Correct answer | Citations match gold | Citations seen in own tool output | Answered with no query evidence | No answer | Model calls per question |
+|---|---|---|---|---|---|---|---|---|
+| Flat CSV in the prompt | 18/44 (40.9%) | 27.3–56.8% | 19/44 | 25/44 | n/a (no tools) | 44 | 0 | 1.0 |
+| Text-to-SQL agent | **40/44 (90.9%)** | 81.8–97.7% | 40/44 | 41/44 | 41/44 | 0 | 3 | 3.5 |
+| Process-mining-tool agent | 34/44 (77.3%) | 63.6–88.6% | 37/44 | 36/44 | 36/44 | 0 | 5 | 4.2 |
 
-| Paired difference (correct + supported) | Mean | 95% CI |
+| Paired difference (correct with gold-matching citations) | Mean | 95% CI |
 |---|---|---|
 | PM tools − text-to-SQL | −13.6 pts | −27.3 to 0.0 pts |
 | PM tools − flat CSV | +36.4 pts | +20.5 to +52.3 pts |
@@ -96,7 +101,8 @@ that support the gold answer. Intervals are 95% percentile bootstraps over quest
 
 - **Tools that compute beat a model that reads.** Even with every event of the question's scope in
   the prompt (up to 411 rows), the flat-CSV arm counted, took medians and compared timestamps wrongly
-  on most questions. It got no median and no variant count right, and 10 of its 44 answers cited case
+  on most questions. It got no median right and one variant count (`top_variant_count-05`), and that one
+  failed the citation check, so the arm scores 0/6 on variant counts; 10 of its 44 answers cited case
   IDs outside the supporting set.
 - **The process-mining tools did not help this model.** The agent that had them used one in only 9
   of 44 questions (6 `variants` calls, 3 `case_events`); otherwise it wrote SQL, like the text-to-SQL
@@ -204,8 +210,10 @@ Both agents get at most 10 model calls per question.
 
 **Scoring.** Integers must match exactly; days within 0.011; EUR within 0.1%; a case answer must be
 one of the tied gold cases; an activity must match ignoring case and quotes. A question is
-"supported" if the answer cites at least one case ID and every cited ID is in the gold support set
-(the cases that make up the answer). The headline needs both. Arm differences use a paired bootstrap
+"supported" (citations match gold) if the answer cites at least one case ID and every cited ID is in
+the gold support set (the cases that make up the answer). The headline, correct with gold-matching
+citations, needs both. Citation provenance is reported beside it: every cited ID must appear in the
+case IDs recorded from the agent's own successful tool calls. Arm differences use a paired bootstrap
 over questions.
 
 ## Limits

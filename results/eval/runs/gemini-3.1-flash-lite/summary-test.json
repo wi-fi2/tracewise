@@ -31,6 +31,7 @@
      0.7045454545454546
     ]
    },
+   "answered_without_tool_evidence": 44,
    "no_answer": 0,
    "mean_steps": 1.0
   },
@@ -62,6 +63,16 @@
      1.0
     ]
    },
+   "provenance": {
+    "k": 41,
+    "n": 44,
+    "rate": 0.9318181818181818,
+    "ci95": [
+     0.8409090909090909,
+     1.0
+    ]
+   },
+   "answered_without_tool_evidence": 0,
    "no_answer": 3,
    "mean_steps": 3.522727272727273
   },
@@ -93,6 +104,16 @@
      0.9318181818181818
     ]
    },
+   "provenance": {
+    "k": 36,
+    "n": 44,
+    "rate": 0.8181818181818182,
+    "ci95": [
+     0.7045454545454546,
+     0.9318181818181818
+    ]
+   },
+   "answered_without_tool_evidence": 0,
    "no_answer": 5,
    "mean_steps": 4.2272727272727275
   }

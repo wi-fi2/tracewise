@@ -5,7 +5,7 @@ import duckdb
 import pytest
 
 from tracewise import kpi, mine
-from tracewise.evaluate import answer_correct, bootstrap, paired_bootstrap, scope_csv, score, summarize, support_ok
+from tracewise.evaluate import answer_correct, bootstrap, paired_bootstrap, provenance_ok, scope_csv, score, summarize, support_ok
 from tracewise.mine import CaseFilter
 from tracewise.questions import (
     build_questions,
@@ -105,6 +105,17 @@ def test_support_requires_cited_cases_all_in_the_gold_set():
     assert support_ok(gold, ["4500000001_00010"])
     assert not support_ok(gold, [])
     assert not support_ok(gold, ["4500000001_00010", "4500000009_00010"])
+
+
+def test_provenance_needs_every_cited_id_in_the_agents_own_tool_results():
+    ev = [{"tool": "sql", "case_ids": ["4500000001_00010,4500000002_00010"]},  # string_agg output: one recorded string
+          {"tool": "sql", "case_ids": ["4500000003_00010"], "error": "bad query"}]
+    assert provenance_ok({"case_ids": ["4500000001_00010", "4500000002_00010"], "evidence": ev})
+    assert not provenance_ok({"case_ids": ["4500000001_00010", "4500000003_00010"], "evidence": ev})  # only from a failed call
+    assert not provenance_ok({"case_ids": [], "evidence": ev})
+    s = score({"gold": {"kind": "int", "answer": "1", "support": ["4500000009_00010"]}},
+              {"answer": "1", "case_ids": ["4500000009_00010"], "evidence": []})
+    assert s["correct_supported"] and not s["provenance"] and s["no_evidence"]
 
 
 def test_bootstrap_intervals():

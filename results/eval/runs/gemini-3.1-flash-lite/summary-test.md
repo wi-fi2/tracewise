@@ -1,12 +1,12 @@
 Held-out split: 44 questions from 8 templates. Not run in every arm (quota or outage), so left out: paid_before_gr-03, paid_before_gr-04, paid_before_gr-05, paid_before_gr-06.
 
-| Arm | Correct + supported | 95% CI | Correct answer | Supported by cited cases | No answer | Mean model calls |
-|---|---|---|---|---|---|---|
-| Flat CSV in the prompt | 18/44 (40.9%) | 27.3–56.8% | 19/44 | 25/44 | 0 | 1.0 |
-| Text-to-SQL agent | 40/44 (90.9%) | 81.8–97.7% | 40/44 | 41/44 | 3 | 3.5 |
-| Process-mining-tool agent | 34/44 (77.3%) | 63.6–88.6% | 37/44 | 36/44 | 5 | 4.2 |
+| Arm | Correct with gold-matching citations | 95% CI | Correct answer | Citations match gold | Citations seen in own tool output | Answered with no query evidence | No answer | Mean model calls |
+|---|---|---|---|---|---|---|---|---|
+| Flat CSV in the prompt | 18/44 (40.9%) | 27.3–56.8% | 19/44 | 25/44 | n/a (no tools) | 44 | 0 | 1.0 |
+| Text-to-SQL agent | 40/44 (90.9%) | 81.8–97.7% | 40/44 | 41/44 | 41/44 | 0 | 3 | 3.5 |
+| Process-mining-tool agent | 34/44 (77.3%) | 63.6–88.6% | 37/44 | 36/44 | 36/44 | 0 | 5 | 4.2 |
 
-| Paired difference (correct + supported) | Mean | 95% CI |
+| Paired difference (correct with gold-matching citations) | Mean | 95% CI |
 |---|---|---|
 | pm-sql | -13.6 pts | -27.3 to +0.0 pts |
 | pm-flat | +36.4 pts | +20.5 to +52.3 pts |
