@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "EqQBCqEBAVjVB3smh+diD/HAeLsdLLejmO4EI7THa3HIEc7bjRaFWdC+mO3PTnvJCbpMcR7meR8rDQ99zdcZK9AGVo7GmpKsukcB6oC8MdfkWl/jDB5UNGhInsQpYmLh5NnOEJjjXjF9waUhL12Mu54Et7zro59YFgoUNE/z8t4TNFbXxOmpyCjwGwncGK0n9y7GVYkj/ixQbC7G4uWLerpQtJGYslk="
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"\\nWITH ordered_events AS (\\n    SELECT \\n        e.case_id,\\n        e.activity,\\n        LEAD(e.activity) OVER (PARTITION BY e.case_id ORDER BY e.ts, e.event_idx) AS next_activity\\n    FROM events e\\n    JOIN cases c ON e.case_id = c.case_id\\n    WHERE c.vendor = 'vendorID_1302'\\n)\\nSELECT \\n    next_activity,\\n    COUNT(*) AS cnt\\nFROM ordered_events\\nWHERE activity = 'Vendor creates invoice'\\n  AND next_activity IS NOT NULL\\nGROUP BY next_activity\\nORDER BY cnt DESC\\nLIMIT 5;\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_7151077832994369172",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 168,
+  "prompt_tokens": 598,
+  "total_tokens": 766
+ }
+}

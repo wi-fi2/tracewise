@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "EqMBCqABAVjVB3uEPTvJ+h5rjDfsssDGzvaDF1Q+COkRzjrqrASMGGay8h2CLq644YWYNtmL8alyViQv5+M96epjSZjlPRcb/dVYkJQl18o1TjbdaRubCS0Ir/Ju3BRR3EXni9MwvIXywiTV13/Qffb3yIMA6FUBPXgTkqfrlsDJwgQAm8KSb3GrgnIzIq1dOOiMrDdfnj/0RB0bq2F2kzH53cuKsA=="
+     }
+    },
+    "function": {
+     "arguments": "{\"case_ids\":[\"4507010380_00010\",\"4507000373_00030\",\"4507000973_00010\",\"4507017470_00020\",\"4507017470_00010\",\"4507000373_00010\"],\"explanation\":\"For vendor vendorID_0180, 'Clear Invoice' is the most frequent activity to directly follow 'Record Invoice Receipt' within cases.\",\"answer\":\"Clear Invoice\"}",
+     "name": "final_answer"
+    },
+    "id": "call_12121767784980514725",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 170,
+  "prompt_tokens": 1467,
+  "total_tokens": 1637
+ }
+}

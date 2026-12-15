@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\"answer\": \"Vendor creates invoice\", \"case_ids\": [\"4507005424_00010\", \"4507010747_00010\", \"4507016013_00010\", \"4507016948_00010\", \"4507022227_00010\", \"4507037212_00010\", \"4507037405_00010\", \"4507041976_00010\", \"4508044501_00010\", \"4508044976_00010\", \"4508046155_00010\", \"4508064400_00010\"], \"explanation\": \"Across the provided cases, 'Vendor creates invoice' is the most frequent activity occurring directly after 'Create Purchase Order Item'.\"}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "EqQBCqEBAVjVB3uHnOl2oG0GsjlBBSz+hyIKDeVgGZP/cw9XfEYs3aNcOXorPme0/vSOYuFYNw5RjJVnO5rx2jWNdOBRa+EgTuFmOAdmBmKBRYC3Ss03Dba0jzEDn9GCJRviiXJHQaZIG+KUSKRGDA1joY4AOyPkaseIbL6esGhPnJmwtgsZbfR7t04ho5j6lTNKkQGrFH30o4Pmsyp0CyXHLJZVf3Q="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 258,
+  "prompt_tokens": 17796,
+  "total_tokens": 18054
+ }
+}

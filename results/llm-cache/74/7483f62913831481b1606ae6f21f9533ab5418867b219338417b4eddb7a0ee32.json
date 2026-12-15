@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "EqMBCqABAVjVB3vl91kbQ+7hN8z9qKdURHiU0scyHvM7fG3a3ch7LvJkpAl0kGcIxa2SJd2OYiCFZWS9BZVUSDxhDzn4CQXQZg7gnOkov17WkBoxQHpVZJRvICyl7khM5j/1eD1fGfwZYii+db2ccuKw3RPXD5u1Iz4x93Zo56jYpVvWiqM4CA2AtNI0EcxRNGCowrSM5pqjUZRHrFyKIjzk5UJDKg=="
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"SELECT \\n  ROUND(EXTRACT(EPOCH FROM (\\n    (SELECT ts FROM events WHERE case_id = '4508043128_00010' AND activity = 'Clear Invoice' ORDER BY ts, event_idx LIMIT 1) -\\n    (SELECT ts FROM events WHERE case_id = '4508043128_00010' AND activity = 'Create Purchase Order Item' ORDER BY ts, event_idx LIMIT 1)\\n  )) / 86400.0, 2) AS days_diff\"}",
+     "name": "sql"
+    },
+    "id": "call_464071628688337632",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 146,
+  "prompt_tokens": 940,
+  "total_tokens": 1086
+ }
+}

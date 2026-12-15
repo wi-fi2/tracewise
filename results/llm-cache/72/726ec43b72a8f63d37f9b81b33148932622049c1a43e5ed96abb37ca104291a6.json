@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "EqQBCqEBAVjVB3vcKyA1E/EyOTG/+ToNmCzi8gXSBEZbeqdn8YS7wFy1e1EMqEZvrZ7gx2vYZqwDoJ7xPbq8q09ojVy8eRN9cOuknFVjMss1fvEKuFRc1ooV4MWcO+QYZ3eaAyfTG9fN7PcLnIp3+XflaZOpJrIK4zNcz+PpqEcuS6M2YZSIWcQDb6DZPA93waIBhxyGCFzgLlvKKVoRwZk33yumhBI="
+     }
+    },
+    "function": {
+     "arguments": "{\"case_ids\":[\"4507017587_00010\",\"4507018613_00010\",\"4507019526_00010\",\"4507032917_00010\",\"4507034893_00010\"],\"answer\":\"Receive Order Confirmation\",\"explanation\":\"For vendorID_0964, 'Receive Order Confirmation' is the activity that most frequently directly follows 'Create Purchase Order Item' (28 occurrences).\"}",
+     "name": "final_answer"
+    },
+    "id": "call_11889429392139331516",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 155,
+  "prompt_tokens": 3669,
+  "total_tokens": 3824
+ }
+}

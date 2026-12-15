@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "EqQBCqEBAVjVB3tKEr9VK/BPOpdS6XDynjrMAD2UogF7RC+16hc5VrRrhBXzXq294MzCSCrVAVDjVF2dMKIs77OHz9H1CYVQABO95KKof3GsWTADxW1YgKKWPycW3rrJDou1lHfX80VBmfqVSJyaZqQVc8azeadW/Y9goXfkw8FARcqpt9RY8E4Zu4/TaZYeecHLgi9caekKT++9V5M5lgvbUC7UL8o="
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"\\nSELECT \\n    ROUND(\\n        EXTRACT(EPOCH FROM (\\n            MAX(CASE WHEN activity = 'Clear Invoice' THEN ts END) - \\n            MIN(CASE WHEN activity = 'Create Purchase Order Item' THEN ts END)\\n        )) / 86400.0, \\n        2\\n    ) AS diff_days\\nFROM events\\nWHERE case_id = '4507027622_00020'\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_222395208629959741",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 117,
+  "prompt_tokens": 942,
+  "total_tokens": 1059
+ }
+}

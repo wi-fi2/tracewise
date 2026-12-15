@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "EqQBCqEBAVjVB3u+rvdd0xqDhW/rSN6d5lSOYVvvTlEe8ATFcZRKMUors4XWi+qV3/ki8ptfBpHQAae+mwQas5iIyf3jObxaTTyQ9g/ailNVwQQBV5p0UF9cniXNrO+N6N8i8ky87T/tlTbHjJajv3ZoovKDYPaDHRJ7oEYfR+1u6KhFFdXkZVgf2Ld10XOtCsji6shDJoiedjteOM7Os0zdzQln+nE="
+     }
+    },
+    "function": {
+     "arguments": "{\"answer\":\"Record Goods Receipt\",\"case_ids\":[\"4507019525_00030\",\"4507019525_00040\",\"4507034265_00010\",\"4507014749_00020\",\"4507019525_00020\",\"4508061408_00010\",\"4507014749_00010\",\"4507019525_00010\",\"4508053756_00010\",\"4508046873_00010\",\"4508046873_00020\",\"4508053756_00020\"],\"explanation\":\"By ordering events within each case by timestamp and event_idx, we found that 'Record Goods Receipt' most frequently directly follows 'Vendor creates invoice' for vendor vendorID_1302.\"}",
+     "name": "final_answer"
+    },
+    "id": "call_1350899254826391656",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 295,
+  "prompt_tokens": 1424,
+  "total_tokens": 1719
+ }
+}

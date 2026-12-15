@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\n  \"answer\": 80.23,\n  \"case_ids\": [\n    \"4507027622_00020\"\n  ],\n  \"explanation\": \"The time between the 'Create Purchase Order Item' event on 2018-05-07 10:36 and the 'Clear Invoice' event on 2018-07-26 16:08 is 80.23 days.\"\n}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "EqMBCqABAVjVB3tT29ij2yjy9WfRT9G4vsGyOjYxA413ECEs7r4kQbu2XLPowCbsxfFxy890zsPWmWc2jPPobHwRutoZx/9qGiU6q7tthW6F2sCXD2k7Bwa/YEovSayP4b0315q4lj/tl/foeAkwJZI8Lle5d8JWDP3v/SFELhSVO0LtPshNS6ztUDcm6+tEnPvnUV1lQzomer2z7TuaEiTTdjNLjA=="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 115,
+  "prompt_tokens": 497,
+  "total_tokens": 612
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "EqMBCqABAVjVB3tt3vEoD2NbdSlqnNVsq9vQFGMoNXph4DMYc3p7NBvIDPPjWE5mmFEgEMJXu3zF79Xg7Z+9uoRXUH7IJPLmYzwBqD3cII8perfteNzgeklUl/qJUMfypORsfZxEMwSRrLsh8QB7NWp4LYCDa2EH3h0MINfLY22RY77zuNXK3N7Tf/debjeOnzfE3Y2bCG3a1vn4AqAsD655uiaQnA=="
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"\\nSELECT \\n    EXTRACT(EPOCH FROM ('2018-07-05 12:12:00'::TIMESTAMP - '2018-04-19 16:26:00'::TIMESTAMP)) / 86400.0 as diff_days;\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_17295461980205450694",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 87,
+  "prompt_tokens": 844,
+  "total_tokens": 931
+ }
+}

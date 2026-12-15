@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\"answer\": \"Record Goods Receipt\", \"case_ids\": [\"4507014749_00010\", \"4507014749_00020\", \"4507019525_00010\", \"4507019525_00020\", \"4507019525_00030\", \"4507019525_00040\", \"4507034265_00010\", \"4508046873_00010\", \"4508046873_00020\", \"4508053756_00010\", \"4508053756_00020\", \"4508061408_00010\"], \"explanation\": \"In all listed cases where 'Vendor creates invoice' occurs, the immediately following activity in the sequence is 'Record Goods Receipt'.\"}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "EqQBCqEBAVjVB3t/9FcrDppjybeayKUQNyuL/8zwK9dGVFzqlOjh5pkN5H8OW69jXDfrvMh4RrDdbcGkJBQrT4KPxpZL1N/yPntMOzLOTiwKsGEnJTpkypLuwTshAvuEYXnjpoJbaUj6WZ0yOEIP2rUSE/RiiYPtlFGjKTH6yN2996f9rkm6ZAUWts9yyW85gyPfcx5M6a78rQ10hNJtDH47xPCNk4Y="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 259,
+  "prompt_tokens": 5013,
+  "total_tokens": 5272
+ }
+}

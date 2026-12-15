@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\n  \"answer\": 1,\n  \"case_ids\": [\n    \"4508066562_00010\"\n  ],\n  \"explanation\": \"Case 4508066562_00010 has a 'Record Goods Receipt' event on 2018-12-03 14:25, which falls in December 2018.\"\n}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "EqMBCqABAVjVB3tj3q3h5HVoQ30C865s6WeZrRs7N8YN1ufLmYjJI6jT4pmD2CltKxx4DHbrhqcBLa+QgtI23iCyWvO4aUM2XKnDhHC+n0hS3Ic9cqOwAjbuga6FzL3DaaNCQYrvxDLGHsuUuiPorCxU5azmtaQiGPLEFKrn9KKmlZtwyuoHQevc8mZqxk/cO4nC6BTMDxomqk44LsA0y1IH7siBlw=="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 103,
+  "prompt_tokens": 2898,
+  "total_tokens": 3001
+ }
+}

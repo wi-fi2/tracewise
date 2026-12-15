@@ -66,6 +66,17 @@ def cmd_mine(args) -> None:
         print(" | ".join(str(v) for v in row))
 
 
+def cmd_value(args) -> None:
+    from .value import measured, scenario_tables
+
+    m = measured(connect(_db(args), read_only=True))
+    path = RESULTS / "value_case.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(m, indent=1) + "\n")
+    print(scenario_tables(m))
+    print(f"\nmeasured inputs -> {path}")
+
+
 def cmd_audit(args) -> None:
     _print(kpi.audit_sample(connect(_db(args), read_only=True), args.flag, args.n, args.seed))
 
@@ -97,8 +108,8 @@ def cmd_eval_run(args) -> None:
         questions = [q for q in questions if q["template"] in args.templates.split(",")]
     questions = questions[: args.limit] if args.limit else questions
     con = open_readonly(_db(args))
-    llm = _llm(args)
     for arm in args.arms.split(","):
+        llm = _llm(args)
         path = RESULTS / "eval" / f"{args.split}-{arm}.jsonl"
         done = {r["id"]: r for r in load_jsonl(path)}
         if args.retry_errors:
@@ -116,7 +127,11 @@ def cmd_eval_run(args) -> None:
             print(f"{arm} {q['id']}: {ans.answer!r} (gold {q['gold']['answer']}) {ans.error or ''}", flush=True)
             if ans.error and "quota" in ans.error:
                 sys.exit("daily quota exhausted; rerun later to continue (finished questions are kept)")
-    print(llm.usage)
+        # API usage of this invocation (cached replies cost nothing and are counted separately)
+        usage_path = RESULTS / "eval" / f"{args.split}-{arm}-usage.jsonl"
+        with usage_path.open("a") as fh:
+            fh.write(json.dumps({"model": llm.name, **llm.usage.__dict__}) + "\n")
+        print(arm, llm.usage)
 
 
 def cmd_eval_score(args) -> None:
@@ -159,6 +174,7 @@ def main(argv: list[str] | None = None) -> None:
     s.set_defaults(fn=cmd_sample_db)
 
     sub.add_parser("kpi", help="log-wide KPI totals").set_defaults(fn=cmd_kpi)
+    sub.add_parser("value", help="measured inputs and scenario tables for docs/value-case.md").set_defaults(fn=cmd_value)
 
     s = sub.add_parser("mine", help="variants, dfg, throughput, rework or conformance")
     s.add_argument("analysis", choices=["variants", "dfg", "throughput", "rework", "conformance"])

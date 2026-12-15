@@ -1,0 +1,46 @@
+{
+ "invoice_before_po": {
+  "n_cases": 3693,
+  "n_cases_total": 251734,
+  "po_value_eur": 49659054.0
+ },
+ "invoice_before_gr": {
+  "n_cases": 0,
+  "n_cases_total": 251734,
+  "po_value_eur": 0.0,
+  "n_cases_in_scope": 15182
+ },
+ "paid_before_gr": {
+  "n_cases": 97,
+  "n_cases_total": 251734,
+  "po_value_eur": 178261.0,
+  "n_cases_in_scope": 236192
+ },
+ "rework": {
+  "n_cases": 26489,
+  "n_cases_total": 251734,
+  "po_value_eur": 229997549.0
+ },
+ "any_flag": {
+  "n_cases": 30082,
+  "po_value_eur": 253480570.0
+ },
+ "all_cases": {
+  "n_cases": 251734,
+  "po_value_eur": 996818747.0
+ },
+ "invoice_to_clear_days": {
+  "n_cases": 183269,
+  "median": 42.051,
+  "p90": 97.113
+ },
+ "change_events": {
+  "change_price": 12423,
+  "change_quantity": 21449
+ },
+ "invoice_before_po_dated_before_2017": {
+  "n_cases": 72,
+  "po_value_eur": 223761.0
+ },
+ "paid_before_gr_with_manual_block_release": 94
+}

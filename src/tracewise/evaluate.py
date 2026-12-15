@@ -173,7 +173,8 @@ def load_jsonl(path: Path) -> list[dict]:
 def markdown_table(summary: dict) -> str:
     names = {"flat": "Flat CSV in the prompt", "sql": "Text-to-SQL agent", "pm": "Process-mining-tool agent"}
     lines = [
-        f"Held-out split: {summary['n_questions']} questions from {summary['n_templates']} templates.",
+        f"{'Held-out' if summary['split'] == 'test' else 'Dev'} split: {summary['n_questions']} questions from "
+        f"{summary['n_templates']} templates.",
         "",
         "| Arm | Correct + supported | 95% CI | Correct answer | Supported by cited cases | No answer | Mean model calls |",
         "|---|---|---|---|---|---|---|",

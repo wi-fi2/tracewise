@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "EqQBCqEBAVjVB3u6Gj+nr0qlznpK+/jtVEWmVBRkTo9idsPRAlGIbSfTwvquccc58tHYHF3Ah7QE3YPy5CnTavygUiMWfh2Qly8g7w9bgskLZ8tVygLA9Sf7JIALCK1/DNAX6njNpiYEI5DwPU0qWgaiWrXQdRCroWBvzBNHWe47sRpiyGd+5xBhaLA6l/7/vMNk9zTkYok7crWgEQQLkIUT9SHzEEY="
+     }
+    },
+    "function": {
+     "arguments": "{\"answer\":\"3\",\"explanation\":\"Counted the 'Record Goods Receipt' events for vendorID_0776 that occurred in August 2018 (2018-08).\",\"case_ids\":[\"4508042120_00010\",\"4508045197_00010\",\"4508047688_00010\"]}",
+     "name": "final_answer"
+    },
+    "id": "call_13107071735589516178",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 118,
+  "prompt_tokens": 849,
+  "total_tokens": 967
+ }
+}

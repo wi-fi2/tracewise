@@ -44,7 +44,7 @@ for col, flag in zip(cols[1:], mine.FLAGS):
 tab_ask, tab_queue = st.tabs(["Ask", "Exception queue"])
 
 with tab_ask:
-    default_q = "For vendor vendorID_0778, how many cases have an invoice dated before the purchase order item?"
+    default_q = "For vendor vendorID_1851, how many cases have an invoice dated before the purchase order item was created?"
     question = st.text_input("Question", default_q)
     replay = st.toggle("Cached answers only (no API call)", value=not os.environ.get("GEMINI_API_KEY"))
     if st.button("Ask") and question:

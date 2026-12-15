@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\n  \"answer\": 2,\n  \"case_ids\": [\n    \"4508042120_00010\",\n    \"4508045197_00010\"\n  ],\n  \"explanation\": \"There are 2 'Record Goods Receipt' events in August 2018 (2018-08) for the cases in the log.\"\n}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "EqMBCqABAVjVB3sSypTq1m3KVgV/UHkeEDTTOnmQ+6fWPQ8A94BEx6m2Y4qNtOb+rSQVq40JWn7hnCT/ZBYuy2qCbgrB/Z7mPuqZZpMHGDrJs4BlFRC3Zvu/wSuVY7EFaQl5/4IN8v9thBSp07VKiUY0r+LNvKnJixywSocISaH/YQwIQiYncoTxODvLGxJaOQ50VgDBrOrbFjPfxLsAKGycUQQrMQ=="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 102,
+  "prompt_tokens": 13342,
+  "total_tokens": 13444
+ }
+}

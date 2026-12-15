@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[dev,demo]"
+      - run: ruff check .
+      - run: pytest -q
+
+  # Everything below runs without an API key: the sample database is built from committed Parquet,
+  # the agent answers from committed LLM responses, and the evaluation is re-scored from committed outputs.
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: tracewise sample-db
+      - run: tracewise kpi
+      - run: tracewise ask --replay "For vendor vendorID_1851, how many cases have an invoice dated before the purchase order item was created?"
+      - name: Re-score the committed evaluation outputs and check the summary is unchanged
+        run: |
+          tracewise eval score --split test
+          git diff --exit-code results/eval/summary-test.json results/eval/summary-test.md

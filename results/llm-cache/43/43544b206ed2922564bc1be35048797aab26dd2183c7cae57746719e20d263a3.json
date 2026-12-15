@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "EqMBCqABAVjVB3vEykmRV6vCO53DB6ofJtleTpeoJ0JekgMRktC/EOzvQ4Ps0MOooIuGlmzh4pvrV+CU9xxHsIZGtISY51Xs5p7R0f1mtDeqbUoR7aBUDOd55K7gIDGkqEjoK2ZmQtvSuYQDSqoKhCb+/GCJ4wNCximZ4gYgtcXI1LDpB2H9UIuIZBVMqSdkNqVEQhHSg5Wm4Wnpat7KaLmPYKmquw=="
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"\\nWITH ev AS (\\n    SELECT case_id, activity, ts,\\n           ROW_NUMBER() OVER (PARTITION BY case_id, activity ORDER BY ts, event_idx) as rn\\n    FROM events\\n    WHERE case_id = '4507024367_00010'\\n      AND activity IN ('Create Purchase Order Item', 'Clear Invoice')\\n)\\nSELECT \\n    MAX(CASE WHEN activity = 'Create Purchase Order Item' AND rn = 1 THEN ts END) as t_create,\\n    MAX(CASE WHEN activity = 'Clear Invoice' AND rn = 1 THEN ts END) as t_clear\\nFROM ev;\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_16177005227759290567",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 163,
+  "prompt_tokens": 604,
+  "total_tokens": 767
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "EqMBCqABAVjVB3tTzoQieXgjytAflbJ9+4qnoXAiTQf3AZijyTA/2sPIZ0I/79Dc1Mn9gDo713ggR/VSVqQ7vNaq+AT8ZMPKksQJIS4kS7DjCAlnrnvRw9kf9T+dSqvTuMbn/Wd7DnDOYmL10lDJ5QmJ6WjrjoOUr5OqZQ6tk7T6yNBwr4J76IrovGojPzF475ti/s0vGY/7+55S+MboswwFvnzSvw=="
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"\\nWITH ordered_events AS (\\n    SELECT \\n        e.case_id,\\n        e.activity,\\n        LAG(e.activity) OVER (PARTITION BY e.case_id ORDER BY e.ts, e.event_idx) AS prev_activity\\n    FROM events e\\n    JOIN cases c ON e.case_id = c.case_id\\n    WHERE c.vendor = 'vendorID_0180'\\n)\\nSELECT activity AS next_activity, COUNT(*) AS cnt\\nFROM ordered_events\\nWHERE prev_activity = 'Record Invoice Receipt'\\nGROUP BY activity\\nORDER BY cnt DESC\\nLIMIT 5;\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_14783440217001038364",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 155,
+  "prompt_tokens": 871,
+  "total_tokens": 1026
+ }
+}

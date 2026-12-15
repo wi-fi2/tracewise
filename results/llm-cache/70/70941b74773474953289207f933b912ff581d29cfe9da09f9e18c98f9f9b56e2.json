@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "EqMBCqABAVjVB3vpSDSyq6UJqI86LWMAxVgk7sNE/7tWwyV9u5OioYeWxz4ghJYAcx6p3rpaWaCjqOucRqToGHGmFja/bJE2OAWE12CO/vs47f0j27xafbaDJEeb/PpjyMhsa5DOHH0qR1juiefWPqVlR16n5RLM3f8PBlb2ccYWTKbMr8vNauAfy6OTufvXD4PuEjw/atAaWLGKTiZvn69mLl+HnQ=="
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"SELECT e.case_id FROM (\\n  SELECT activity, LEAD(activity) OVER (PARTITION BY e.case_id ORDER BY ts, event_idx) as next_act, e.case_id\\n  FROM events e\\n  JOIN cases c ON e.case_id = c.case_id\\n  WHERE c.vendor = 'vendorID_1302'\\n) t\\nWHERE activity = 'Vendor creates invoice' AND next_act = 'Record Goods Receipt'\"}",
+     "name": "sql"
+    },
+    "id": "call_11828072098982618529",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 118,
+  "prompt_tokens": 3342,
+  "total_tokens": 3460
+ }
+}

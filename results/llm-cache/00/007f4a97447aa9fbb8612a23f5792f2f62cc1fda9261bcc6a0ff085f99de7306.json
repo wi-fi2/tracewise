@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "EqMBCqABAVjVB3uA1SFHbrCQHlhRhTWCRO360KskGMTijNzmYyzBeYb1Imuurq1dIZFhunBleuypF251fVChF3f9/saBoPGuoTY77JZ2RxLxdwTZ896L4KMMlFXFff6j09Tcdo3pUKCKQ2f3kvmBKyRJ8F7VkiE334G8bJKFgQ+VjPwc/6ZBt7r8tYiD/IEIY7S0mYLlR2B0uTnJzdLG9hffFzVcrw=="
+     }
+    },
+    "function": {
+     "arguments": "{\"filter\":{\"vendor\":\"vendorID_0180\"},\"from_activity\":\"Record Invoice Receipt\"}",
+     "name": "directly_follows"
+    },
+    "id": "call_16294902471029924903",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 34,
+  "prompt_tokens": 2877,
+  "total_tokens": 2911
+ }
+}

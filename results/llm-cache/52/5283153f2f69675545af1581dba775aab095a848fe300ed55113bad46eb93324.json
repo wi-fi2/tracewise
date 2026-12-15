@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\n  \"answer\": 4,\n  \"case_ids\": [\n    \"4507005959_00010\",\n    \"4507011852_00010\",\n    \"4508064582_00010\",\n    \"4508073303_00010\"\n  ],\n  \"explanation\": \"Four cases contain at least one 'Change Price' or 'Change Quantity' event.\"\n}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "EqQBCqEBAVjVB3tF5jtDCp747DnR8MArQQzcYX05nZ92vznDzFNLBUnhXsBe88Z77S+mpOAB5Mw86Onx6r2rxCi6GxPdLZvBtjAsaNgRr8hlMlz8vM8I8JAR8SXZ4991HHz5sKB3ZfqTZs1m42iHG1i6hDWbA1LMkdEV2qvaplpfursdhbLVu6bXpnlai1dwfhzFIl+zkaMmPm9scS/cV7e+fuzqCp4="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 125,
+  "prompt_tokens": 3393,
+  "total_tokens": 3518
+ }
+}

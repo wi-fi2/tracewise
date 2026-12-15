@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "EqQBCqEBAVjVB3utkOjEF/Vcf/Ycrs0skbljszmVPz7eRBFCs/l7JuR7p7vlJtzKNlELsNrZk9UsA9E7CE3Wz0wFNT3cWZhH5tA4/GouBxz/+hQ+i7Q+UQ4++aXQVBaWL98r6T1HrCBmcYl949PaEUO49uH2EEQ1oLHbM+9ZbtjOKCn1ETv862oBcFkBnIiL9nch4AUk06suCOx2zOGi8sxNniQkdF4="
+     }
+    },
+    "function": {
+     "arguments": "{\"case_ids\":[\"4507027622_00020\"],\"answer\":\"80.23\",\"explanation\":\"The difference in days between the first 'Create Purchase Order Item' event (2018-05-07 10:36:00) and the first 'Clear Invoice' event (2018-07-26 16:08:00) for case 4507027622_00020 is 80.23 days.\"}",
+     "name": "final_answer"
+    },
+    "id": "call_17899873127467548835",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 141,
+  "prompt_tokens": 1095,
+  "total_tokens": 1236
+ }
+}

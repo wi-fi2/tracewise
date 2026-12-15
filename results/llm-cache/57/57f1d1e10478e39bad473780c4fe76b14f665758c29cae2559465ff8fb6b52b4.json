@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "EqMBCqABAVjVB3vO5rTyLXMf4Fm4j+CT0Qvcdmu61gKMUeg+1oktLMc6LongSOYjA+NQrpVBtVMwDijNhHjVp/f0buzEnGE0kro6vg/C4wqp+49daL19I02SBe/cMozlA02xk4QHog0ycyer8/BHvm0m31qPhnVwvUbh/1oCGsdrITq8lsXR0HrM/8BHRahQ9BqRFodxMzOxI/ZX/9Nq/JQKfJg87Q=="
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"\\nWITH ordered_events AS (\\n    SELECT \\n        e.case_id,\\n        e.activity AS current_activity,\\n        LEAD(e.activity) OVER (PARTITION BY e.case_id ORDER BY e.ts, e.event_idx) AS next_activity\\n    FROM events e\\n    JOIN cases c ON e.case_id = c.case_id\\n    WHERE c.vendor = 'vendorID_0964'\\n)\\nSELECT \\n    current_activity,\\n    next_activity,\\n    COUNT(*) as cnt\\nFROM ordered_events\\nWHERE current_activity = 'Create Purchase Order Item'\\nGROUP BY current_activity, next_activity\\nORDER BY cnt DESC\\nLIMIT 5;\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_14695249326870159819",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 177,
+  "prompt_tokens": 599,
+  "total_tokens": 776
+ }
+}

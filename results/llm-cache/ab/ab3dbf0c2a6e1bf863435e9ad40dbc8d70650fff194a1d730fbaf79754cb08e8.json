@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "EqQBCqEBAVjVB3vZsfPx9rut752pyYsGZpm2dz92Xy6IKMd2rU5oDtGCa+zbfuABTOLY1achaKfmyjHFfC9zBcPWS5clvfq05eBFwPxxBKLteXoF9i6eGmjbntlXbK9Roei9VK7YzNyBvER77lp+si0ider3us7LcVuzL4jzMPZTDzhoNEa4VL5UmViLfucx8rsbmCpyD5vcE0A4u8B8E3jmgylVR0w="
+     }
+    },
+    "function": {
+     "arguments": "{\"explanation\":\"The throughput time between 'Create Purchase Order Item' and 'Clear Invoice' for case 4508043128_00010 is 83.188 days, which rounds to 83.19 days.\",\"answer\":\"83.19\",\"case_ids\":[\"4508043128_00010\"]}",
+     "name": "final_answer"
+    },
+    "id": "call_6372435915029218444",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 103,
+  "prompt_tokens": 3077,
+  "total_tokens": 3180
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\"answer\": \"Clear Invoice\", \"case_ids\": [\"4507000373_00010\", \"4507000373_00030\", \"4507000973_00010\", \"4507006530_00010\", \"4507006530_00020\", \"4507010380_00010\", \"4507010380_00020\", \"4507017470_00010\", \"4507017470_00020\", \"4507030236_00010\", \"4507030236_00020\"], \"explanation\": \"In all complete cases involving invoice processing, the activity 'Clear Invoice' directly follows 'Record Invoice Receipt' (either immediately or after payment block removal depending on the case flow).\"}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "EqMBCqABAVjVB3uFX6XV5hVjc5OHezeTNENoTrL5CmLaCRYOXXFUWF6BIKkKbi/hCqytwfB8woc8Mru4Sn8p8ZDzhkTBAopSNrXYmKMFSzMnwM4XvofPhMBao853m6eXmleqLuG+/eng8ha7Elhl5HLW4ji4fPyBHxlPEy8qKMJAM33NuK5AZ3g3JBWkJx+mpsRgS6iE+9S8uzdMLrN3tL0Bo/VNDA=="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 250,
+  "prompt_tokens": 4723,
+  "total_tokens": 4973
+ }
+}
