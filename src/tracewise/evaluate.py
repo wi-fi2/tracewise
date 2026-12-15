@@ -1,0 +1,193 @@
+"""Three-arm evaluation: flat-CSV prompting vs text-to-SQL agent vs process-mining-tool agent.
+
+Arms (same model, same question text, same answer schema):
+  flat  one call; the prompt holds every event of the question's scope (one vendor or one case) as CSV
+  sql   the LangGraph agent with only a read-only SQL tool and the raw table schema
+  pm    the same agent with process-mining and KPI tools (plus SQL) and the case_kpis view documented
+
+A question is scored "correct" when the answer matches the code-computed gold, and "supported" when the
+answer cites at least one case ID and every cited ID is in the gold support set. The headline metric is
+correct AND supported. Intervals are percentile bootstraps over questions; arm differences use a paired
+bootstrap (the same resampled questions for both arms).
+"""
+
+from __future__ import annotations
+
+import json
+import random
+import re
+from pathlib import Path
+
+from .agent import AgentAnswer, ask
+from .tools import FinalAnswer
+
+ARMS = ("flat", "sql", "pm")
+CASE_ID = re.compile(r"\b\d{10}_\d{5}\b")
+
+FLAT_PROMPT = """You answer questions about a purchase-to-pay event log (SAP purchase order items).
+Below is the complete event log, as CSV, for every case in the question's scope. Rows are ordered by case_id, then
+timestamp, then event_idx (the position in the source log, which breaks ties between equal timestamps).
+net_worth is the 'Cumulative net worth (EUR)' attribute of the event.
+
+```csv
+{csv}
+```
+
+Question: {question}
+
+Reply with a JSON object only: {{"answer": "<a number, a case ID or an activity name, nothing else>",
+"case_ids": ["<case IDs that support the answer>"], "explanation": "<one sentence>"}}"""
+
+
+def scope_csv(con, scope: dict) -> tuple[str, int]:
+    where, arg = ("c.case_id = ?", scope["case_id"]) if "case_id" in scope else ("c.vendor = ?", scope["vendor"])
+    rows = con.execute(
+        "SELECT e.case_id, e.event_idx, e.activity, strftime(e.ts, '%Y-%m-%d %H:%M') AS ts, e.net_worth, c.item_category "
+        f"FROM events e JOIN cases c USING (case_id) WHERE {where} ORDER BY e.case_id, e.ts, e.event_idx", [arg]).fetchall()
+    lines = ["case_id,event_idx,activity,timestamp,net_worth,item_category"]
+    for r in rows:
+        nw = "" if r[4] is None else (f"{r[4]:.0f}" if float(r[4]).is_integer() else f"{r[4]}")
+        lines.append(f"{r[0]},{r[1]},{r[2]},{r[3]},{nw},\"{r[5]}\"")
+    return "\n".join(lines), len(rows)
+
+
+def run_flat(llm, con, q: dict) -> AgentAnswer:
+    csv, _ = scope_csv(con, q["scope"])
+    prompt = FLAT_PROMPT.format(csv=csv, question=q["question"])
+    try:
+        msg = llm.chat([{"role": "user", "content": prompt}], json_mode=True)
+    except Exception as e:
+        return AgentAnswer(question=q["question"], answer=None, error=f"{type(e).__name__}: {e}"[:500])
+    text = msg.get("content") or ""
+    start, end = text.find("{"), text.rfind("}")
+    try:
+        fa = FinalAnswer.model_validate(json.loads(text[start:end + 1]))
+    except Exception as e:
+        return AgentAnswer(question=q["question"], answer=None, error=f"unparseable reply: {e}"[:300], steps=1)
+    return AgentAnswer(question=q["question"], answer=fa.answer, case_ids=fa.case_ids, explanation=fa.explanation, steps=1)
+
+
+def run_arm(arm: str, llm, con, q: dict) -> AgentAnswer:
+    if arm == "flat":
+        return run_flat(llm, con, q)
+    return ask(llm, con, q["question"], toolset=arm)
+
+
+# ---- scoring ------------------------------------------------------------------------------------------
+
+def _number(text: str) -> float | None:
+    m = re.search(r"-?\d[\d,]*\.?\d*(?:[eE][-+]?\d+)?", text.replace(" ", ""))
+    if not m:
+        return None
+    try:
+        return float(m.group(0).replace(",", ""))
+    except ValueError:
+        return None
+
+
+def _norm(text: str) -> str:
+    return re.sub(r"\s+", " ", text.strip().strip("'\"`.").lower())
+
+
+def answer_correct(gold: dict, answer: str | None) -> bool:
+    if answer is None:
+        return False
+    kind = gold["kind"]
+    if kind in ("int", "float"):
+        x = _number(answer)
+        if x is None:
+            return False
+        if kind == "int":
+            return x == int(gold["answer"])
+        return abs(x - float(gold["answer"])) <= gold["tolerance"]
+    if kind == "case":
+        ids = CASE_ID.findall(answer)
+        return len(ids) == 1 and ids[0] in gold["accept"]
+    return _norm(answer) == _norm(gold["answer"])
+
+
+def support_ok(gold: dict, case_ids: list[str]) -> bool:
+    cited = {i for c in case_ids for i in CASE_ID.findall(str(c))}
+    return bool(cited) and cited <= set(gold["support"])
+
+
+def score(q: dict, out: dict) -> dict:
+    correct = answer_correct(q["gold"], out.get("answer"))
+    supported = support_ok(q["gold"], out.get("case_ids") or [])
+    return {"correct": correct, "supported": supported, "correct_supported": correct and supported,
+            "error": out.get("error") is not None and out.get("answer") is None}
+
+
+def bootstrap(values: list[float], reps: int = 10000, seed: int = 0) -> tuple[float, float]:
+    rng = random.Random(seed)
+    n = len(values)
+    means = sorted(sum(values[rng.randrange(n)] for _ in range(n)) / n for _ in range(reps))
+    return means[int(0.025 * reps)], means[int(0.975 * reps) - 1]
+
+
+def paired_bootstrap(a: list[float], b: list[float], reps: int = 10000, seed: int = 0) -> tuple[float, float, float]:
+    """Mean of a - b with a 95% percentile interval, resampling questions jointly."""
+    rng = random.Random(seed)
+    n = len(a)
+    diffs = []
+    for _ in range(reps):
+        idx = [rng.randrange(n) for _ in range(n)]
+        diffs.append(sum(a[i] - b[i] for i in idx) / n)
+    diffs.sort()
+    return sum(x - y for x, y in zip(a, b)) / n, diffs[int(0.025 * reps)], diffs[int(0.975 * reps) - 1]
+
+
+def summarize(questions: list[dict], outputs: dict[str, dict[str, dict]], split: str = "test") -> dict:
+    qs = [q for q in questions if q["split"] == split and all(q["id"] in outputs.get(a, {}) for a in outputs)]
+    arms = [a for a in ARMS if a in outputs]
+    scores = {a: [score(q, outputs[a][q["id"]]) for q in qs] for a in arms}
+    out: dict = {"split": split, "n_questions": len(qs), "n_templates": len({q["template"] for q in qs}), "arms": {}, "paired": {},
+                 "by_template": {}}
+    for a in arms:
+        row = {}
+        for metric in ("correct_supported", "correct", "supported"):
+            v = [float(s[metric]) for s in scores[a]]
+            lo, hi = bootstrap(v)
+            row[metric] = {"k": int(sum(v)), "n": len(v), "rate": sum(v) / len(v), "ci95": [lo, hi]}
+        row["no_answer"] = sum(s["error"] for s in scores[a])
+        steps = [outputs[a][q["id"]].get("steps", 0) for q in qs]
+        row["mean_steps"] = sum(steps) / len(steps)
+        out["arms"][a] = row
+    for x, y in (("pm", "sql"), ("pm", "flat"), ("sql", "flat")):
+        if x in scores and y in scores:
+            d, lo, hi = paired_bootstrap([float(s["correct_supported"]) for s in scores[x]],
+                                         [float(s["correct_supported"]) for s in scores[y]])
+            out["paired"][f"{x}-{y}"] = {"diff": d, "ci95": [lo, hi]}
+    for t in sorted({q["template"] for q in qs}):
+        idx = [i for i, q in enumerate(qs) if q["template"] == t]
+        out["by_template"][t] = {a: f"{sum(scores[a][i]['correct_supported'] for i in idx)}/{len(idx)}" for a in arms}
+    return out
+
+
+def load_jsonl(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
+def markdown_table(summary: dict) -> str:
+    names = {"flat": "Flat CSV in the prompt", "sql": "Text-to-SQL agent", "pm": "Process-mining-tool agent"}
+    lines = [
+        f"Held-out split: {summary['n_questions']} questions from {summary['n_templates']} templates.",
+        "",
+        "| Arm | Correct + supported | 95% CI | Correct answer | Supported by cited cases | No answer | Mean model calls |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for a, r in summary["arms"].items():
+        cs, c, s = r["correct_supported"], r["correct"], r["supported"]
+        lines.append(
+            f"| {names[a]} | {cs['k']}/{cs['n']} ({100 * cs['rate']:.1f}%) | {100 * cs['ci95'][0]:.1f}–{100 * cs['ci95'][1]:.1f}% "
+            f"| {c['k']}/{c['n']} | {s['k']}/{s['n']} | {r['no_answer']} | {r['mean_steps']:.1f} |")
+    lines += ["", "| Paired difference (correct + supported) | Mean | 95% CI |", "|---|---|---|"]
+    for k, v in summary["paired"].items():
+        lines.append(f"| {k} | {100 * v['diff']:+.1f} pts | {100 * v['ci95'][0]:+.1f} to {100 * v['ci95'][1]:+.1f} pts |")
+    arms = list(summary["arms"])
+    lines += ["", "| Template | " + " | ".join(arms) + " |", "|---|" + "---|" * len(arms)]
+    for t, row in summary["by_template"].items():
+        lines.append(f"| {t} | " + " | ".join(row[a] for a in arms) + " |")
+    return "\n".join(lines)
