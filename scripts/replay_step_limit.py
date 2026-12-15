@@ -8,6 +8,9 @@ recorded "no final answer within the step limit" outputs that could have affecte
 Tool results are recomputed on the full log (data/full). Some agent queries have no total order
 (e.g. no ORDER BY), so DuckDB's multi-threaded row order can differ from the run; each tool call is
 re-executed until the next model request is found in the cache, which reproduces the exact transcript.
+Tool results come from the current code: the mining tools have since gained an
+`example_case_ids_shown` column, so a transcript that called one of them would not reproduce (the
+script then stops with an error). The 10 recorded failures used only `sql` and `case_events`.
 For a SQL call that returned case IDs, the first candidate puts the rows in the order the run recorded
 in its evidence (this is how ties under LIMIT are recovered).
 

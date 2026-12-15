@@ -107,3 +107,14 @@ def test_conformance_rules(fixture_db):
 def test_filter_literals_are_escaped():
     f = CaseFilter(vendor="x' OR '1'='1")
     assert f.sql() == "c.vendor = 'x'' OR ''1''=''1'"
+
+
+def test_example_case_ids_say_how_many_are_shown(sample_db):
+    con = duckdb.connect(str(sample_db), read_only=True)
+    f = CaseFilter(vendor="vendorID_1851")
+    v = mine.variants(con, f, top=50)
+    i, n = v.columns.index("example_case_ids"), v.columns.index("n_cases")
+    shown = v.columns.index("example_case_ids_shown")
+    assert all(r[shown] == f"{len(r[i])} of {r[n]} case IDs shown" for r in v.rows)
+    c = {r[0]: r for r in mine.conformance(con, f).rows}
+    assert c["invoice_before_po"][4] == "5 of 8 case IDs shown"  # the listed IDs are a sample, and it says so

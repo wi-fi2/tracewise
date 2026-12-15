@@ -185,7 +185,8 @@ FINAL_TOOL = Tool(name="final_answer", args=FinalAnswer,
 
 PM_TOOLS = [
     Tool(name="variants", args=VariantArgs, fn=lambda con, a: mine.variants(con, a.filter, a.top),
-         description="Most frequent variants (full ordered activity sequences) with case counts and example case IDs." + FILTER_NOTE),
+         description="Most frequent variants (full ordered activity sequences) with case counts and up to 5 example case IDs "
+         "per variant (example_case_ids_shown says how many of the variant's cases are listed)." + FILTER_NOTE),
     Tool(name="directly_follows", args=DFGArgs, fn=lambda con, a: mine.directly_follows(con, a.filter, a.from_activity, a.top),
          description="Directly-follows graph: how often activity B immediately follows activity A within a case." + FILTER_NOTE),
     Tool(name="throughput", args=ThroughputArgs, fn=lambda con, a: mine.throughput(con, a.filter, a.from_activity, a.to_activity),

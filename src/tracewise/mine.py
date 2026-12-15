@@ -159,7 +159,8 @@ def variants(con, f: CaseFilter, top: int = 10) -> Result:
 WITH ev AS ({_scoped(f)}),
 traces AS (SELECT case_id, string_agg(activity, ' -> ' ORDER BY ts, event_idx) AS variant FROM ev GROUP BY case_id)
 SELECT variant, count(*) AS n_cases, round(100.0 * count(*) / sum(count(*)) OVER (), 2) AS pct_cases,
-       list(case_id ORDER BY case_id)[1:5] AS example_case_ids
+       list(case_id ORDER BY case_id)[1:5] AS example_case_ids,
+       least(count(*), 5) || ' of ' || count(*) || ' case IDs shown' AS example_case_ids_shown
 FROM traces GROUP BY variant ORDER BY n_cases DESC, variant LIMIT {int(top)}"""
     return run(con, sql, "example_case_ids")
 
@@ -171,7 +172,8 @@ WITH ev AS ({_scoped(f)}),
 pairs AS (
     SELECT case_id, activity AS src, lead(activity) OVER (PARTITION BY case_id ORDER BY ts, event_idx) AS dst FROM ev
 )
-SELECT src, dst, count(*) AS n, count(DISTINCT case_id) AS n_cases, list(DISTINCT case_id ORDER BY case_id)[1:5] AS example_case_ids
+SELECT src, dst, count(*) AS n, count(DISTINCT case_id) AS n_cases, list(DISTINCT case_id ORDER BY case_id)[1:5] AS example_case_ids,
+       least(count(DISTINCT case_id), 5) || ' of ' || count(DISTINCT case_id) || ' case IDs shown' AS example_case_ids_shown
 FROM pairs {where} {'AND' if where else 'WHERE'} dst IS NOT NULL
 GROUP BY src, dst ORDER BY n DESC, src, dst LIMIT {int(top)}"""
     return run(con, sql, "example_case_ids")
@@ -203,7 +205,9 @@ WITH ev AS ({_scoped(f)}),
 k AS (SELECT case_id, activity, count(*) AS times FROM ev GROUP BY case_id, activity)
 SELECT activity, count(*) FILTER (WHERE times > 1) AS cases_repeated, count(*) AS cases_with_activity,
        max(times) AS max_times_in_one_case, arg_max(case_id, times) AS case_with_most,
-       list(case_id ORDER BY times DESC, case_id) FILTER (WHERE times > 1)[1:5] AS example_case_ids
+       list(case_id ORDER BY times DESC, case_id) FILTER (WHERE times > 1)[1:5] AS example_case_ids,
+       least(count(*) FILTER (WHERE times > 1), 5) || ' of ' || count(*) FILTER (WHERE times > 1) || ' case IDs shown'
+           AS example_case_ids_shown
 FROM k GROUP BY activity HAVING count(*) FILTER (WHERE times > 1) > 0
 ORDER BY cases_repeated DESC, activity LIMIT {int(top)}"""
     return run(con, sql, "example_case_ids")
@@ -224,11 +228,12 @@ v AS (
     ]) AS rule FROM k
 )
 SELECT rule, count(*) AS n_cases, round(100.0 * count(*) / (SELECT count(*) FROM k), 3) AS pct_of_cases,
-       list(case_id ORDER BY case_id)[1:5] AS example_case_ids
+       list(case_id ORDER BY case_id)[1:5] AS example_case_ids,
+       least(count(*), 5) || ' of ' || count(*) || ' case IDs shown' AS example_case_ids_shown
 FROM v WHERE rule IS NOT NULL GROUP BY rule
 UNION ALL
 SELECT 'conforming (no rule violated)', count(*), round(100.0 * count(*) / greatest((SELECT count(*) FROM k), 1), 3),
-       list(case_id ORDER BY case_id)[1:5]
+       list(case_id ORDER BY case_id)[1:5], least(count(*), 5) || ' of ' || count(*) || ' case IDs shown'
 FROM k WHERE case_id NOT IN (SELECT case_id FROM v WHERE rule IS NOT NULL)
 ORDER BY n_cases DESC"""
     return run(con, sql, "example_case_ids")

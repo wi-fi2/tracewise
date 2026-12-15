@@ -124,7 +124,13 @@ not reject. The conclusion stays "the tools did not help", not "the tools made i
   questions (text-to-SQL: 3). On 3 variant questions it got the count right, then cited as many case
   IDs as the count (12 to 14) although the tool had shown it 5 examples; the other 7 to 9 IDs in each
   answer were invented (in the one examined, by continuing the ID sequence) and are not in the
-  variant. The support check caught all three.
+  variant. The citation checks caught all three.
+- **Where the PM agent lost.** Of the 8 questions only text-to-SQL got right: 3 are those variant
+  questions, 3 ran out of steps, 2 were wrong medians. The 3 variant losses were caused by the
+  `variants` tool listing at most 5 example case IDs per variant without saying how many it left
+  out. The tool (and the other mining tools that list example IDs) now says "5 of N case IDs shown".
+  The results above were run before that change and are not rescored. **Planned, not done:** re-run
+  the PM arm on the held-out split with the labelled tool and report it next to the as-run numbers.
 - **Token cost.** Flat CSV: 438,194 prompt tokens for 48 questions. Text-to-SQL: 328,986 for 48.
   PM tools: about 725,000 for the 44 that ran (taken from the cache, see below). The tool
   descriptions make every agent call larger.
