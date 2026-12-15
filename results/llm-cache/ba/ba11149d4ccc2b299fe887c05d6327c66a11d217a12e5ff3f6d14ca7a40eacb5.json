@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3swjPom9F39E5S0qdbQHgnOYQK4mw3rJ5Ez9Pm1KrMlDMntWNJXsVhhvoQJIK/xXWnaBP4ggTnGBcWUAjXlE9M0E3mlzUMGsHHEQ/6+wvZtq7IqAnXQeDTjwOi2qNwPwSxqxSGMUos+fnHokcakJayGtEcFi62idanihAwsLHXMnZ6UfBddM6AXVv/7HqAGMjw++pMCdyd/fymrxKBZmdSLA9c/r99gR90c69lcHHZL"
+     }
+    },
+    "function": {
+     "arguments": "{\"case_ids\":[\"4507000540_00010\"],\"answer\":\"1\",\"explanation\":\"There is 1 case for vendor vendorID_0254 where an invoice event occurred before the 'Create Purchase Order Item' event.\"}",
+     "name": "final_answer"
+    },
+    "id": "call_12106740203025413261",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 73,
+  "prompt_tokens": 3231,
+  "total_tokens": 3304
+ }
+}

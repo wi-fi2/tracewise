@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3uOjs2wVtItSW7eu9qbVoLZLbReiQKO2LFZeNbBM7MuBjELlZkJTb3RgMZ7kHGx4OAkdr5o4tX2A+GG9B2/JI/ocYziCY5S2YlEeYKn63BKca8EueiovhWsf2wTViqkvNGed3hPg0oyUoed+lu5kTTE8BfheyUo3j2T/Xrc66nCnCZz7Ud471mzjZ3IAY0HDjlw17QnxS2rTaXQNZBBwlF0qHGOSbrdRkM/QuGss+A/"
+     }
+    },
+    "function": {
+     "arguments": "{\"answer\":\"27.24\",\"case_ids\":[\"4508051389_00010\",\"4508060930_00010\",\"4507001720_00020\",\"4507027446_00010\",\"4507040611_00010\",\"4507030962_00010\",\"4507023525_00010\",\"4508055883_00010\",\"4507001720_00010\",\"4508060127_00010\",\"4507019318_00010\",\"4507022535_00020\",\"4507037395_00020\",\"4507019886_00010\",\"4508045236_00010\",\"4507015017_00010\",\"4508060044_00010\",\"4507022535_00010\",\"4508064139_00010\",\"4507001698_00010\",\"4507011514_00010\",\"4507040611_00020\",\"4507015735_00010\",\"4507011516_00020\",\"4508043501_00010\",\"4507032770_00010\",\"4507037395_00010\",\"4507005968_00010\",\"4508051275_00010\",\"4507029140_00010\",\"4507030502_00010\",\"4507001720_00030\",\"4507011065_00010\"],\"explanation\":\"The median number of days was calculated by finding the difference between the first 'Record Invoice Receipt' and the first 'Clear Invoice' for each case belonging to vendorID_0625, filtering for cases where the clear invoice occurred after the invoice receipt, and then taking the median of those differences.\"}",
+     "name": "final_answer"
+    },
+    "id": "call_6473224851313672890",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 717,
+  "prompt_tokens": 2450,
+  "total_tokens": 3167
+ }
+}

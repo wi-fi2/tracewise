@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErYBCrMBAVjVB3vCJEdpn6DskVlvVNshIJt5LLVNP1aOkhQPwvjSstd2ZywNP65hcZZFsQaLSs2zgDDtbmp05D2FAgszIYExKG7dW3W5Zh/EcYuzz+6YrNSE7CuTpLVwIJk9miD67ymeDbgYcAmmutIHtMjCXfgdtqMflUnOL31rw22BdyP5qzJ4dEbMICCa0OKCimoYJyrcw95JqrsGdpv8pfuphBdwMLAiYIIyySoYHw5mT6oVIDA="
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"SELECT \\n    AVG(days_diff) as median_days\\nFROM (\\n    SELECT \\n        JULIANDAY(clear_ts) - JULIANDAY(ir_ts) as days_diff\\n    FROM case_kpis\\n    WHERE vendor = 'vendorID_0934'\\n      AND ir_ts IS NOT NULL\\n      AND clear_ts IS NOT NULL\\n      AND clear_ts \\u003e= ir_ts\\n)\\n-- Since I need the median, I will use a subquery to get the values and then calculate the median.\\n-- Actually, DuckDB doesn't have a direct MEDIAN function in all versions, \\n-- but I can use PERCENTILE_CONT(0.5)\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_7489762396765218971",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 170,
+  "prompt_tokens": 2901,
+  "total_tokens": 3071
+ }
+}

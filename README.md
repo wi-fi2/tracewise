@@ -1,1 +1,247 @@
 # tracewise
+
+**A process-mining agent over a real purchase-to-pay event log, and a measured test of whether
+process-mining tools make it better.** tracewise loads the BPI Challenge 2019 log (251,734 purchase
+order items, 1,595,923 events) into DuckDB, mines variants, directly-follows graphs, throughput,
+rework and conformance in SQL, computes P2P exception KPIs, and puts a LangGraph tool-calling agent
+on top that cites the query and case IDs behind every answer. An evaluation with answers computed by
+code compares that agent against a text-to-SQL agent and against plain prompting with the data as CSV.
+
+**Result.** On 44 held-out questions, text-to-SQL was the most accurate arm (90.9%), the
+process-mining-tool agent came second (77.3%) and flat-CSV prompting last (40.9%). The process-mining
+tools did not help this model: the agent with them scored 13.6 points below the agent without them
+(95% CI −27.3 to 0.0), mostly by running out of steps and by citing case IDs it had not seen.
+
+```mermaid
+flowchart LR
+    X[(BPI 2019 XES<br/>729 MB, checksum pinned)] -->|stream parse| P[(Parquet)]
+    P --> D[(DuckDB<br/>cases, events,<br/>case_kpis view)]
+    D --> M[mine: variants, DFG,<br/>throughput, rework,<br/>conformance]
+    D --> K[kpi: exception flags,<br/>value, audit samples]
+    M --> T[Read-only tools<br/>SQL text + case IDs]
+    K --> T
+    T --> A[LangGraph agent<br/>model ⇄ tools → final_answer]
+    A --> UI[Streamlit: ask, exception queue,<br/>case drill-down]
+    D --> Q[questions: gold answers<br/>in plain Python]
+    Q --> E[eval: flat CSV vs text-to-SQL<br/>vs PM tools, paired bootstrap]
+    A --> E
+```
+
+## Try it in a minute (no API key)
+
+A 1.2% sample of the real log (2,883 cases, whole purchase orders, 120 KB of Parquet) ships in the
+repository, and every LLM response used for the results is committed.
+
+```bash
+pip install -e .
+tracewise sample-db                                  # build data/sample/tracewise.duckdb from the Parquet
+tracewise kpi                                        # exception counts and PO value on the sample
+tracewise mine variants --vendor vendorID_1851 --top 3
+tracewise mine conformance --vendor vendorID_1851
+tracewise eval show top_variant_count-03             # one held-out question: every arm's answer, citations, SQL
+tracewise eval score --split test                    # re-score the committed held-out outputs
+```
+
+The page (`pip install -e ".[demo]"`, then `tracewise demo`) shows KPI tiles, an exception queue
+sorted by PO value, a drill-down from any case to its source events, and an "ask" box that runs the
+agent (this needs `GEMINI_API_KEY`).
+
+On the full log:
+
+```bash
+curl -L -o data/BPI_Challenge_2019.xes \
+  https://data.4tu.nl/file/35ed7122-966a-484e-a0e1-749b64e3366d/864493d1-3a58-47f6-ad6f-27f95f995828
+tracewise load data/BPI_Challenge_2019.xes          # checks MD5 and SHA-256, writes data/full/ (about 2.5 min)
+tracewise value                                      # inputs to docs/value-case.md
+tracewise audit paid_before_gr -n 10                 # flagged cases with full histories, for reading by hand
+GEMINI_API_KEY=... tracewise ask "For vendor vendorID_0778, which case has the most 'Change Price' events?"
+```
+
+Loading streams the XES file one trace at a time; peak resident memory was 442 MB.
+
+## Results
+
+Model: `gemini-3.1-flash-lite` (Gemini API free tier, temperature 0) for all three arms. Every
+response is cached under [`results/llm-cache`](results/llm-cache) and the per-question outputs are in
+[`results/eval/runs/gemini-3.1-flash-lite`](results/eval/runs/gemini-3.1-flash-lite).
+
+Held-out split: 44 questions from 8 templates. "Correct + supported" means the answer matches the
+code-computed answer **and** the answer cites at least one case ID, all of them in the set of cases
+that support the gold answer. Intervals are 95% percentile bootstraps over questions (10,000 draws).
+
+| Arm | Correct + supported | 95% CI | Correct answer | Supported by cited cases | No answer | Model calls per question |
+|---|---|---|---|---|---|---|
+| Flat CSV in the prompt | 18/44 (40.9%) | 27.3–56.8% | 19/44 | 25/44 | 0 | 1.0 |
+| Text-to-SQL agent | **40/44 (90.9%)** | 81.8–97.7% | 40/44 | 41/44 | 3 | 3.5 |
+| Process-mining-tool agent | 34/44 (77.3%) | 63.6–88.6% | 37/44 | 36/44 | 5 | 4.2 |
+
+| Paired difference (correct + supported) | Mean | 95% CI |
+|---|---|---|
+| PM tools − text-to-SQL | −13.6 pts | −27.3 to 0.0 pts |
+| PM tools − flat CSV | +36.4 pts | +20.5 to +52.3 pts |
+| Text-to-SQL − flat CSV | +50.0 pts | +34.1 to +65.9 pts |
+
+| Template (held out) | Flat CSV | Text-to-SQL | PM tools |
+|---|---|---|---|
+| invoice_before_po_count | 5/6 | 6/6 | 6/6 |
+| invoice_before_po_value | 5/6 | 6/6 | 6/6 |
+| longest_throughput | 2/6 | 6/6 | 6/6 |
+| median_invoice_to_clear | 0/6 | 5/6 | 4/6 |
+| most_price_changes | 4/6 | 4/6 | 3/6 |
+| paid_before_gr | 0/2 | 1/2 | 0/2 |
+| repeated_goods_receipt | 2/6 | 6/6 | 6/6 |
+| top_variant_count | 0/6 | 6/6 | 3/6 |
+
+**What the numbers say.**
+
+- **Tools that compute beat a model that reads.** Even with every event of the question's scope in
+  the prompt (up to 411 rows), the flat-CSV arm counted, took medians and compared timestamps wrongly
+  on most questions. It got no median and no variant count right, and 10 of its 44 answers cited case
+  IDs outside the supporting set.
+- **The process-mining tools did not help this model.** The agent that had them used one in only 9
+  of 44 questions (6 `variants` calls, 3 `case_events`); otherwise it wrote SQL, like the text-to-SQL
+  arm, with a longer prompt and nine more tools to choose from. It ran out of its 10 steps on 5
+  questions (text-to-SQL: 3). On 3 variant questions it got the count right, then cited as many case
+  IDs as the count (12 to 14) although the tool had shown it 5 examples; the other 7 to 9 IDs in each
+  answer were invented (in the one examined, by continuing the ID sequence) and are not in the
+  variant. The support check caught all three.
+- **Token cost.** Flat CSV: 438,194 prompt tokens for 48 questions. Text-to-SQL: 328,986 for 48.
+  PM tools: about 725,000 for the 44 that ran (taken from the cache, see below). The tool
+  descriptions make every agent call larger.
+
+**Exceptions in the full log** (measured, from `tracewise value`; see the [audit](docs/audit.md) and
+the [value case](docs/value-case.md)):
+
+| Exception | Cases | PO value, EUR |
+|---|---|---|
+| Invoice dated before the PO item (after-the-fact PO) | 3,693 | 49,659,054 |
+| Paid before goods received (3-way match) | 97 | 178,261 |
+| Invoice receipt before goods receipt where the category forbids it | 0 of 15,182 | 0 |
+| Price or quantity changed after the PO | 26,489 | 229,997,549 |
+| Any of the above | 30,082 | 253,480,570 |
+
+Invoice-to-clear time: median 42.1 days, 90th percentile 97.1 days, over 183,269 cases.
+
+### What did not go to plan
+
+- **Free-tier quotas ended both model runs early.** The evaluation was started on
+  `gemini-3.5-flash-lite`. Its 500-requests-per-day free quota (shared with other work on the same
+  key) ran out after the flat-CSV arm and 8 text-to-SQL questions. Those outputs are kept in
+  [`results/eval/runs/gemini-3.5-flash-lite`](results/eval/runs/gemini-3.5-flash-lite) but are not
+  compared with anything. The whole held-out split was then rerun on `gemini-3.1-flash-lite`, whose
+  quota ran out with 4 `paid_before_gr` questions left in the PM-tool arm. Those 4 are left out of
+  every arm, which is why the table has 44 questions, not 48, and `paid_before_gr` only 2. To finish
+  them when the quota resets: `tracewise eval run --split test --arms pm --retry-errors`, then
+  `tracewise eval score`. Questions that ran out of steps count as wrong; only quota and outage
+  errors are left out.
+- **The token count for the PM-tool arm** was not written by the run that hit the quota; the figure
+  above is the cache total for that model minus the other two arms' recorded usage.
+- **The dev split** (12 questions, 4 templates) was run on `gemini-3.5-flash-lite` before the quota
+  ran out: flat CSV 9/12, text-to-SQL 12/12, PM tools 12/12. It showed no gap between the two agents,
+  so prompts and tools were not changed after it, except for a parser fix that let numeric answers
+  through as text.
+
+## Method
+
+**Data.** BPI Challenge 2019 ([4TU.ResearchData](https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1),
+CC BY 4.0): purchase order items of a large multinational, POs created in 2018. The loader checks
+MD5 `4eb909242351193a61e1c15b9c3cc814` (the one 4TU publishes) and SHA-256
+`af63bc68…baae7`. The whole log is used, not a subset. The 'User' attribute equals 'org:resource' on
+every event and is dropped.
+
+**Event order and ties.** Timestamps have minute precision and 19,365 cases contain events with
+equal timestamps. Events are ordered by `(timestamp, position in the source file)`; in the file, each
+trace is already in timestamp order (0 inversions). KPI comparisons are strict, so two milestones
+with the same timestamp are never "before" each other. 'Vendor creates invoice' carries a date, not
+a time: it always sits at 23:59 local time, so an invoice dated the same day as its PO is never
+flagged.
+
+**Process mining.** Plain SQL on DuckDB, not pm4py (which would hold the whole log in pandas
+DataFrames; the RAM budget here was 4 GB on a shared machine). Variants are full ordered activity sequences. Conformance is rule-based: precedence rules of the
+expected 3-way-match flow, per item category (no invoice before the PO; invoice receipt after goods
+receipt where the category requires it; payment after goods receipt; payment after an invoice
+receipt; no invoice on consignment items). There is no token replay or alignment.
+
+**KPIs and the audit.** Flags are columns of one `case_kpis` view. Each was checked by reading the
+full history of a random sample of flagged cases. The audit changed one definition: "invoice cleared
+before goods receipt" flagged 655 cases, but only 2 of the 10 read were payments for undelivered goods
+(most were clearings of cancelled invoices and debit memos). The replacement, `paid_before_gr`,
+requires an uncancelled invoice receipt before the clearing: 97 cases, 10 of 10 genuine on a fresh
+sample. Details in [docs/audit.md](docs/audit.md).
+
+**Agent.** A LangGraph graph `model → tools → model … → final_answer`. The tools are read-only.
+SQL runs on a read-only DuckDB connection with file access disabled and its configuration locked, and
+only single SELECT/WITH statements are accepted. Each tool returns the SQL it ran and the case IDs in
+its result. The agent's answer is a pydantic object: answer, cited case IDs, explanation, and evidence
+(every tool call with its SQL and case IDs), recorded by the graph, not written by the model.
+
+**Questions.** 12 templates, each instantiated on vendors chosen by a seeded hash among those small
+enough (8 to 60 cases, at most 700 events) that their whole history fits in the flat-CSV prompt.
+Every question states its definitions, so all arms compute the same thing. Gold answers are computed
+in plain Python from the raw event rows, separately from the SQL the tools run; a test checks the
+two agree for every evaluation vendor. Four templates (12 questions) were the dev split, used while
+writing prompts and tools. Eight templates (48 questions) were held out as whole templates and run
+once, after the question set and the code were committed.
+
+**Arms.** Same model, temperature 0, same question text, same answer format:
+
+1. *Flat CSV*: one call; the prompt holds every event of the question's scope as CSV, ordered.
+2. *Text-to-SQL*: the agent with only the SQL tool and the raw table schema.
+3. *PM tools*: the agent with variants, directly-follows, throughput, rework, conformance, KPI
+   summary, flagged cases, case events and case KPIs tools, plus SQL, and the `case_kpis` view
+   documented.
+
+Both agents get at most 10 model calls per question.
+
+**Scoring.** Integers must match exactly; days within 0.011; EUR within 0.1%; a case answer must be
+one of the tied gold cases; an activity must match ignoring case and quotes. A question is
+"supported" if the answer cites at least one case ID and every cited ID is in the gold support set
+(the cases that make up the answer). The headline needs both. Arm differences use a paired bootstrap
+over questions.
+
+## Limits
+
+- **One small model.** All arms used `gemini-3.1-flash-lite`. A stronger model may use the
+  process-mining tools better, or may not need them. The result is about this model, not about tools
+  in general.
+- **Small scopes favour flat CSV and plain SQL.** Every question is about one vendor or one case,
+  so the flat-CSV arm always had the complete data and the SQL arm never had to write a large join.
+  Log-wide questions, where a CSV excerpt cannot hold the data, were not tested.
+- **44 questions, 8 templates.** Intervals are wide. Questions from one template are correlated,
+  and the bootstrap over questions does not account for that, so the intervals are, if anything,
+  too narrow.
+- **paid_before_gr is thin.** Its gold answer is 1 for every instance, so a guess scores the answer;
+  only the citation check separates the arms there.
+- **Value is not loss.** "PO value of flagged cases" is the value flowing through an exception, and
+  the savings in the value case are scenarios on stated assumptions.
+- **No predictive monitoring, no object-centric logs, no live ERP connector, no write-back.** The
+  tools read a static log.
+
+## Related work
+
+- **Commercial process intelligence** (Celonis, SAP Signavio, UiPath Process Mining) builds the
+  same objects (event log, variants, conformance, KPIs) over live ERP data and lets assistants query
+  them. tracewise is a small, open version of that loop on a public log, with an evaluation.
+- **[pm4py](https://github.com/process-intelligence-solutions/pm4py)** provides discovery,
+  conformance (token replay, alignments) and statistics in Python. tracewise uses SQL instead to stay
+  within a few hundred MB of memory on 1.6M events, and implements only rule-based conformance.
+- **BPI Challenge 2019 submissions** analysed this log in depth. tracewise's KPIs follow the four
+  item categories (matching rules) the challenge description defines.
+- **Text-to-SQL benchmarks** (Spider, BIRD) measure SQL generation on general databases. The
+  evaluation here is smaller and domain-specific, and it requires cited case IDs as well as the
+  answer.
+- **LLMs for process mining** (for example the "process mining with large language models" line of
+  work) mostly prompt with abstractions of the log (variants, DFGs). The flat-CSV arm is the plain
+  version of that idea, and it did worst here.
+
+## Development
+
+```bash
+pip install -e ".[dev,demo]"
+pytest -q && ruff check .
+```
+
+The tests use a hand-written XES fixture and the committed sample; one more test runs on the full
+log when `data/full` exists. CI runs without any API key.
+
+MIT licence. The BPI Challenge 2019 data is CC BY 4.0 (van Dongen, B.F., 2019, 4TU.ResearchData).

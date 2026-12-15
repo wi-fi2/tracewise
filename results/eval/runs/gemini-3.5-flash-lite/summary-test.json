@@ -1,0 +1,211 @@
+{
+ "split": "test",
+ "n_questions": 8,
+ "n_templates": 2,
+ "arms": {
+  "flat": {
+   "correct_supported": {
+    "k": 5,
+    "n": 8,
+    "rate": 0.625,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   },
+   "correct": {
+    "k": 5,
+    "n": 8,
+    "rate": 0.625,
+    "ci95": [
+     0.25,
+     1.0
+    ]
+   },
+   "supported": {
+    "k": 7,
+    "n": 8,
+    "rate": 0.875,
+    "ci95": [
+     0.625,
+     1.0
+    ]
+   },
+   "no_answer": 0,
+   "mean_steps": 1.0
+  },
+  "sql": {
+   "correct_supported": {
+    "k": 8,
+    "n": 8,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "correct": {
+    "k": 8,
+    "n": 8,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "supported": {
+    "k": 8,
+    "n": 8,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "no_answer": 0,
+   "mean_steps": 3.125
+  }
+ },
+ "paired": {
+  "sql-flat": {
+   "diff": 0.375,
+   "ci95": [
+    0.0,
+    0.75
+   ]
+  }
+ },
+ "by_template": {
+  "invoice_before_po_count": {
+   "flat": "4/6",
+   "sql": "6/6"
+  },
+  "invoice_before_po_value": {
+   "flat": "1/2",
+   "sql": "2/2"
+  }
+ },
+ "not_run": {
+  "invoice_before_po_value-03": [
+   "sql"
+  ],
+  "invoice_before_po_value-04": [
+   "sql"
+  ],
+  "invoice_before_po_value-05": [
+   "sql"
+  ],
+  "invoice_before_po_value-06": [
+   "sql"
+  ],
+  "median_invoice_to_clear-01": [
+   "sql"
+  ],
+  "median_invoice_to_clear-02": [
+   "sql"
+  ],
+  "median_invoice_to_clear-03": [
+   "sql"
+  ],
+  "median_invoice_to_clear-04": [
+   "sql"
+  ],
+  "median_invoice_to_clear-05": [
+   "sql"
+  ],
+  "median_invoice_to_clear-06": [
+   "sql"
+  ],
+  "most_price_changes-01": [
+   "sql"
+  ],
+  "most_price_changes-02": [
+   "sql"
+  ],
+  "most_price_changes-03": [
+   "sql"
+  ],
+  "most_price_changes-04": [
+   "sql"
+  ],
+  "most_price_changes-05": [
+   "sql"
+  ],
+  "most_price_changes-06": [
+   "sql"
+  ],
+  "longest_throughput-01": [
+   "sql"
+  ],
+  "longest_throughput-02": [
+   "sql"
+  ],
+  "longest_throughput-03": [
+   "sql"
+  ],
+  "longest_throughput-04": [
+   "sql"
+  ],
+  "longest_throughput-05": [
+   "sql"
+  ],
+  "longest_throughput-06": [
+   "sql"
+  ],
+  "top_variant_count-01": [
+   "sql"
+  ],
+  "top_variant_count-02": [
+   "sql"
+  ],
+  "top_variant_count-03": [
+   "sql"
+  ],
+  "top_variant_count-04": [
+   "sql"
+  ],
+  "top_variant_count-05": [
+   "sql"
+  ],
+  "top_variant_count-06": [
+   "sql"
+  ],
+  "repeated_goods_receipt-01": [
+   "sql"
+  ],
+  "repeated_goods_receipt-02": [
+   "sql"
+  ],
+  "repeated_goods_receipt-03": [
+   "sql"
+  ],
+  "repeated_goods_receipt-04": [
+   "sql"
+  ],
+  "repeated_goods_receipt-05": [
+   "sql"
+  ],
+  "repeated_goods_receipt-06": [
+   "sql"
+  ],
+  "paid_before_gr-01": [
+   "sql"
+  ],
+  "paid_before_gr-02": [
+   "sql"
+  ],
+  "paid_before_gr-03": [
+   "sql"
+  ],
+  "paid_before_gr-04": [
+   "sql"
+  ],
+  "paid_before_gr-05": [
+   "sql"
+  ],
+  "paid_before_gr-06": [
+   "sql"
+  ]
+ },
+ "model": "gemini-3.5-flash-lite"
+}

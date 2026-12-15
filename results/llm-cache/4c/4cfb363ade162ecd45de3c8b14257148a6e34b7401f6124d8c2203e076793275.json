@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\n  \"answer\": 0,\n  \"case_ids\": [],\n  \"explanation\": \"There are no cases where the invoice was cleared before goods receipt was recorded for vendorID_0485.\"\n}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "EqQBCqEBAVjVB3sN1zl0s8d/RF1KiHqC+I96y/ZBW6m7+eLkpQLGmlqjxOdxEzV2qFY3fEW9UEfWqeHrtahnFPkCc9cGo6AKe1WSBaRuL85Q0e9ByYv02SkqX0tKme0JIo59Sur+t04oyOto39lLSFW/VoBPCyxCf+ygXZM96dvOSvechx7cEYyOPLpV5TFVo80HNX5jBCXuxK+NkGwthrDWzREKHVU="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 48,
+  "prompt_tokens": 7605,
+  "total_tokens": 7653
+ }
+}

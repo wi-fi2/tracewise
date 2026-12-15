@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErYBCrMBAVjVB3sFO6GMnSvqqiLSsiP0VX+wJ+O1mX2k+yfSFOOPAXdeVQoC+uIobwdIh9uC2m0+p1pAR55MbfTx5TcVB+V65GpJbGlPckXs1pxhpsUbPVqG9zm4qL8wrDzZE4kyIoE7/Xbkqy58SRxyjxUp/l/50hWZ835AuViavlGQbmpWlZrZeeMgLdSc5hs5hlJmuqM31MdcryUm3Uj78YOCVt8bTGuIiZ4cb/EpJDo53yWp+Bc="
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"SELECT\\n  c.case_id,\\n  k.po_value\\nFROM cases c\\nJOIN case_kpis k ON c.case_id = k.case_id\\nWHERE c.vendor = 'vendorID_1209'\\n  AND EXISTS (\\n    SELECT 1\\n    FROM events e\\n    WHERE e.case_id = c.case_id\\n      AND e.activity IN ('Vendor creates invoice', 'Record Invoice Receipt')\\n      AND e.ts \\u003c k.po_ts\\n  )\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_2761311923032951615",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 129,
+  "prompt_tokens": 2913,
+  "total_tokens": 3042
+ }
+}

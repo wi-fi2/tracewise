@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3seHCRDxvyTqaiSPLMvKcIHLaHmUkDZqDYNuuXxtwxHsGKQj4TqZCXHZ57cdOg9BsGDzWtpC1q7+7oJDWI1g8/Vkg868zypUW6zxtiL1wEBwOfzt5H/sJP3U0yWUQh8FNGvZhAUzZxCARx9408gkTnFbI5nnvZ/qSUTnWYyqDP5jlftD3szzE6lsxgWK/tQva+7FessCj+N74O0JMkOma354d4BG1pwxf5YcWhOMjnV"
+     }
+    },
+    "function": {
+     "arguments": "{\"filter\":{\"vendor\":\"vendorID_0248\"},\"top\":1}",
+     "name": "variants"
+    },
+    "id": "call_8285942850626615900",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 26,
+  "prompt_tokens": 2879,
+  "total_tokens": 2905
+ }
+}

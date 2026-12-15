@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3tkHM2q6pN2GEHum3GwI9DaeBoixgkjmbHUtpwSd9XrKHItrzRsnuGFisc2w12M8wjgl/E6uLQ69hgXteZA+Jk9gCXz2HT00Llw8P6x8U/Jr7fQgKKdaug1zp2CArcd9VwHh0cfXAcYOZv1sl9YyroR1Pba4WlQnSEnJ3GNJ48/t2E2Lg5akHeKAttA9/zEiEP8fC2I0GVwOMwnofOHIJTh+Z8SU1rGyVqP7XYOQo3g"
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"SELECT days FROM (\\n    SELECT \\n        date_diff('day', ir_ts, clear_ts) as days\\n    FROM case_kpis\\n    WHERE vendor = 'vendorID_1132'\\n      AND ir_ts IS NOT NULL\\n      AND clear_ts IS NOT NULL\\n      AND clear_ts \\u003e= ir_ts\\n    ORDER BY days\\n)\\nLIMIT 1 OFFSET 19\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_6198850705798801415",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 104,
+  "prompt_tokens": 4894,
+  "total_tokens": 4998
+ }
+}

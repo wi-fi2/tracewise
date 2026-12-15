@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3t93k6aMHFJVIxiBJgvRTlOXf4DFS4c8PgWdl0tq4atZRVsmsCHq7VYzs3G0NkDoi9jYSQBbEZoDJCTM4ju8evF5vGS92xKrpofQ6zJylGOP280D32YQ5F60FzFlsfk7K/j8+pw3bJ6X3eLA/Rf4uInEczHuj6zppf5cq38tZ5q1kaSiyBKJGHyAUR+6KLnl2zRGvyM1fpfzDHJvtL6UBxuLJSU3qKwraTNyg5eaBrM"
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"SELECT \\n    e.case_id, \\n    e.net_worth,\\n    e.ts as invoice_ts\\nFROM events e\\nWHERE e.activity IN ('Vendor creates invoice', 'Record Invoice Receipt')\\nAND e.case_id = '4508076311_00130'\\nORDER BY e.ts, e.event_idx\\nLIMIT 1\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_6352389436325876125",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 104,
+  "prompt_tokens": 1723,
+  "total_tokens": 1827
+ }
+}

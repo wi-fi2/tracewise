@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3v95sDC1zoyTpiVjZXSwVQi28NBch24yxqmcaAEjB0Y7j3x+fWsOkQL6gyUPbB3ShbQ3EdFHLxYMmUHoHVYxE3ksvkjDK5A92r+O3YH441nA5w4MfQ+Y9c3Vc720bA0HPC4ypEBbEgCKOO92V1i3CEnNVqS/80Ia660UFlr/XvheCQ4pefJp4XsV6kb3yyTtAJIcjedDM0QhiZjfiL0ehEjKpkv3+wErGMunSjlociW"
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"WITH case_events AS (\\n    SELECT case_id,\\n           MIN(CASE WHEN activity = 'Clear Invoice' THEN ts END) as first_clear_invoice,\\n           MIN(CASE WHEN activity = 'Record Goods Receipt' THEN ts END) as first_goods_receipt,\\n           MIN(CASE WHEN activity = 'Record Invoice Receipt' THEN ts END) as first_invoice_receipt,\\n           MAX(CASE WHEN activity = 'Cancel Invoice Receipt' AND ts \\u003c= (SELECT MIN(ts) FROM events e2 WHERE e2.case_id = events.case_id AND e2.activity = 'Clear Invoice') THEN 1 ELSE 0 END) as has_cancel_invoice\\n    FROM events\\n    WHERE case_id IN ('4507004867_00010', '4507004867_00020', '4507039511_00010', '4508042509_00010', '4508044468_00010', '4508044521_00010', '4508046697_00010', '4508063645_00010', '4508065297_00010', '4508070691_00010')\\n    GROUP BY case_id\\n)\\nSELECT case_id\\nFROM case_events\\nWHERE first_clear_invoice IS NOT NULL\\n  AND (first_goods_receipt IS NULL OR first_clear_invoice \\u003c first_goods_receipt)\\n  AND first_invoice_receipt \\u003c first_clear_invoice\\n  AND has_cancel_invoice = 0\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_17635414921690270276",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 430,
+  "prompt_tokens": 5316,
+  "total_tokens": 5746
+ }
+}

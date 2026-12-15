@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\n  \"answer\": 4,\n  \"case_ids\": [\n    \"4507007988_00010\",\n    \"4507013841_00010\",\n    \"4507026857_00010\",\n    \"4508056627_00010\"\n  ],\n  \"explanation\": \"Four cases follow the variant starting with PO creation, vendor invoice, goods receipt, and invoice receipt, which is the most frequent activity sequence in the log.\"\n}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "EqQBCqEBAVjVB3ufyXWd7k6o3ZmPNBp/IPfHhR2CMtR1glrmlwSt6qHVfQ9gxbAmgIyYyxnZJrABMyKwP3drtlw33Peqp6tI08mv87tfLN+qW0YKfxML7IyKq9iXsLG7r1hHxXQ3gXsrKp/mcrPF1sCRjnk777vS6BuMpiVazCFHBmi7gbV83B6MJcENe7iEpeEHaoIMAgi0kefjN+wTzOm+8Wmr1Fs="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 139,
+  "prompt_tokens": 3046,
+  "total_tokens": 3185
+ }
+}

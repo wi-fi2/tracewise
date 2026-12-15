@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\"answer\": \"30.00\", \"case_ids\": [\"4507001698_00010\", \"4507001720_00010\", \"4507001720_00020\", \"4507001720_00030\", \"4507005968_00010\", \"4507011065_00010\", \"4507011514_00010\", \"4507011516_00020\", \"4507015017_00010\", \"4507015735_00010\", \"4507019318_00010\", \"4507019886_00010\", \"4507022535_00010\", \"4507022535_00020\", \"4507023525_00010\", \"4507027446_00010\", \"4507029140_00010\", \"4507030502_00010\", \"4507030962_00010\", \"4507032770_00010\", \"4507037395_00010\", \"4507037395_00020\", \"4507040611_00010\", \"4507040611_00020\", \"4508043501_00010\", \"4508045236_00010\", \"4508051275_00010\", \"4508051389_00010\", \"4508055883_00010\", \"4508060044_00010\", \"4508060127_00010\", \"4508060930_00010\", \"4508064139_00010\"], \"explanation\": \"The median duration between 'Record Invoice Receipt' and 'Clear Invoice' across all provided cases is 30 days.\"}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "ErYBCrMBAVjVB3ttEjhIVC5J48sN0bVfUAzwY7Ydg9ASK6vr98DvgKyuUeyzLcK+WCTy/kBiq2WvBwBYjNUUH9jK/c2GdKUe1fNc8yLRNA34QU+oBRj8QknY7lj3EHm0RStIOVLREcWki7QXTZWWeOfv0LBokh5x6LWbuA6SNPpraU1sXsDkGfdo8PCnP1IdUuc4QZ4xEQfXzAjaBPpuRuGzIh9Z4fv6sIzACckF9g1bD8kenxsTeGU="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 638,
+  "prompt_tokens": 11376,
+  "total_tokens": 12014
+ }
+}

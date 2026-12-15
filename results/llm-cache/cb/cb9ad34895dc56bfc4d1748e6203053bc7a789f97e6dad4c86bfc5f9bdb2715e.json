@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3u7YpDgmbkbkkfesmZZ5l9euwUPDC1PoHr79g2degfIj9NPDnMst1L8sMH9P05uzlYrWoqZu31nf59nQQigcVqIEaMQ7WqpxNLB0MpBHyee9sDFXGoYdFkBBEQ7yh48nxwW96tEZY0+FzzRIRbtxTDESA3cZ3Qq5+MFiXIyksrrZSzbPBiK+j9Sh9rf5Cs62Rx/wKfT9Q2fXVvpTMd8beRKqNcWKHlRNuiBn3DSFRqW"
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"SELECT \\n    e.case_id, \\n    e.net_worth,\\n    e.ts as po_ts\\nFROM events e\\nWHERE e.activity = 'Create Purchase Order Item'\\nAND e.case_id = '4508076311_00130'\\nORDER BY e.ts, e.event_idx\\nLIMIT 1\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_951903117657750975",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 100,
+  "prompt_tokens": 1519,
+  "total_tokens": 1619
+ }
+}

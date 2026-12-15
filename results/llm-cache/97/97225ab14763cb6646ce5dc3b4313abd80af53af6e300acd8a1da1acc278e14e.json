@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3tstuRQ3Ck66wIT+4H/2/9LaNr3XQQIH8HYJnc7wQJFhIfSINlhfd761H/GiIiyGFQozb2WuGvdB3SjaHIIcfzYYTRpYpgN5DltMaBl2KTc9lhzQL6UPzDxDcqlI6SSSmg9VCgfBms9TqVV3jfmvtBGx939SxbhjpuSY2Q8TW5SXRtiS1YKAADQVkpvKXcJTgv8rrGfKMC1JBur7td9iUFpxWo6zXMSx2TIAOYBoS5V"
+     }
+    },
+    "function": {
+     "arguments": "{\"explanation\":\"The most frequent variant for vendor vendorID_0232 was identified by grouping cases by their activity sequence, and 14 cases follow this variant.\",\"answer\":\"14\",\"case_ids\":[\"4508047008_00001\",\"4508048606_00001\",\"4507039254_00001\",\"4507041510_00001\",\"4508042967_00001\",\"4507035126_00001\",\"4507038373_00001\",\"4508051543_00001\",\"4507024940_00001\",\"4508049124_00001\",\"4508049590_00001\",\"4507036425_00001\",\"4508050400_00001\",\"4508047248_00001\"]}",
+     "name": "final_answer"
+    },
+    "id": "call_12780651356394163158",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 324,
+  "prompt_tokens": 1448,
+  "total_tokens": 1772
+ }
+}

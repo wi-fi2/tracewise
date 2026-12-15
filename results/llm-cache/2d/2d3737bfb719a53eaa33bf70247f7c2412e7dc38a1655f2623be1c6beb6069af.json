@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3tqOagH/sEQtskFq0yt3wBPmJGKSvvb30LAWK892Xp5PEfSg0a4MO4GwygFzjMENWeAHvxxRNCptgsdnd0iB75GmGN/Wu56IO5dVGExcVjJxbHTgA7bSMuPNFlunnFOm7fKD7iFgjBIOxdtPdtxEqJf9B4mfCnp4iKgGr7TCG0Te/yzOKKJUTXtbFVwgSV0iyA1IwuwYbpowc82Vth4ufJZjNNQlkxFZEmphX5WvYGR"
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"SELECT case_id\\nFROM case_kpis\\nWHERE vendor = 'vendorID_0485'\\n  AND item_category IN ('3-way match, invoice before GR', '3-way match, invoice after GR')\\n  AND paid_before_gr = TRUE\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_1518134441512824543",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 74,
+  "prompt_tokens": 2946,
+  "total_tokens": 3020
+ }
+}

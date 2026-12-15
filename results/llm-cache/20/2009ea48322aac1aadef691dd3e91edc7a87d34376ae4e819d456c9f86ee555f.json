@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\"answer\": \"189.00\", \"case_ids\": [\"4507005727_00030\"], \"explanation\": \"Case 4507005727_00030 is the only case where 'Vendor creates invoice' (2018-02-28) occurred before the 'Create Purchase Order Item' event (2018-03-12), and its net worth is 189.\"}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "ErYBCrMBAVjVB3tXIzeMc+XjvsB3/fUKU9sKP2PaLz7XTcd1XBr/IUZl0stpMg2MMycB2FtIbUTVXKIZsPx5IWEnSss01TSg/51YCCAgX0XE3etEjaxHzE3LgN1VqpYY8uWVoOC+xP4CRHpujKkTIYZ2k6V/hat2fggPYUyLL44xiAuLsIESBlzHVCaVRzSAnpZYzO+8tzl3CaI8kvTUq1/wwLq2+vYiCa45oG/CJlsO3WLqOvGu/J4="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 111,
+  "prompt_tokens": 12904,
+  "total_tokens": 13015
+ }
+}

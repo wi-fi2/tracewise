@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3sB+0UmgaYTiZKHh9tI+aipjjWJ4PFz8Rc79uCizWas9XcefrhaYPzDWGlWIWUcNsG8NGiTCXu9ZYwM1Qf66xllcaIHeOsCC9u/cW8yWPvTiRZ/LGCwGNxWkgpVhKlUDzUD1WzW6oQOWftVxgh7C9oZ3JCDjbOUgLKLA1Qt2HtpTFwQtkyN+l1STpyB/mPJCYvVUYCvQtaCyM3cYFMse5/L/xv54nCpXpaFK9qOeC77"
+     }
+    },
+    "function": {
+     "arguments": "{\"answer\":\"1047.00\",\"case_ids\":[\"4508076311_00130\"],\"explanation\":\"Only one case (4508076311_00130) for vendorID_1953 had an invoice event before the first 'Create Purchase Order Item' event, and its net worth at that time was 1047.00.\"}",
+     "name": "final_answer"
+    },
+    "id": "call_148692225263254177",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 111,
+  "prompt_tokens": 2385,
+  "total_tokens": 2496
+ }
+}

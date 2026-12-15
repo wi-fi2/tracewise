@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3v2wUz/mdcUyO4Lr/+JTIFhl2TwnGGk0IXmGKimQwySVj0M0Nb0lPRPPfc78Oz9KHP8eCqahsY/B8qHnI5SojjRj0ck7cyMz5g8Flcujb3anY3nsvtpPSxE7cmHRRRbrtCXdwo4JnJB6GGh29DO0b+/5VbM/7q8ig2xU80C6WhssX51lF6XY6MIo3M5TfziZIANT3PsX65QW3rEr5qXTZX7FDoKN8V6prF324aNyPE+"
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"SELECT activity, ts\\nFROM events\\nWHERE case_id = '4507014673_00010'\\nORDER BY ts, event_idx\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_8125537026111422054",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 53,
+  "prompt_tokens": 1875,
+  "total_tokens": 1928
+ }
+}

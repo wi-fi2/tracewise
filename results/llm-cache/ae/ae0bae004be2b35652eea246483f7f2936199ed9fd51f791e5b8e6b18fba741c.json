@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3shUjz6mHawTSWF0//TzTfvdWyVNwS4Eo0nhvjfTfIuE89ATWQsaoLzY8jU44or1uMFpahqOXkRKFccrkQVbPKsP0ikt1zQRHCbfoDVAmXsEOm1PkD5wykFv326893zJa1J0RpmKpuW5qGrhcIrcxpb9DLhY7EAXcbcA7wz/trO6ca7SjJkQXNYtDQKHPTVe5psd2rxai30yxdKEznPsd07kiRNRFLRsdcTCrqme0at"
+     }
+    },
+    "function": {
+     "arguments": "{\"explanation\":\"I identified cases for vendorID_0521 where an invoice event occurred before the 'Create Purchase Order Item' event, then summed the net worth at the time of the first 'Create Purchase Order Item' event for those cases.\",\"answer\":\"5157.00\",\"case_ids\":[\"4507004225_00030\",\"4507031457_00030\"]}",
+     "name": "final_answer"
+    },
+    "id": "call_2794617203225029510",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 117,
+  "prompt_tokens": 1074,
+  "total_tokens": 1191
+ }
+}

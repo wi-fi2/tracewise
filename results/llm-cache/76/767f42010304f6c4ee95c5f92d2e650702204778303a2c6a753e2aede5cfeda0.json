@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "EqQBCqEBAVjVB3v0+/Im1Tf9fPl29HTAHmWeQ+rJlKaDTIPg5AJekW8lYrwVujaWW/FIcEFUWabqhEtUpgBKg8N8KxBVGPqaLVvEFzZ3KE5pdwBjgf6C9hIq74uHOMW/SD3c8olhSojGYCYQu9ZNBJeJO8s8A2dBGgQnvi6RNXERA5g/diDJFXlWG2kmpjegdShXiiXjSmyg0OV1+rOFpzXfFMH6ewg="
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"\\nWITH po_create AS (\\n    SELECT c.case_id, MIN(e.ts) AS po_ts\\n    FROM cases c\\n    JOIN events e ON c.case_id = e.case_id\\n    WHERE c.vendor = 'vendorID_1921' AND e.activity = 'Create Purchase Order Item'\\n    GROUP BY c.case_id\\n),\\nearly_inv AS (\\n    SELECT c.case_id\\n    FROM cases c\\n    JOIN events e ON c.case_id = e.case_id\\n    JOIN po_create p ON c.case_id = p.case_id\\n    WHERE c.vendor = 'vendorID_1921' \\n      AND e.activity IN ('Vendor creates invoice', 'Record Invoice Receipt')\\n      AND e.ts \\u003c p.po_ts\\n    GROUP BY c.case_id\\n)\\nSELECT case_id FROM early_inv;\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_3735690381776872911",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 223,
+  "prompt_tokens": 1142,
+  "total_tokens": 1365
+ }
+}

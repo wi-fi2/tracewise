@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "EqQBCqEBAVjVB3vAP3dQzfMvwfWu766DeGtnlRJQGuQQwos2ATb5D84Wx/cBAjz65hD7uY5HqTI8r8IxeR7wyWj67zIH3XR5NCKxvJqMvec52Ex1G1tfIFd1drvD5fGdymgb4zEV9OEaVo1T5UwGAOrsByJZ/njlHNwdENnQbuMC66Zx3UuFDZ8Z5Kfz8ZbjRy7dYmUbWxpzgwgmp4J3xrCIf0sohxE="
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"\\nWITH first_po AS (\\n    SELECT case_id, MIN(ts) as po_ts\\n    FROM events\\n    WHERE activity = 'Create Purchase Order Item'\\n    GROUP BY case_id\\n),\\nearly_invoices AS (\\n    SELECT e.case_id\\n    FROM events e\\n    JOIN cases c ON e.case_id = c.case_id\\n    JOIN first_po f ON e.case_id = f.case_id\\n    WHERE c.vendor = 'vendorID_0877'\\n      AND e.activity IN ('Vendor creates invoice', 'Record Invoice Receipt')\\n      AND e.ts \\u003c f.po_ts\\n    GROUP BY e.case_id\\n)\\nSELECT e.case_id\\n    FROM events e\\n    JOIN cases c ON e.case_id = c.case_id\\n    JOIN first_po f ON e.case_id = f.case_id\\n    WHERE c.vendor = 'vendorID_0877'\\n      AND e.activity IN ('Vendor creates invoice', 'Record Invoice Receipt')\\n      AND e.ts \\u003c f.po_ts;\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_9262826590007765708",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 266,
+  "prompt_tokens": 816,
+  "total_tokens": 1082
+ }
+}

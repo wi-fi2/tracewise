@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3va9Kp1/+eeYYIqcAd7xNvVaCjMs9FQCtab5CGld4IRd88NqfPVkUAXyAB9EClvTj5PuIoiDjKZ9UanYegU5CWRdvmrAX/dwpKyKTt5rPBgN4YIaQLDKuyIfQ1688W/SGXfGV1KkCxj8bTfqoeA3eFsPQUsXt4OJIq9b6AMYRwLvRPf5UTxPBBu3d1BqQ6QYYmCshCxpe3hvUu6TdhMqXzYCUH0ASdpAoQeFSsyxKSD"
+     }
+    },
+    "function": {
+     "arguments": "{\"answer\":\"13\",\"explanation\":\"The most frequent variant for vendor vendorID_1465 is 'Create Purchase Order Item -\\u003e Vendor creates invoice -\\u003e Record Goods Receipt -\\u003e Record Invoice Receipt -\\u003e Clear Invoice', which occurs in 13 cases.\",\"case_ids\":[\"4507030945_00010\",\"4507030945_00020\",\"4507034634_00020\",\"4507034634_00030\",\"4507034634_00040\",\"4507034634_00050\",\"4507034634_00060\",\"4507034634_00070\",\"4507034634_00080\",\"4507034634_00090\",\"4507034634_00100\",\"4507034634_00110\",\"4507034634_00120\"]}",
+     "name": "final_answer"
+    },
+    "id": "call_1792842255671775478",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 316,
+  "prompt_tokens": 3161,
+  "total_tokens": 3477
+ }
+}

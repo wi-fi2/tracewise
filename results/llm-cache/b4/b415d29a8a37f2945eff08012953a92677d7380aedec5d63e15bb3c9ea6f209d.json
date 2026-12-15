@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\n  \"answer\": \"55.00\",\n  \"case_ids\": [\n    \"4507004817_00010\",\n    \"4507004817_00020\",\n    \"4507006757_00010\",\n    \"4507011488_00010\",\n    \"4507018120_00010\",\n    \"4507029090_00010\",\n    \"4507031297_00010\",\n    \"4507033241_00010\",\n    \"4507039471_00010\",\n    \"4508043922_00010\",\n    \"4508056584_00010\",\n    \"4508061903_00010\"\n  ],\n  \"explanation\": \"The median duration between 'Record Invoice Receipt' and 'Clear Invoice' for the provided cases is calculated by finding the middle value of the sorted durations (47, 51, 51, 53, 56, 56, 63, 74, 76, 76, 76, 76), which results in 55.00 days.\"\n}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "ErYBCrMBAVjVB3t/mSeV/xpA4N9XR2DZznPbi/NX1wIn97bWf5Ho77Wwnp4Y6dHH0nJrSuOVga8GCbA6zyduW0wFBXFY2hT5drPoueqy+Wl89utJmkAjHFsvYulOTgl8QYXlRW5WNorTgXKVJDgr8Wq6aoyI8NZ0I4ZUHE58o0ujenEiYDiOe8E3QK1jlIVaOrBoY1e7fTNv/OXb8qa/Ts88ZvbQ0k5EwOnVjPSJymRO+pvmCf+BXG8="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 360,
+  "prompt_tokens": 4315,
+  "total_tokens": 4675
+ }
+}

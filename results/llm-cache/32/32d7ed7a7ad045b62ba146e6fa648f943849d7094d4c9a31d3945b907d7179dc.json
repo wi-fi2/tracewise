@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3utOuC73He2E42yLvAp1r6gOO5ybWQJMeJJpRGCIDFmnzReOptzwdK3A4NfsRxk1ABShPUDMrkJu6Dh2y6+XAWFSdUI5dD4OfrZjSSorLNwdlPhWnJdQaW5PvydYZtkdJDxc0A9AOcKgg26xvCGoJfgD9jTgtYAI4/GobQFhued7WUblTU8Lcd3hRO72aEl34MP0s5/Bz3uQ+a81T+nACOEoXGvOmVDZVAVDRegzKVx"
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"WITH case_events AS (\\n    SELECT case_id,\\n           MIN(CASE WHEN activity = 'Clear Invoice' THEN ts END) as first_clear_invoice,\\n           MIN(CASE WHEN activity = 'Record Goods Receipt' THEN ts END) as first_goods_receipt,\\n           MIN(CASE WHEN activity = 'Record Invoice Receipt' THEN ts END) as first_invoice_receipt,\\n           MAX(CASE WHEN activity = 'Cancel Invoice Receipt' THEN ts END) as last_cancel_invoice_receipt\\n    FROM events\\n    WHERE case_id IN ('4507007716_00010', '4507021888_00010', '4507023588_00010', '4507023588_00020', '4507024345_00010', '4507033291_00010', '4507033291_00020', '4507033291_00030', '4507037415_00010', '4508051485_00010', '4508056792_00010', '4508070863_00010')\\n    GROUP BY case_id\\n),\\ncancel_check AS (\\n    SELECT e.case_id,\\n           MIN(e.ts) as first_cancel_ts\\n    FROM events e\\n    JOIN case_events ce ON e.case_id = ce.case_id\\n    WHERE e.activity = 'Cancel Invoice Receipt'\\n      AND e.ts \\u003c= ce.first_clear_invoice\\n    GROUP BY e.case_id\\n)\\nSELECT ce.case_id\\nFROM case_events ce\\nLEFT JOIN cancel_check cc ON ce.case_id = cc.case_id\\nWHERE ce.first_clear_invoice IS NOT NULL\\n  AND (ce.first_goods_receipt IS NULL OR ce.first_clear_invoice \\u003c ce.first_goods_receipt)\\n  AND ce.first_invoice_receipt \\u003c ce.first_clear_invoice\\n  AND cc.first_cancel_ts IS NULL\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_14797090593337389493",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 553,
+  "prompt_tokens": 1189,
+  "total_tokens": 1742
+ }
+}

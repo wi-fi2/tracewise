@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErYBCrMBAVjVB3sLndsG84PW8hoSgWRscuNu9wkcmDe9z90WvHJSsykgP/hwYOAW4Ypcxq4Nx2mz4vQqWGMEZkwvHLfxizlPnJ8hl3lmyBFnygWon3H7AbYXXABoLxtjt8f3km6w/yfIOtguah7YLEEoebHi/LT0/2E8BYbmiFZvPV0sCn/8bVOeyIVHaCIvso1+bfKCrrAtrinVZi3qwi+1aZfiEkK8Or3Lwh5MQ3vVk7cA+g4MZBI="
+     }
+    },
+    "function": {
+     "arguments": "{\"case_ids\":[\"4507030945_00020\",\"4508054113_00040\",\"4508054113_00060\",\"4507030945_00010\",\"4507034634_00020\",\"4507034634_00040\",\"4508054113_00080\",\"4507034634_00030\",\"4508054113_00010\",\"4508054113_00020\",\"4508054113_00030\",\"4508054113_00050\",\"4508054113_00070\"],\"explanation\":\"The most frequent variant for vendorID_1465 appears in 13 cases.\",\"answer\":\"13\"}",
+     "name": "final_answer"
+    },
+    "id": "call_17760095721110336056",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 292,
+  "prompt_tokens": 1412,
+  "total_tokens": 1704
+ }
+}

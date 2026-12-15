@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErYBCrMBAVjVB3t8ipXgvyRCBvAd1/fEeeEQSRoIjqq6I87k2UwOydNBvzRz48ljn42fDdcFUdgC8e57JNnaH/BTxeYaUdCkHcxoKua/BHWgqEI2A5eGd3h0G4i6xWKpVr6UwWwrV3LFC/gl8xhwjyEKgWoxWHMoXLv5BRYos8ZmwdbeDxHyP1ApsAh5iJGTHQ27SwFEp2XYe9CTAEJZolnsXo/ialhKopY/HTvM8PaprG8O/F8f0Vo="
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"WITH InvoiceEvents AS (\\n    SELECT \\n        case_id,\\n        MIN(ts) AS first_invoice_receipt\\n    FROM events\\n    WHERE activity = 'Record Invoice Receipt'\\n    GROUP BY case_id\\n),\\nClearEvents AS (\\n    SELECT \\n        case_id,\\n        MIN(ts) AS first_clear_invoice\\n    FROM events\\n    WHERE activity = 'Clear Invoice'\\n    GROUP BY case_id\\n),\\nFilteredCases AS (\\n    SELECT \\n        i.case_id,\\n        epoch(c.first_clear_invoice - i.first_invoice_receipt) / 86400.0 AS days_diff\\n    FROM InvoiceEvents i\\n    JOIN ClearEvents c ON i.case_id = c.case_id\\n    JOIN cases ca ON i.case_id = ca.case_id\\n    WHERE ca.vendor = 'vendorID_0444'\\n      AND c.first_clear_invoice \\u003e= i.first_invoice_receipt\\n)\\nSELECT median(days_diff) FROM FilteredCases\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_9745916394969845861",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 252,
+  "prompt_tokens": 1674,
+  "total_tokens": 1926
+ }
+}

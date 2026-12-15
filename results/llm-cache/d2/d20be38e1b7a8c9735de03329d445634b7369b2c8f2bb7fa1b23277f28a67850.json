@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErYBCrMBAVjVB3shgJOpKlkaGTmb0lbjv5vizsggjkRrBdifIlwB9foyWHddCWO11e3j+ZbGF2+8v256bDbDQPYl7rIAVcVo3XpyDFXlGrMXZLSxgXuNEl6A4Ql4PzQOTfuDg5O5mukrBYj08f++OyR7LR9JD/QBnZxiC6kVgo9683xPU0qzNGXxiEV7fcA2xHz41sihZ5VlMquE1JUw81DWTlt59iNe8lcPvNIPslWsLuu1+vkaPvQ="
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"SELECT case_id, COUNT(*) as change_price_count\\nFROM events\\nWHERE case_id IN (SELECT case_id FROM cases WHERE vendor = 'vendorID_0248')\\n  AND activity = 'Change Price'\\nGROUP BY case_id;\"}",
+     "name": "sql"
+    },
+    "id": "call_4677155264296228524",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 70,
+  "prompt_tokens": 4442,
+  "prompt_tokens_details": {
+   "cached_tokens": 1995
+  },
+  "total_tokens": 4512
+ }
+}

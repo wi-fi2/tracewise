@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\n  \"answer\": \"10088.00\",\n  \"case_ids\": [\n    \"4508055253_00010\",\n    \"4508055253_00020\"\n  ],\n  \"explanation\": \"Cases 4508055253_00010 and 4508055253_00020 have a 'Vendor creates invoice' event before 'Create Purchase Order Item', and their net worths on creation sum up to 4508 + 536 + 4508 + 536 = 10088.00 EUR.\"\n}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "EqQBCqEBAVjVB3tvL11F02X0qg76EfMFv8X/lSn7MOybU1GkpPzXbKOVpqxj4Qi4mfgxZFo7UDpxYjG/8aXxGD9Zb/EabEB7/VF7MTp1JjHbDTBD75tGwUbDwp2Jj6s3PUCcGJivG7yWr3OukJ0nwxQ6dCo/Q0KU+uSI13LxYd79oi7I9jZFOgZIn+ALPG4q2ovsM9EreBl4cJuMCZEf0mWX94BVB3E="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 169,
+  "prompt_tokens": 8560,
+  "total_tokens": 8729
+ }
+}

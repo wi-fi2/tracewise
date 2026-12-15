@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\n  \"answer\": 0,\n  \"case_ids\": [],\n  \"explanation\": \"There are no cases meeting all the criteria of being paid before goods were received for the specified item categories and vendor context.\"\n}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "EqMBCqABAVjVB3t+BrOWXRTL50TxzlyavrL4+Gp/+U0ufObKTSTYyRO5zCxwDmRPW4kjX4OaUJ/3e7GyUp7l8vPoSV1Y1ZnOqF7kurB+DyEncviE9ujkoZeYBmTsUXBBEaz6OhNQs7q8ovktg09lEO2UdH3q8x6uS3zIWtkzbKv2f4p1Kme228WKv4neSkN9tCf6PLHaFz+Xs9ZdtlTu1MtS3MO7KQ=="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 49,
+  "prompt_tokens": 19686,
+  "total_tokens": 19735
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\"answer\": \"4508063283_00010\", \"case_ids\": [\"4508063283_00010\"], \"explanation\": \"Case 4508063283_00010 has the longest throughput time, starting on 2018-10-22 and ending on 2019-01-10.\"}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "EqQBCqEBAVjVB3vh5lxZK7XL5gAYD4+UtfsTAW5SJkwtByo6mqtxmFmjgDFize94IXJpSlgQqMW5iooICUx1eAIIYiVOh6ouGb/VBO1VCBgmId1rWgEFeaX69PlMBnzOtZxnU07icS2c3ZKsdfuJeGNHZqTZ8H5gOukgUG5GME9o8seT5x9WJeG9tYRvmuTYfYg4L1SH4kFJjcZxmQH+CxKVSkTfF/Y="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 102,
+  "prompt_tokens": 4004,
+  "total_tokens": 4106
+ }
+}

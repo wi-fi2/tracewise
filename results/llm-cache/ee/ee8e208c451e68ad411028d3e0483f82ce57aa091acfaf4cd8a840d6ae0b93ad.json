@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\"answer\": \"21.00\", \"case_ids\": [\"4507009225_00010\", \"4507012895_00010\", \"4507012895_00020\", \"4507016904_00010\", \"4507016904_00020\", \"4507021991_00010\", \"4507021991_00020\", \"4507029608_00010\", \"4507029608_00020\", \"4507029608_00030\", \"4507030389_00010\", \"4507030389_00020\", \"4507030389_00030\", \"4507032387_00010\", \"4507032387_00020\", \"4507035233_00010\", \"4507035233_00020\", \"4507035233_00030\", \"4507035233_00040\", \"4507035233_00050\", \"4507035233_00060\", \"4507035233_00070\", \"4507038847_00010\", \"4507038847_00020\", \"4507041704_00010\", \"4507041704_00020\", \"4508043707_00010\", \"4508043707_00020\", \"4508043707_00030\", \"4508049558_00010\", \"4508049558_00020\", \"4508055035_00010\", \"4508055035_00020\", \"4508058388_00010\", \"4508059793_00010\", \"4508059793_00020\", \"4508059793_00030\", \"4508067788_00010\", \"4508071289_00010\"], \"explanation\": \"The median duration between 'Record Invoice Receipt' and 'Clear Invoice' across all provided cases is 21 days.\"}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "ErcBCrQBAVjVB3viqKp/yMBmlAaxxoY52a+roqjmb8zF7SXDFnPLO8VrcZGrGG+2HJnby4P5JNBgqSrBxX7H/wwTaSlzE1LvEZ+YsB5Vn2x0oawgo1QdaNjTQL/XjL4SWIi06koWCQes0H+fXnaDFnGFoEjNp1pfGtyko2k0fbQAbfksSYNcnrHiyOjHbNY96Yk8mVoe4eVfHyWbxgd5lQJtMe4qiiZS2cAhGEgomkW2KaF1fZecPnbd"
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 747,
+  "prompt_tokens": 11566,
+  "total_tokens": 12313
+ }
+}

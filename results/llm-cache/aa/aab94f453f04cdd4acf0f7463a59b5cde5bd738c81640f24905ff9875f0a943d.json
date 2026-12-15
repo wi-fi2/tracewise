@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\n  \"answer\": 1,\n  \"case_ids\": [\n    \"4507000540_00010\"\n  ],\n  \"explanation\": \"Case 4507000540_00010 has a 'Vendor creates invoice' event at 2017-11-07 22:59, which is strictly earlier than its 'Create Purchase Order Item' event on 2018-01-03 07:51.\"\n}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "EqMBCqABAVjVB3uvSNTsM/NdASP8w1EoTjd0rTo/h9xoe8OpvzXKVjfUjr0ABK/Zwwot2sRNuLizfk/b7H10TImv69SDuRaWKdfghcw+larYeP4eG4kVepQd97c7RVVMSmavaJyWdGJ5lkZHc3WbF/vikDzfOEAO4juYK1QGdXM/89i6Yan2ZubBdkBnSuClUBnp2FihfHPSHpy10vmF/ZslkPPHEQ=="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 125,
+  "prompt_tokens": 20194,
+  "total_tokens": 20319
+ }
+}

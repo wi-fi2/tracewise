@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErYBCrMBAVjVB3tIpRhwStB7k77DTSb4IT2lhaScXHKqjCI7BZsM6DjMubZxPFRUUgdJ/2dQa+7EDZ4sTneLAqlOB5Qh7VRu+76QtsV2eQ4Th/J8piUpNubYSnGHYpn3uD0zOvalOabXK/8JJodnqrI1JYfaWhaGoC++Jn8yPH4h0X5W4699BrNFckGgyfAtxHgn3lwobq+ZfpYHRgjpXWROBXDCqjOckyT820/HCIOT6i1ZERdjVc4="
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"WITH CaseEvents AS (\\n    SELECT \\n        c.case_id,\\n        MIN(CASE WHEN e.activity = 'Clear Invoice' THEN e.ts END) as first_clear_invoice,\\n        MIN(CASE WHEN e.activity = 'Record Goods Receipt' THEN e.ts END) as first_gr,\\n        MIN(CASE WHEN e.activity = 'Record Invoice Receipt' THEN e.ts END) as first_ir,\\n        COUNT(CASE WHEN e.activity = 'Cancel Invoice Receipt' AND e.ts \\u003c= (SELECT MIN(ts) FROM events WHERE case_id = c.case_id AND activity = 'Clear Invoice') THEN 1 END) as cancel_ir_count\\n    FROM cases c\\n    JOIN events e ON c.case_id = e.case_id\\n    WHERE c.vendor = 'vendorID_0648'\\n      AND c.item_category IN ('3-way match, invoice before GR', '3-way match, invoice after GR')\\n    GROUP BY c.case_id\\n)\\nSELECT case_id\\nFROM CaseEvents\\nWHERE first_clear_invoice IS NOT NULL\\n  AND (first_gr IS NULL OR first_clear_invoice \\u003c first_gr)\\n  AND first_ir IS NOT NULL\\n  AND first_ir \\u003c first_clear_invoice\\n  AND cancel_ir_count = 0\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_14940859562553004410",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 315,
+  "prompt_tokens": 1014,
+  "total_tokens": 1329
+ }
+}

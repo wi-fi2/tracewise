@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErYBCrMBAVjVB3soUfd8o938bKSxoIO5lr5561gV4IKSlYuls7M2mJXBnrBaLIXS1nc6hN4Z+AHKWCiKiE1tr7nN6pB37XhBoxmbtPi6+dZnoBGePOjSPRCtim/XpbpofQ7ny0fhCLaKYpytpEahBelDzt/iPzPVfzGjBXl++YjX8tSWU7UvcO4KEymlYMeu0dIycJOpmPdXxnTfbFTgVm7B6YL45Yr+vcPji/4cCp4JsjenylpzB1A="
+     }
+    },
+    "function": {
+     "arguments": "{\"explanation\":\"Only one case (4508065889_00010) met all the criteria: first 'Clear Invoice' was before 'Record Goods Receipt', 'Record Invoice Receipt' was before 'Clear Invoice', and there was no 'Cancel Invoice Receipt' before the first 'Clear Invoice'.\",\"answer\":\"1\",\"case_ids\":[\"4508065889_00010\"]}",
+     "name": "final_answer"
+    },
+    "id": "call_2053140665401793733",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 109,
+  "prompt_tokens": 2348,
+  "total_tokens": 2457
+ }
+}

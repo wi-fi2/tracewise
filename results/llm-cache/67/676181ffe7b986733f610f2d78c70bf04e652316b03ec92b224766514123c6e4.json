@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3ueqlhgnwm2M5caYIpLtJLQ2QXmDZLQ7LLomBh9QzB1K+JOnP6pwQsl47C/hCQJEKHKHZohHQyCcLKdFQIfNrh2mOtTm3lXvczEO8W9QDyIBnvFbxGGNrARKuYnqDas8NusNutZ68ZUn3VPNZfmPSiJ2RYF6gvDgbcTIDPIUqyRfv++z2m3z7j9yJGEKF+0pAMoLK9x6p7WzhvsGlIV+C+wawICMt5HvykodSztW1VP"
+     }
+    },
+    "function": {
+     "arguments": "{\"case_ids\":[\"4508043922_00010\",\"4508061903_00010\",\"4508056584_00010\",\"4507004817_00010\",\"4507011488_00010\",\"4507004817_00020\",\"4507029090_00010\",\"4507006757_00010\",\"4507031297_00010\",\"4507033241_00010\",\"4507039471_00010\",\"4507018120_00010\"],\"explanation\":\"The median of the 12 calculated durations (28.03, 38.37, 46.38, 47.10, 50.86, 50.93, 56.03, 60.98, 62.06, 63.22, 74.15, 76.08) is the average of the 6th and 7th values: (50.926389 + 56.027778) / 2 = 53.4770835, which rounds to 53.50.\",\"answer\":\"53.50\"}",
+     "name": "final_answer"
+    },
+    "id": "call_15697687415686538051",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 412,
+  "prompt_tokens": 2761,
+  "total_tokens": 3173
+ }
+}

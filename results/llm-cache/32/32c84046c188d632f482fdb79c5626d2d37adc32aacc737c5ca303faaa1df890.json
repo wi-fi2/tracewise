@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\"answer\": \"4507027192_00010\", \"case_ids\": [\"4507027192_00010\"], \"explanation\": \"Case 4507027192_00010 has the longest duration from its first event on 2018-05-03 to its last event on 2018-08-30, totaling 119 days.\"}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "ErcBCrQBAVjVB3uOoWRCLvn5Q9Bx7gPpl/uPA99oK4/z4FA0uT19+7uDPEIOMiiGOpIKQmzkIZnifiLBFzWBTnC3AzfAwCVtnwKgqPrr2BusbTw/AOVWMOQvV4Jyi70/7K3Mwr91/lS/gjJZGX+tcaIeuCTNLanSQVpPlTY2Wu2Gyvl2vrptgPlgMXjc2K2Ktp9408a78UWh50T4zL/Aj4gYULwobLkJ20S8fA0l+HVJfDCfuMPzedrS"
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 111,
+  "prompt_tokens": 5931,
+  "total_tokens": 6042
+ }
+}

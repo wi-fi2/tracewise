@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErYBCrMBAVjVB3s5SYcg5XCxM9MSIv2ow/Zf7ue9eYnPkVFHZzOPnxGqiYVKYN7E9RrWkd/+zEH/CjLfgtjsfcSqJWZ2exhIElNzgkCOCDLQeq4Jyz4CNzhoHO8OvsBa2YSBY/3rmWmekH3SVE0JrGTBuZ1UbvrJoYCxnTBmKKa1E9Ay0KxpEAFK2z+3lJ+rZuU47P1JR8cpLMnag05WWxi4cNkiMK08IX4yM3ViEkrIUU4WvRGsltk="
+     }
+    },
+    "function": {
+     "arguments": "{\"answer\":\"4507015667_00010\",\"explanation\":\"For vendor vendorID_0557, there are three cases that each have one 'Change Price' event, which is the maximum number of such events for this vendor. I have provided one of these case IDs.\",\"case_ids\":[\"4507015667_00010\",\"4507015667_00020\",\"4507015667_00030\"]}",
+     "name": "final_answer"
+    },
+    "id": "call_7147677123863126536",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 142,
+  "prompt_tokens": 4751,
+  "prompt_tokens_details": {
+   "cached_tokens": 1986
+  },
+  "total_tokens": 4893
+ }
+}

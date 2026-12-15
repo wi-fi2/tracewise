@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\"answer\": \"0\", \"case_ids\": [], \"explanation\": \"After reviewing all cases, there are no instances where the first 'Clear Invoice' event occurs before the first 'Record Goods Receipt' event while meeting the specified conditions for invoice receipt and cancellation.\"}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "ErcBCrQBAVjVB3s8m2OJ1ToYaxFA9Fq62oqNWAmkWHNAtmk8/xkO8xEY/P3pKd9ceqdnmepE/vsWECfJjo8lDECCeiF5/rkfJPUUrT3MryrYKhQw7z5qmLyIB7IF8YBHzGVAEr0AivY8z2ybW7d4wEVk0+SxfWQPeAb1uo+PAUT2AUB0kMZzPbnOOF2TaRmZaMZsWOg9Z/YuDho+Nz3B5LBEFwrWHKB/NCsiykJwzf6rvsbQaW5Ouv61"
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 55,
+  "prompt_tokens": 19686,
+  "total_tokens": 19741
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErYBCrMBAVjVB3uPSf1yq9p3TXdsZpId4rm/i2FpcnXYT6fJw4k7FJUE6s9f+lF2MuUiB/zZZpbIih6cARSXfqBsCELJ4OwOao9QmVDN/1RwLQz1ERNIHNIzZrU9t+1nMMYRJK3fBFpNREsFtpQt/N9qtYjZA9S+jpW/POMOY41ePwngxUP65+35x/ZTraZHXWWBA/bkCLmgYnGnWeJtL1BLrwHdgXIRv0Na8VZoaOiDTaoch0dLPkU="
+     }
+    },
+    "function": {
+     "arguments": "{\"answer\":\"23.00\",\"case_ids\":[\"4507000708_00010\",\"4507015103_00010\",\"4507019866_00020\",\"4507021034_00010\",\"4507032408_00010\",\"4508060516_00010\",\"4507007129_00010\",\"4507026395_00010\",\"4507038565_00010\",\"4507029063_00010\",\"4508048318_00010\",\"4507033435_00010\",\"4508053181_00010\",\"4507019866_00010\",\"4507042025_00010\",\"4508058870_00010\"],\"explanation\":\"The median number of days between the first 'Record Invoice Receipt' and the first 'Clear Invoice' for vendor vendorID_0344 was calculated by filtering for cases with both events where the clear event occurred after the invoice event, then taking the median of the differences.\"}",
+     "name": "final_answer"
+    },
+    "id": "call_17341823929648115844",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 389,
+  "prompt_tokens": 1478,
+  "total_tokens": 1867
+ }
+}

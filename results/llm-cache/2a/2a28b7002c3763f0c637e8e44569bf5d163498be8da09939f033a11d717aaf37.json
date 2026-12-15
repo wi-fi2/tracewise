@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3vOT5JeOTQLFxxtWBzNojr9J8JLSSo8w8sqOaEsSJdb44BSeeBubUQoqgOXy/Kv6DcqLpdT90TfQKL9KnLzMHvk89KagCvIsL7RFVbqvHEgbo391zMDixE6k3Nqqg+K2WIuy1NRQgUJxhogaCF+gWQdMDfWckjVtqnd8tVSuTQ1wdnxnclqTUX5p+DngpRy8iVDYaKDm00QmXSd4RkVSlJwBfDQW1JtZa2kNbYnXzo7"
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"WITH FirstEvents AS (\\n    SELECT \\n        case_id,\\n        MIN(CASE WHEN activity = 'Create Purchase Order Item' THEN ts END) as first_po_ts,\\n        MIN(CASE WHEN activity IN ('Vendor creates invoice', 'Record Invoice Receipt') THEN ts END) as first_invoice_ts\\n    FROM events\\n    GROUP BY case_id\\n),\\nFilteredCases AS (\\n    SELECT f.case_id\\n    FROM FirstEvents f\\n    JOIN cases c ON f.case_id = c.case_id\\n    WHERE c.vendor = 'vendorID_1953'\\n      AND f.first_invoice_ts \\u003c f.first_po_ts\\n),\\nPOValues AS (\\n    SELECT e.case_id, e.net_worth\\n    FROM events e\\n    JOIN FilteredCases fc ON e.case_id = fc.case_id\\n    WHERE e.activity = 'Create Purchase Order Item'\\n    -- Need to ensure we take the net_worth at the *first* 'Create Purchase Order Item' event\\n    -- The query above already does this if we group by case_id and take the first one.\\n)\\nSELECT SUM(net_worth) as total_po_value, GROUP_CONCAT(case_id) as case_ids\\nFROM (\\n    SELECT case_id, net_worth, ROW_NUMBER() OVER(PARTITION BY case_id ORDER BY ts, event_idx) as rn\\n    FROM events\\n    WHERE activity = 'Create Purchase Order Item'\\n    AND case_id IN (SELECT case_id FROM FilteredCases)\\n)\\nWHERE rn = 1\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_6646066008232759144",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 375,
+  "prompt_tokens": 1931,
+  "total_tokens": 2306
+ }
+}

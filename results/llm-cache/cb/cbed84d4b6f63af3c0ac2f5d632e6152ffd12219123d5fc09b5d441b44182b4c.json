@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErYBCrMBAVjVB3tl4y2NURN+yjIvug/FmctulbrAVsZ1ZoyKeWiniHiQur0SfCOwN1j9GT77H/W9CT+cnHE8DT0MlXAxSwDvvb4C8H24BYAYuMdneU8kUNaqtZ9x6wK56GNl3PUk8GqSO1vyfY7Ekmq0COHhcyQroyyrihzTQ6+ZyB6PT/x/DrNSMEbP0IU3XCpm5Yq9TwfheWqb01ntRdGsfZS/H1bwQ71Lz22w4YpcPl5aN1PX2a0="
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"SELECT \\n    case_id\\nFROM case_kpis\\nWHERE vendor = 'vendorID_0934'\\n  AND ir_ts IS NOT NULL\\n  AND clear_ts IS NOT NULL\\n  AND clear_ts \\u003e= ir_ts\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_12959860837160737151",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 68,
+  "prompt_tokens": 3295,
+  "total_tokens": 3363
+ }
+}

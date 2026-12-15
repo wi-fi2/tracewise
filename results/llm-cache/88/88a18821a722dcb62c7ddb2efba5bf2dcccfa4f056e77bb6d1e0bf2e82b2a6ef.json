@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3voTiD/tX3ouZBJmjU6mdxst/ohLlC4gpjQAnCCpxrHeGd0X7sjTkg7SVOsNMW91vz6zW1eZSDtgYAPPnyns1s+b2qSBuks1Jy00hQvzbLExxhwh/dlPWi2iR9eVSjlzGkG84KRI+nbVGceatG410IbeHY3vqR92QdLRh29M6ogiWQ8Jei5HqJWNbIwenrqCjB2Oj8yaISz16w9TJkaZHKN9Pp0jilHS9BGR+TOAQ9T"
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"SELECT count(*)\\nFROM (\\n    WITH case_data AS (\\n        SELECT case_id,\\n               MIN(CASE WHEN activity = 'Clear Invoice' THEN ts END) as first_clear_invoice,\\n               MIN(CASE WHEN activity = 'Record Goods Receipt' THEN ts END) as first_gr,\\n               MIN(CASE WHEN activity = 'Record Invoice Receipt' THEN ts END) as first_ir\\n        FROM events\\n        WHERE case_id IN (\\n            SELECT case_id\\n            FROM cases\\n            WHERE vendor = 'vendorID_0485'\\n              AND item_category IN ('3-way match, invoice before GR', '3-way match, invoice after GR')\\n        )\\n        GROUP BY case_id\\n    ),\\n    cancel_data AS (\\n        SELECT e.case_id\\n        FROM events e\\n        JOIN case_data cd ON e.case_id = cd.case_id\\n        WHERE e.activity = 'Cancel Invoice Receipt'\\n          AND e.ts \\u003c= cd.first_clear_invoice\\n    )\\n    SELECT cd.case_id\\n    FROM case_data cd\\n    LEFT JOIN cancel_data c ON cd.case_id = c.case_id\\n    WHERE cd.first_clear_invoice IS NOT NULL\\n      AND (cd.first_gr IS NULL OR cd.first_clear_invoice \\u003c cd.first_gr)\\n      AND cd.first_ir IS NOT NULL\\n      AND cd.first_ir \\u003c cd.first_clear_invoice\\n      AND c.case_id IS NULL\\n)\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_15828451327729743074",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 358,
+  "prompt_tokens": 9312,
+  "prompt_tokens_details": {
+   "cached_tokens": 6058
+  },
+  "total_tokens": 9670
+ }
+}

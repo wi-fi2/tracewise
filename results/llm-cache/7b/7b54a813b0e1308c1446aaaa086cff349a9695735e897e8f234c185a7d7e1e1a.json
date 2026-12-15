@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErYBCrMBAVjVB3u2lED0tHSFjLHtV5SyoD4EskXmF70xl3A6ZLXCiFZiZ49Vo88jwPjHeymfZys+lMo0OxVLVUyhmSGxFm1lPlkrqNWHMqKfFrVk4m8595cnlJOr0vbnW9YCxmFjEQUq1nOxh6tHHEtBgVqgPHO4R/CMCZr0WoZJJtRG0zsGMCJCKaDhim/9dT12jEPi/a5v/+FlegNJBj+GVtDhPchkUZhuxtwpyryC1tgl00oZOeE="
+     }
+    },
+    "function": {
+     "arguments": "{\"answer\":\"53.48\",\"explanation\":\"The median number of days between the first 'Record Invoice Receipt' and 'Clear Invoice' for vendor vendorID_0934 was calculated using the difference in timestamps, resulting in 53.48 days.\",\"case_ids\":[\"4507029090_00010\",\"4507011488_00010\",\"4507004817_00020\",\"4507039471_00010\",\"4508043922_00010\",\"4507004817_00010\",\"4508061903_00010\",\"4507033241_00010\",\"4507031297_00010\",\"4507018120_00010\",\"4508056584_00010\",\"4507006757_00010\"]}",
+     "name": "final_answer"
+    },
+    "id": "call_13921923335316203550",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 302,
+  "prompt_tokens": 3824,
+  "total_tokens": 4126
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "message": {
+  "role": "assistant",
+  "reasoning": "We need to answer: For vendor vendorID_1851, count of cases where invoice dated before PO creation. That's the KPI flag invoice_before_po. Use kpi_summary or conformance? kpi_summary returns count and total PO value per KPI flag. Use kpi_summary with filter vendor vendorID_1851. Then look at invoice_before_po count.\n\nLet's call kpi_summary.",
+  "tool_calls": [
+   {
+    "id": "fc_ba577381-6344-4e1e-9481-b929d29cfb4d",
+    "type": "function",
+    "function": {
+     "name": "kpi_summary",
+     "arguments": "{\"filter\":{\"vendor\":\"vendorID_1851\"}}"
+    }
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "queue_time": 0.280600203,
+  "prompt_tokens": 2285,
+  "prompt_time": 0.103629956,
+  "completion_tokens": 119,
+  "completion_time": 0.253005865,
+  "total_tokens": 2404,
+  "total_time": 0.356635821,
+  "completion_tokens_details": {
+   "reasoning_tokens": 80
+  }
+ }
+}

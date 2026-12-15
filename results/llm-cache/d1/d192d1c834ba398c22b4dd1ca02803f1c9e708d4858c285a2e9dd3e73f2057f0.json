@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErYBCrMBAVjVB3sgOsYBypOhAnWiSESu7VmePJhD0CLqtsOemrzCXFMW0W/8j0eATsmu38H5V4Ux2jw8B2tFpBJL3VCcI5CFqCj3VHIGFevvSBUbc/uIDTTmoEkWlBqATSVJl7UdYjRdgoKRJiig7wnfxDwcw+km4FethlXv3/hUPrvKBYmn78X7TkQ14FT8acBCdbl28wxbDslS//gIGybomaEfkLgCsVRixAJf8xTkKTHrI+JNcQs="
+     }
+    },
+    "function": {
+     "arguments": "{\"explanation\":\"I identified cases for vendor 'vendorID_0938' that have more than one 'Record Goods Receipt' event by grouping events by case_id and filtering for those with a count greater than 1, then intersecting with the cases belonging to that vendor. There are 7 such cases.\",\"case_ids\":[\"4507004873_00010\",\"4507035608_00010\",\"4508067610_00010\",\"4507006723_00010\",\"4508075210_00010\",\"4507037020_00010\",\"4507011239_00010\"],\"answer\":\"7\"}",
+     "name": "final_answer"
+    },
+    "id": "call_16277145837690478945",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 219,
+  "prompt_tokens": 1049,
+  "total_tokens": 1268
+ }
+}

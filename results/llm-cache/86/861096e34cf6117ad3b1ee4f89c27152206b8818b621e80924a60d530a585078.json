@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErYBCrMBAVjVB3tic8y4IRMoGzaBJh+Ax+R1uCissDcTYGfK1XCx3eJyGD7I9yTE4CAFlg7ozcAHwtZliOfFxeppsnZQy5rbt6njEE2XPw3aKsnR0Jmtn0bAwY9O0q0/9US95jynCZf0drEGTfwuzi5XbkYJn3Jg1OM18PcoF+QjOwZHaJSprdZW1LSl25WKmRKGr8AOEJX1ujzylLGex13TMS1gT1fIxD0nJiNN9T+ZVQD5M2wf1M0="
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"SELECT\\n  AVG(days) AS median_days\\nFROM (\\n  SELECT\\n    julianday(clear_ts) - julianday(ir_ts) AS days\\n  FROM case_kpis\\n  WHERE vendor = 'vendorID_0444'\\n    AND ir_ts IS NOT NULL\\n    AND clear_ts IS NOT NULL\\n    AND clear_ts \\u003e= ir_ts\\n) AS subquery\\nORDER BY days\\nLIMIT 1 OFFSET (SELECT COUNT(*) / 2 FROM (SELECT julianday(clear_ts) - julianday(ir_ts) AS days FROM case_kpis WHERE vendor = 'vendorID_0444' AND ir_ts IS NOT NULL AND clear_ts IS NOT NULL AND clear_ts \\u003e= ir_ts))\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_638102272191913333",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 181,
+  "prompt_tokens": 2901,
+  "total_tokens": 3082
+ }
+}

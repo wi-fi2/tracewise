@@ -1,0 +1,27 @@
+{
+ "model": "qwen/qwen3.8-27b",
+ "provider": "groq",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "id": "3kmkbwfdj",
+    "type": "function",
+    "function": {
+     "name": "kpi_summary",
+     "arguments": "{\"filter\":{\"vendor\":\"vendorID_1851\"}}"
+    }
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "queue_time": 0.880745677,
+  "prompt_tokens": 3143,
+  "prompt_time": 0.377998204,
+  "completion_tokens": 38,
+  "completion_time": 0.228905997,
+  "total_tokens": 3181,
+  "total_time": 0.606904201
+ }
+}

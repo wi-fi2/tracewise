@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3uUvXYDy7Avv/1WQHBi8j6a0CAAlIpZZRpnod1l8jGpM3EpgvGwYBmV3ErBFdedr5qzVmpvBbDdMJ6fyo2S9dCdnQig4dasPJ8Jy7i+ZU4X5j00JURmzzYgvM3a2vfc/XSANz3WJXnwtvGwnefXnTCYggs041oKEkulvUIdXjig5zmzSxMbcXkOn6X5BxSzbB7lYFDYXUCSbbZGb0CJ0l9yOTPEJHlt0D0SmPOMQets"
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"WITH CaseVariants AS (\\n    SELECT \\n        case_id, \\n        STRING_AGG(activity, ' -\\u003e ' ORDER BY ts, event_idx) AS variant\\n    FROM events\\n    WHERE case_id IN (SELECT case_id FROM cases WHERE vendor = 'vendorID_0925')\\n    GROUP BY case_id\\n),\\nMostFrequentVariant AS (\\n    SELECT variant\\n    FROM CaseVariants\\n    GROUP BY variant\\n    ORDER BY COUNT(*) DESC\\n    LIMIT 1\\n)\\nSELECT case_id\\nFROM CaseVariants\\nWHERE variant = (SELECT variant FROM MostFrequentVariant)\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_12803056193192222979",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 145,
+  "prompt_tokens": 769,
+  "total_tokens": 914
+ }
+}

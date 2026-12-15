@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\"answer\": \"4507030429_00001\", \"case_ids\": [\"4507030429_00001\"], \"explanation\": \"Case 4507030429_00001 has the longest duration between its first event on 2018-05-15 and its last event on 2019-01-04.\"}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "EqMBCqABAVjVB3sp9ZiSJt28z89Eq4E5iS95U+BaFtbOgAULXdtndeu8WVjRGF5YjZdssjddrJaWhHLg1nVhnjREfBWgaJiuLgt0FiXRBLrUrpDd8datsv0iS/9bB7NzT6SwiEQEBWnmdeWlZB8r7EJ7lSNZxm824iqIjpKCwX8zxmv1lWg/8kwXH/w90+jH5o3XxRlpsn12F7WjCHsye+BIF+J5lQ=="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 104,
+  "prompt_tokens": 11867,
+  "total_tokens": 11971
+ }
+}

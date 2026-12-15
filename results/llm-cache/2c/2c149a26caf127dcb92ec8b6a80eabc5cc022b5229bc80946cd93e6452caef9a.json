@@ -1,0 +1,31 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "provider": "groq",
+ "message": {
+  "role": "assistant",
+  "reasoning": "The result shows invoice_before_po count = 8. So answer is 8 cases. Provide case IDs? Could list example case IDs. Provide answer with count and maybe example IDs. The final answer expects answer only (a number) and case IDs that support it (up to 50). Provide the 8 case IDs? The example list includes 5 IDs, but we need all case IDs with that flag. We can retrieve flagged_cases for invoice_before_po for vendor.",
+  "tool_calls": [
+   {
+    "id": "fc_cb9dfd9a-e3aa-4784-8795-0f29982d80ae",
+    "type": "function",
+    "function": {
+     "name": "flagged_cases",
+     "arguments": "{\"filter\":{\"vendor\":\"vendorID_1851\"},\"flag\":\"invoice_before_po\",\"limit\":50,\"order\":\"value\"}"
+    }
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "queue_time": 0.1588289,
+  "prompt_tokens": 2727,
+  "prompt_time": 0.073867557,
+  "completion_tokens": 138,
+  "completion_time": 0.244059693,
+  "total_tokens": 2865,
+  "total_time": 0.31792725,
+  "completion_tokens_details": {
+   "reasoning_tokens": 97
+  }
+ }
+}

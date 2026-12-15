@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3tm4YnTSIn0YFw+rEGT5S4hdD7L16/kX57KcTOslNCIn27cObfnwdw94musk815tmuiKalosnEn9+7PTIJTk190QmVGW+ZClkrJT/cFh5nCgLk4fc28ecSiIttIGMoYisUNKJ7UILJRpvk/stxooxomVyPoxX+QoFYFqZj4iW1MlwLJY6ED9b30xyG/lZqcIjIyvIl01pAp9iCYt31oe84VZd26BsC1WLww8XwjUe1F"
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"WITH case_data AS (\\n    SELECT \\n        c.case_id,\\n        (SELECT MIN(ts) FROM events e WHERE e.case_id = c.case_id AND e.activity = 'Clear Invoice') as clear_ts,\\n        (SELECT MIN(ts) FROM events e WHERE e.case_id = c.case_id AND e.activity = 'Record Goods Receipt') as gr_ts,\\n        (SELECT MIN(ts) FROM events e WHERE e.case_id = c.case_id AND e.activity = 'Record Invoice Receipt') as ir_ts,\\n        (SELECT COUNT(*) FROM events e WHERE e.case_id = c.case_id AND e.activity = 'Cancel Invoice Receipt' AND e.ts \\u003c= (SELECT MIN(ts) FROM events e2 WHERE e2.case_id = c.case_id AND e2.activity = 'Clear Invoice')) as cancel_count\\n    FROM cases c\\n    WHERE c.vendor = 'vendorID_0485'\\n      AND c.item_category IN ('3-way match, invoice before GR', '3-way match, invoice after GR')\\n)\\nSELECT count(*)\\nFROM case_data\\nWHERE clear_ts IS NOT NULL\\n  AND (gr_ts IS NULL OR clear_ts \\u003c gr_ts)\\n  AND ir_ts IS NOT NULL\\n  AND ir_ts \\u003c clear_ts\\n  AND cancel_count = 0\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_9221607853328203379",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 333,
+  "prompt_tokens": 8796,
+  "prompt_tokens_details": {
+   "cached_tokens": 6028
+  },
+  "total_tokens": 9129
+ }
+}

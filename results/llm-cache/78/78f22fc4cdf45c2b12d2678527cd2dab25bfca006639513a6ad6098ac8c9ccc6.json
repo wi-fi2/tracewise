@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\n  \"answer\": \"4\",\n  \"case_ids\": [\n    \"4507007988_00010\",\n    \"4507013841_00010\",\n    \"4507026857_00010\",\n    \"4507035067_00010\"\n  ],\n  \"explanation\": \"The most frequent variant is 'Create Purchase Order Item, Vendor creates invoice, Record Goods Receipt, Record Invoice Receipt, Remove Payment Block, Clear Invoice', which occurs in 4 cases.\"\n}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "ErcBCrQBAVjVB3s/KdN5VrOr4fpHoPO1dvz7Om12kp4Eg4aMNEDisNaVt0RstDSzs1sSfXVtNIOvee+ElIuIyZ7OePCQqT/TZNOnUdd55HKSue9J82sHatqTb+2lP2ntGgXnn3PkTN+49YktH9XzN14HT5MXxxrwnW9rvC6jhwBTkXfRp3RlS/Xul71kdwSi2VpsBUtTg6PrtnsavE004EG+ywMG3qYNmlNwIeWEhmtZdpo/ifS2bOHJ"
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 145,
+  "prompt_tokens": 3046,
+  "total_tokens": 3191
+ }
+}

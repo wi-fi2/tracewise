@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "EqQBCqEBAVjVB3vj+fO5PqnGSkRKSddcdB6+1Bxd7rRyjA5dtK8WLI0nkZISEymgo1/WGh7i2P2LgY9LyNz44qq2DTuzFqbsdc4UkxunDe5EaHi71rVzE4lgzaWIMKuviDzmeqkst2IZR9YsNtApRepopherPuMKdbcXN1tjAIlh7tfxy3tywEY+uRuJYDymvg65ddFBc2TOxMGp0U55VhjIfr8BmbY="
+     }
+    },
+    "function": {
+     "arguments": "{\"case_ids\":[\"4507017392_00020\",\"4507011731_00040\",\"4507017392_00030\",\"4507011731_00030\"],\"explanation\":\"Four cases for vendorID_0778 have an invoice event ('Vendor creates invoice' or 'Record Invoice Receipt') with a timestamp strictly earlier than the first 'Create Purchase Order Item' event.\",\"answer\":\"4\"}",
+     "name": "final_answer"
+    },
+    "id": "call_11730943766891478141",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 142,
+  "prompt_tokens": 1094,
+  "total_tokens": 1236
+ }
+}

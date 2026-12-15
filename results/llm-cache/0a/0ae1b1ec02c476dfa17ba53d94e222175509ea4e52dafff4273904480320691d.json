@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\n  \"answer\": 46.15,\n  \"case_ids\": [\n    \"4507007838_00010\",\n    \"4507028932_00010\",\n    \"4508044268_00010\",\n    \"4508053074_00010\",\n    \"4508070511_00010\"\n  ],\n  \"explanation\": \"The median number of days between the first Record Invoice Receipt and the first Clear Invoice for cases with both events where clearance is not earlier is 46.15 days.\"\n}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "EqQBCqEBAVjVB3sMILrBc1I1Q+OZ24VUe9BF6Qg7J1n5mfpjNG4L3nfLFXnk7rhsLjh3O3TQ/5Rz4ebucepjyVHvY6JXT801PM3nlUwLFiESv9zhjbWr7kCOIyDdoqGeZfLBGqJ6jMuLCWsEbgfmqqRXBcByJI2/4yBzNRiSabsKa9pM2jRy9j2yyzxUl3g+3GcTNPixZLuJ5JkdxYJIAf+aWSCDELM="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 167,
+  "prompt_tokens": 3868,
+  "total_tokens": 4035
+ }
+}

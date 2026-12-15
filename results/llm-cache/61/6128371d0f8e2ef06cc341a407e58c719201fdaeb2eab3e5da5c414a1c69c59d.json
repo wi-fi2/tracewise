@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3vcFvmO7HwFiSaiLyVFvvsP8xW9Z0qO6HLYLquXCxVz1SWoOwz44PHceLIkAA2/owL0x9800Alj8YtVTm2+PDYRWNdKM7LmiDZL6sfJExolyBQSm+owqwHgoKY6a9dBOxSjkX541JV377P9QGY8impc0PdqzeGRFxSrUfTaZCk3PKxYYI9s0d/ZxW1oWhsLz0Nns/bzIRsFPFdoAxnyaWIfRsci60b03WJFHa0hOI6K"
+     }
+    },
+    "function": {
+     "arguments": "{\"case_ids\":[\"4507003424_00010\",\"4507008642_00010\",\"4507012606_00010\",\"4507016655_00010\",\"4507028144_00010\",\"4507030556_00010\",\"4507030556_00020\",\"4507030556_00030\",\"4507030556_00040\",\"4507030556_00050\",\"4507030556_00060\",\"4507030556_00070\"],\"answer\":\"12\",\"explanation\":\"The most frequent variant for vendor vendorID_0248 is 'Create Purchase Order Item -\\u003e Record Goods Receipt -\\u003e Vendor creates invoice -\\u003e Record Invoice Receipt -\\u003e Clear Invoice', which occurs in 12 cases.\"}",
+     "name": "final_answer"
+    },
+    "id": "call_12441810828783597908",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 297,
+  "prompt_tokens": 3160,
+  "total_tokens": 3457
+ }
+}

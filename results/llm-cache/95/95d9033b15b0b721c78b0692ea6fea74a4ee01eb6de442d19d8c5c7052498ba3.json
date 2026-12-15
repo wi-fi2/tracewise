@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\"answer\": \"25.00\", \"case_ids\": [\"4507007129_00010\", \"4507015103_00010\", \"4507019866_00010\", \"4507019866_00020\", \"4507021034_00010\", \"4507026395_00010\", \"4507029063_00010\", \"4507032408_00010\", \"4507033435_00010\", \"4507038565_00010\", \"4507042025_00010\", \"4508048318_00010\", \"4508053181_00010\", \"4508058870_00010\", \"4508060516_00010\"], \"explanation\": \"The median duration between the first 'Record Invoice Receipt' and 'Clear Invoice' events across all 15 cases is 25 days.\"}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "ErcBCrQBAVjVB3tw/YP8ymT4Mik3XpLwjDjpTVKNseoZWeKn9VlPnnjJf2/YU2U0jESeSRmfeHsklQNTilHA6py5nGVLKCzfGaQnvCLCJR5ZlIIq5FF9EqUBwwC6Tmc7foPZCYS4RL2Cps5nmFprgpLLFdmec5hQq5WlcZM1MT9AHCWfOSDGsiY4mrdAbqOq7B3i0rkQItGcYWsSx8xbCnFBYVQjcqeNzP7yfLjGrRZaT46Bajx8fYfF"
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 319,
+  "prompt_tokens": 6340,
+  "total_tokens": 6659
+ }
+}

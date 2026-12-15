@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3v/BWygywSX3wzLu43/LmYeWrXFxkt2eND1XqNubQT9JiIDE1G8wnRBh5a2/FIfLHMXynvGPNRHStv/G0RCRTrkWPJce+hrLzzzKgjo7SLNV+jINnkzsl3cIu0DRa42h5SorY5YEAB8DHsC20bXwie+JX1mUXAyiHGNTe9J07fBHzYQ4XdCNk0P1K8KIAED2q+uar30sgOUfetsYGrEC7c8QoqrNFXybHa+MMNtAvDJ"
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"SELECT case_id, activity, ts\\nFROM events\\nWHERE case_id IN (SELECT case_id FROM cases WHERE vendor = 'vendorID_1066' AND item_category IN ('3-way match, invoice before GR', '3-way match, invoice after GR'))\\n  AND activity IN ('Record Goods Receipt')\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_10376024418687672037",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 85,
+  "prompt_tokens": 6257,
+  "prompt_tokens_details": {
+   "cached_tokens": 4011
+  },
+  "total_tokens": 6342
+ }
+}

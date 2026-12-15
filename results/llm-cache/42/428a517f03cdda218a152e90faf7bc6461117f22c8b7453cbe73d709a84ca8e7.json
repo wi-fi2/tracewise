@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\"answer\": 7, \"case_ids\": [\"4507000580_00010\", \"4507003424_00010\", \"4507008642_00010\", \"4507012606_00010\", \"4507016655_00010\", \"4507028144_00010\", \"4507028648_00010\"], \"explanation\": \"The most frequent variant consists of Create Purchase Order Item, Record Goods Receipt, Vendor creates invoice, Record Invoice Receipt, and Clear Invoice, which is followed by 7 cases.\"}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "EqQBCqEBAVjVB3v8xXPtu8gFHsLXmeA0SlSqu3w4gx5S7FQ1ccO++jOqpmTyNe3cNQBiuzcCZaIz+ohFsjFL/vXsWsR3HavR4z57lQ6U1RWaMWoebftlJ54EgUgbv1Uj3UDZbmrPbXiLNvZezhc4cKeq7OE91WAf12aVpowp2yuSujzOrvAaas1c0U4AcTY4ww/NeMvueHq1xzQ6up7k96kI93zVRh4="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 177,
+  "prompt_tokens": 9239,
+  "total_tokens": 9416
+ }
+}

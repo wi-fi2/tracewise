@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErYBCrMBAVjVB3uITLRTPCRaVhnqze602bX+8bOQ2LYjGckon8jE1x0rGHcG6VkF+oEqgqBPqEwBsqEXA7A+2my5DpXHphA4SZj0QT9GekneOoHaLWNJU/6g+6lU3sYBVTEIupyTcet+TZoYQu1oPrcWPms2SfkwKgWTs9sw3rZOxbwAQc+cXZcwLpW7s+pfNsSWy4x3hgny88Gx7cE3uIxmEWt4wnmYdcoW2YZhZ7OKeMg5WAWFGzU="
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"WITH InvoiceEvents AS (\\n    SELECT \\n        e.case_id,\\n        MIN(CASE WHEN e.activity = 'Record Invoice Receipt' THEN e.ts END) as first_invoice,\\n        MIN(CASE WHEN e.activity = 'Clear Invoice' THEN e.ts END) as first_clear\\n    FROM events e\\n    JOIN cases c ON e.case_id = c.case_id\\n    WHERE c.vendor = 'vendorID_0344'\\n    GROUP BY e.case_id\\n),\\nFilteredCases AS (\\n    SELECT \\n        case_id,\\n        first_invoice,\\n        first_clear,\\n        date_diff('day', first_invoice, first_clear) as days_diff\\n    FROM InvoiceEvents\\n    WHERE first_invoice IS NOT NULL \\n      AND first_clear IS NOT NULL\\n      AND first_clear \\u003e= first_invoice\\n)\\nSELECT median(days_diff) as median_days, list(case_id) as case_ids\\nFROM FilteredCases\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_2196411606409535273",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 241,
+  "prompt_tokens": 622,
+  "total_tokens": 863
+ }
+}

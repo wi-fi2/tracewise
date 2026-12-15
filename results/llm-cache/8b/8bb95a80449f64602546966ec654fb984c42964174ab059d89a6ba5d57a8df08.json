@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3u+OceYhja0AuBa++ztlHBrrQ8XMtjEsaOlCxA5csy64HF0ZfyfsmLd/8jQPuM6Y4HD7+8DHqWjJ0Rd6RJp3ZHrDkP1eVGOVjpqSzChDwQV3TeuOUaPHRgaBJvmU9e5h9biO1gs5Tutz9pW2PsLBSU6uu+j1CJV2IGCCEVetp02xZ8nhmraKnvVZ8r8dUUHjiuxltr8EVqgd5pdxgEvLjo2cfUp3GA7qxwzHOjaZBqh"
+     }
+    },
+    "function": {
+     "arguments": "{\"case_ids\":[\"4507005727_00030\"],\"explanation\":\"The total PO value was calculated by identifying cases for vendorID_0979 where an invoice event occurred before the 'Create Purchase Order Item' event, and summing the net worth at the time of the first 'Create Purchase Order Item' event.\",\"answer\":\"189.00\"}",
+     "name": "final_answer"
+    },
+    "id": "call_7750976882678146990",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 100,
+  "prompt_tokens": 1004,
+  "total_tokens": 1104
+ }
+}

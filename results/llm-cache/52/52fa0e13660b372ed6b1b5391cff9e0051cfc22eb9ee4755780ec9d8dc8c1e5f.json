@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\n  \"answer\": 29324.00,\n  \"case_ids\": [\n    \"4507004225_00030\",\n    \"4507031457_00030\"\n  ],\n  \"explanation\": \"Cases 4507004225_00030 and 4507031457_00030 have a vendor invoice before PO creation, and their net worths at PO creation sum up to 2,518 + 26,39 = 29,324.00 EUR.\"\n}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "EqQBCqEBAVjVB3sFdO3zIxW90ikYvWmLToaCTagKRVppUhW5tPZlizV8e1M5KAcuRZSHnr3gVjrWtawMxzFbN4q2nb11zAObjzAahsrWMM6wGYU0Cj6iyqCQR2wFMvf/CQnNh60qrQGd/vddhbBTgTMN1MBITmwJfbO530Oo8IEabdkXjsK8ybwKwVJ4GFyz0tVJGVzhzmBC8eVV1EymSL+b/zr+bFM="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 156,
+  "prompt_tokens": 5546,
+  "total_tokens": 5702
+ }
+}

@@ -141,5 +141,6 @@
    "sql": "3/3",
    "pm": "3/3"
   }
- }
+ },
+ "model": "gemini-3.5-flash-lite"
 }

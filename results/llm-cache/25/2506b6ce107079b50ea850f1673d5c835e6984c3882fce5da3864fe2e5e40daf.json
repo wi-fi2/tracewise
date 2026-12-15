@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErYBCrMBAVjVB3uH2+dtP4ZqpqZa/jjgAGzlaYLv3BgYdWoEslNOIItlYx9l56jhDCcLBGBwmgChYpU3s6Wa1+7w9oW+AM8wu8GxEt0+I3ARoMce40CM2zyPglLbo/6Vj0GJ+MtMRuGeR2h2YUJD9I4NBNQ38pi0BHJpLvHdRcE3gpQpIphenY7wr+smsLqpWTHd6iYCdi+/cAh1UJJgIBO6YiQNbl6qjB9oGpTt3/oxfz9A0sYDGkw="
+     }
+    },
+    "function": {
+     "arguments": "{\"answer\":\"1\",\"explanation\":\"There is only one case for vendorID_0648 that meets all the specified criteria: it has a 'Clear Invoice' event before any 'Record Goods Receipt' (or no GR), the 'Record Invoice Receipt' is before 'Clear Invoice', and there is no 'Cancel Invoice Receipt' before the first 'Clear Invoice'.\",\"case_ids\":[\"4508044845_00010\"]}",
+     "name": "final_answer"
+    },
+    "id": "call_12727161132939400564",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 112,
+  "prompt_tokens": 1394,
+  "total_tokens": 1506
+ }
+}

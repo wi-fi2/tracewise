@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3t/UOt41lRpe8WuTJsht3jTG3nu9RJLlPb/Kzoaw8Us7KLmwj+xdbnIxxkzDCSWcIdQro3Biri/KhyKQ6Befa0bultMu1TBDUaRJIGyV207sSo715ma0xzVxg+CnCuNtliR2qPQpiYT4VHH/a44aHG9qlt9cFbjzo1oonRvlhiVyPzZUxO5PIDTwL9uY9+S47m1ZCvjCVOnvjaHr8ToLEItLa4U5OJ6YqityjaI+zoF"
+     }
+    },
+    "function": {
+     "arguments": "{\"explanation\":\"The median was calculated by taking the average of the 8th and 9th values (22.992361 and 23.00625) from the sorted list of 16 cases for vendorID_0344.\",\"answer\":\"22.9993055\",\"case_ids\":[\"4507029063_00010\",\"4508048318_00010\",\"4508058870_00010\",\"4508053181_00010\",\"4508060516_00010\",\"4507019866_00010\",\"4507033435_00010\",\"4507015103_00010\",\"4507021034_00010\",\"4507007129_00010\",\"4507019866_00020\",\"4507032408_00010\",\"4507038565_00010\",\"4507026395_00010\",\"4507042025_00010\",\"4507000708_00010\"]}",
+     "name": "final_answer"
+    },
+    "id": "call_1232098052023386446",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 395,
+  "prompt_tokens": 4500,
+  "total_tokens": 4895
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3uDZ0d4VdeDkS109lxP0+70hL/Nek1U0T/gf7V3IyP0piw815a+Pmxzw7qviM5iaIDClM82ZjI0cA8/Qb3jhTJcwSSv6M5J+VyCwwhWKOdzhctmli5sCHb9O9h+/0PugKBzgWXiJmm4/uY+Jmm1mltMorYQ2svRHGi25P3PfAlBmfihHzEFeIGCnut4kxDCFAnr8aPfCMRlBakjRPt7MmIwKL7a+LQqUP8/6Mt2fX5Q"
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"SELECT case_id, activity, ts\\nFROM events\\nWHERE case_id = '4507024345_00010'\\n  AND activity IN ('Clear Invoice', 'Record Goods Receipt', 'Record Invoice Receipt', 'Cancel Invoice Receipt')\\nORDER BY ts, event_idx\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_4693121910927849208",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 81,
+  "prompt_tokens": 5607,
+  "prompt_tokens_details": {
+   "cached_tokens": 2007
+  },
+  "total_tokens": 5688
+ }
+}

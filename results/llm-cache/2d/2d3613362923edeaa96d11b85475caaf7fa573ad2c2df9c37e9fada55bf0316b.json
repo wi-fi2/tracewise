@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3uyjLgvcF0pnBfGGSU073Dpzw6Yw3reOv6ex/KPSqPlasuv/Bg3vv2rPKs0kxt3yO8rHBREF0ejU35AIRX5s1MGytWiJ33ryKgD6yQNKUXAIG9eb69TcRavdOeAUVzehket4Ag2dNGatX3icu9R6tnjPzRZ1eglr6FKXnaKMLkgZRX/0Tfm5+4q2/e267VVac0Kk5dV1TiQ815P00Xq9yvC58+9P+UdMb9GKHzNTBq5"
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"SELECT count(DISTINCT c.case_id)\\nFROM cases c\\nJOIN events e ON c.case_id = e.case_id\\nWHERE c.vendor = 'vendorID_1898'\\nAND e.activity IN ('Vendor creates invoice', 'Record Invoice Receipt')\\nAND e.ts \\u003c (\\n    SELECT min(ts)\\n    FROM events e2\\n    WHERE e2.case_id = c.case_id\\n    AND e2.activity = 'Create Purchase Order Item'\\n)\"}",
+     "name": "sql"
+    },
+    "id": "call_5781273993168007927",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 126,
+  "prompt_tokens": 2880,
+  "total_tokens": 3006
+ }
+}

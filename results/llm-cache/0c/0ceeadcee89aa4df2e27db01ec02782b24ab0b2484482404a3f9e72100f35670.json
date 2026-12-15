@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3uaNxjFBw9idVNyiMd5JNKgDjuItoVNgucpy8aOz5gpwzkPEmVy/71oRkFHvYSsF0TNnGuqXi/02By1jCiU4ASdvva1rNIImKklCq8ptQBb8nZGtv0m/lNXAU6WxiHjqE6Ig7S++VvdtL9bkstwT6oRXamLXXGb4/SNooa6c8ikn1JP0dpWBd81qH+NM/ojFJ//mgfUVB/Y4NrMaH7Y/UwfaXhWtlAoWnup9VrRW6+v"
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"SELECT \\n    AVG(days_diff) as median_days\\nFROM (\\n    SELECT \\n        (julianday(clear_ts) - julianday(ir_ts)) as days_diff\\n    FROM case_kpis\\n    WHERE vendor = 'vendorID_0344'\\n      AND ir_ts IS NOT NULL\\n      AND clear_ts IS NOT NULL\\n      AND clear_ts \\u003e= ir_ts\\n)\\n-- Since SQL doesn't have a direct MEDIAN function in all dialects, \\n-- I will use a subquery to find the median.\\n-- Actually, let's just get the list of values and calculate it.\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_14591937771108977976",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 157,
+  "prompt_tokens": 2901,
+  "total_tokens": 3058
+ }
+}

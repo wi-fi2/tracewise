@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErYBCrMBAVjVB3vQfyspzZ4APRyCn4MRK8/nxXLhbzCmC1qczE+TOs9nuqui6JGJXgesk3MgPrDZCwZBCU/dA8D5PpZ2mAGuxdH5tvEB9Tcg+NmyoLLouP0n98bGU1jY/aTX4nWxSZ0HqWRGv4BFPuZAHa/2brqUaCLUik0rPcTX2MLvaerWSvVWvwOnJvbCqglG1fvboz3YdKQUToFftV8puTHjU5KaNPElzu0LLbiJdp9tmxfFitQ="
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"SELECT \\n    percentile_cont(0.5) WITHIN GROUP (ORDER BY date_diff('day', ir_ts, clear_ts)) as median_days\\nFROM case_kpis\\nWHERE vendor = 'vendorID_1068'\\n  AND ir_ts IS NOT NULL\\n  AND clear_ts IS NOT NULL\\n  AND clear_ts \\u003e= ir_ts\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_10498848461801112232",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 97,
+  "prompt_tokens": 3169,
+  "total_tokens": 3266
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3sPz53eZKFlnYOuBtaJuKykhEdGji96+EJWS1v8UyE8lT5X6SItdi/3pKx0SX7wwnKWzNhnVNVsUfljICNBYiA7STXgxl9NV2PrhdcQMDdIEJ6C1C2LNk67N3lMIesu4pdC8HCDw158CwNC/HhS9V3NgJpsXdOk2Gj9cFapZUynT7nY5Plm2TZUlAjcENBKeX8xtxtlgckPB4yzDNQoiXaY/46Ikg+MFvknwypCftHl"
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"SELECT case_id\\nFROM cases\\nWHERE vendor = 'vendorID_0861'\\n  AND item_category IN ('3-way match, invoice before GR', '3-way match, invoice after GR')\\n  AND case_id NOT IN ('4507003507_00010', '4507003507_00020', '4508065206_00010', '4508073873_00010')\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_679145277049405982",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 141,
+  "prompt_tokens": 4786,
+  "prompt_tokens_details": {
+   "cached_tokens": 2001
+  },
+  "total_tokens": 4927
+ }
+}

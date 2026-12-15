@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\n  \"answer\": \"5347.00\",\n  \"case_ids\": [\n    \"4508076311_00010\",\n    \"4508076311_00130\"\n  ],\n  \"explanation\": \"Cases 4508076311_00010 and 4508076311_00130 have invoice events occurring before their respective 'Create Purchase Order Item' events, with net worths of 4300 and 1047 respectively.\"\n}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "ErcBCrQBAVjVB3se/r5rvGLjniwWYfVE4PDeqBEeJ8mxM4PhlB0Bm8WFwYcm0pf5EglyAlWbmnqzmNiBQVl0BLtdYClDpQ9MDBDs+sb2FZnICc14z71hzUBe1eHrj4WLImii+uOeHYrqmHxCUmFqerw7FlrRFMxmq6haUcQdSPSDJoPKxKeX6bOQ6/qrqO3x/d4J/el/XfuLpyNr94whmZyyBb3WWShNiYquPWBdfiotIh0UXOYNMeUg"
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 143,
+  "prompt_tokens": 3244,
+  "total_tokens": 3387
+ }
+}

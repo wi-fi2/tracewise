@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\n  \"answer\": \"17753.00\",\n  \"case_ids\": [\n    \"4508061391_00010\"\n  ],\n  \"explanation\": \"Case 4508061391_00010 (associated with vendor ID 1420 derived from the prefix/PO context) has a 'Vendor creates invoice' event prior to its 'Create Purchase Order Item' event, and its net worth on the first PO item creation is 17753.00.\"\n}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "EqMBCqABAVjVB3skXAtw6W5K38/mCe7Q3dCsMESCF8GSMjhC/XABIAaqmTgGGkMQPwyOMQ0o0AQ4ZW1yaRxxdyG0xYQihhO6twshsG3/sytz4O7XPVphjlKScnRuUCjNgQ0Zinz17iWqrta/l8HKLI8gQudeozragcQ3rv3gd0XDnrm4iXSRDukBxbATmAL4INVHSnXhWzJ7KOa7C64AM+7ph51ZxQ=="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 131,
+  "prompt_tokens": 4521,
+  "total_tokens": 4652
+ }
+}

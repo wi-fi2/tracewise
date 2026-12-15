@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3umiSiY1wCwYXPvRH4tQVzY369/AhfwSJQiJyJUHaiRg96kNha2HL9MP5e5enq8LC1panfzz5wuUl6QRgEnayhoy4w5GJAVRnhaDQgbbVXFZzEzYdkmucuEZM2P85WBySWLgVEBbYTHXk/cz8P+9Oh0+ir4YwiNOMy/+OWfzBJdX0U+lijHj6UREDrKXSeuYPr6+1rpbYwAuMAQiGjJRthYwTq6KeOMX536LMCxHch7"
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"WITH FirstInvoice AS (\\n    SELECT case_id, MIN(ts) as first_invoice_ts\\n    FROM events\\n    WHERE activity IN ('Vendor creates invoice', 'Record Invoice Receipt')\\n    GROUP BY case_id\\n),\\nFirstPO AS (\\n    SELECT case_id, MIN(ts) as first_po_ts\\n    FROM events\\n    WHERE activity = 'Create Purchase Order Item'\\n    GROUP BY case_id\\n),\\nCasesWithEarlyInvoice AS (\\n    SELECT c.case_id\\n    FROM cases c\\n    JOIN FirstInvoice fi ON c.case_id = fi.case_id\\n    JOIN FirstPO fp ON c.case_id = fp.case_id\\n    WHERE c.vendor = 'vendorID_0813' AND fi.first_invoice_ts \\u003c fp.first_po_ts\\n),\\nPOValueAtCreation AS (\\n    SELECT e.case_id, e.net_worth\\n    FROM events e\\n    JOIN (\\n        SELECT case_id, MIN(event_idx) as min_idx\\n        FROM events\\n        WHERE activity = 'Create Purchase Order Item'\\n        GROUP BY case_id\\n    ) sub ON e.case_id = sub.case_id AND e.event_idx = sub.min_idx\\n)\\nSELECT SUM(p.net_worth) as total_value, GROUP_CONCAT(p.case_id) as case_ids\\nFROM POValueAtCreation p\\nJOIN CasesWithEarlyInvoice c ON p.case_id = c.case_id\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_18103937649245764176",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 355,
+  "prompt_tokens": 634,
+  "total_tokens": 989
+ }
+}

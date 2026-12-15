@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\"answer\": 0, \"case_ids\": [], \"explanation\": \"After reviewing all cases with the specified item category, none satisfy the condition where the first 'Clear Invoice' event occurs strictly before the first 'Record Goods Receipt' event.\"}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "ErcBCrQBAVjVB3tokvWbGgTy0a4MAvSzDYcakUYqDWtf2bWeUc/ppMQjuaXHqys/1x73GVsYTX6nzxAs7G9dqhPgwxMFtk/CX6gnW4rLX0GptJ3g9/CgrFKUPRXBBOhJbY8JtDAuN/VvzPAMcXk31TZHR7nEJ6Ze2mABAmrCfBmO7l97IAe6+WtJY7qgOvz2ofACV9V6jPtwkavkNmV/LarJiSk9oFnVPUySpjga7SAugWYbnZrk0TYP"
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 51,
+  "prompt_tokens": 8366,
+  "total_tokens": 8417
+ }
+}

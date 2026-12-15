@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\n  \"answer\": \"21.68\",\n  \"case_ids\": [\n    \"4507001041_00010\",\n    \"4507002135_00010\",\n    \"4507006973_00010\",\n    \"4507008097_00010\",\n    \"4507008519_00010\",\n    \"4507008663_00010\",\n    \"4507008663_00020\",\n    \"4507009147_00010\",\n    \"4507010850_00010\",\n    \"4507011409_00010\",\n    \"4507014338_00010\",\n    \"4507014366_00010\",\n    \"4507014822_00010\",\n    \"4507016301_00010\",\n    \"4507016929_00010\",\n    \"4507018278_00010\",\n    \"4507018924_00010\",\n    \"4507019221_00010\",\n    \"4507023567_00010\",\n    \"4507023870_00010\",\n    \"4507023962_00010\",\n    \"4507024549_00010\",\n    \"4507025375_00010\",\n    \"4507026645_00010\",\n    \"4507028339_00010\",\n    \"4507032399_00010\",\n    \"4507032420_00010\",\n    \"4507034227_00010\",\n    \"4507036137_00010\",\n    \"4507037468_00010\",\n    \"4507038207_00010\",\n    \"4507041675_00010\",\n    \"4508042104_00010\",\n    \"4508045775_00010\",\n    \"4508048590_00010\",\n    \"4508053147_00010\",\n    \"4508058561_00010\",\n    \"4508063106_00010\",\n    \"4508071194_00010\"\n  ],\n  \"explanation\": \"Calculated the difference in days between the first 'Record Invoice Receipt' and the first 'Clear Invoice' for each eligible case and found the median.\"\n}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "EqQBCqEBAVjVB3tnF1Ac0ZRfqMqfOl3xP5M9/rU+O7b4Hxhjy4mrODeURpDjtNd2REH8sKWilmF54xz7onbbJjwTNOmlrrmBav7A43rRlVS1t+CZMCagesu0JCoaVSnc3ya6uLJt8JPhQSFAMi+IepHBnZxsfqBy90YzqIg/OpnqlXYxEOCZtxYyQCFDk0Abmsogb3UK34YkmmjkFu93hnlgQcSvZkE="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 842,
+  "prompt_tokens": 15435,
+  "total_tokens": 16277
+ }
+}

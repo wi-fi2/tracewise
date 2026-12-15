@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\n  \"answer\": 0,\n  \"case_ids\": [],\n  \"explanation\": \"No cases for vendor vendorID_1066 meet all the criteria of having the first clear invoice event strictly earlier than the first goods receipt event while satisfying the invoice receipt and cancellation conditions.\"\n}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "EqMBCqABAVjVB3ucJ/OTapNrrZd1EVDibm/NVpiXGwGToLOKuljJ1KUf6hQ/I8h3MwKOYdTgvO6iKAJVmgoh69F4WwXcqTumlq2w4IGwz5nNeCYIYrFY86GGNy/WC3SGq4RGr6O578vArvgNMpSsbPIN+Nx1oDrCAAu3pSCv8bhKPcRmtxSOu+Pa/MS0U3XqpTTvF6iCvwQAhsJs4HbT6/FNUyry8A=="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 64,
+  "prompt_tokens": 5788,
+  "total_tokens": 5852
+ }
+}

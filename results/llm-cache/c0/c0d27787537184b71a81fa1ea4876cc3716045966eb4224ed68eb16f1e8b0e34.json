@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErYBCrMBAVjVB3u/4BpEqeLBwsSnw07fhmMdANgXI24Yxt4gp1SM1gAz7dGEbNf6yncIzHJ8+joJYNPXcvDJcM/kq3vTEZwastGP3IAnxyBLMeSse/TNYs8gYjYbhlaHhwJnImRvW1cN71g3bsqX4rMCsUGmw7AJr4BcNS+4Du6nOLLDyrcj0JF/RLqENfy7btXamlhOeFxtORSsbk+FzTrXOF7PA5u1dErIwdCEVvP3cnXNWHx73cQ="
+     }
+    },
+    "function": {
+     "arguments": "{\"explanation\":\"I filtered the cases for vendor 'vendorID_0926' and counted the number of 'Record Goods Receipt' events per case, identifying 2 cases with more than one such event.\",\"case_ids\":[\"4507018347_00010\",\"4508062676_00010\"],\"answer\":\"2\"}",
+     "name": "final_answer"
+    },
+    "id": "call_5712403118306092787",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 103,
+  "prompt_tokens": 749,
+  "total_tokens": 852
+ }
+}

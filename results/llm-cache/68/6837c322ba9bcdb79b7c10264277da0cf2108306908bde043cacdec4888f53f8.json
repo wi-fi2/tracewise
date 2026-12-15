@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErYBCrMBAVjVB3saTJ2Makh1Fa3MUHSwxcyBzQepfxK8dVKYAPCHhDwHEnSPE07GCj9ev+G69Su1flmxs+EZUY8MIaIdKwKk/GtZhA/0KMhKf7ZeNw+W+WLawHYlYmlrZucJMKQOXTABpMwxKoJDLp3WUTdg6u1c+h4Ubz3iZH1jAL9CcGy6/EDXUfBGXQdptl17zDN5BgPnGWfGmT0dG611/NshFtm3JWWIEwoIlLMs4v+w9Gm9lWU="
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"SELECT \\n    PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY epoch(clear_ts - ir_ts) / 86400.0) as median_days\\nFROM case_kpis\\nWHERE vendor = 'vendorID_0934'\\n  AND ir_ts IS NOT NULL\\n  AND clear_ts IS NOT NULL\\n  AND clear_ts \\u003e= ir_ts\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_14094360515580449692",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 103,
+  "prompt_tokens": 3152,
+  "total_tokens": 3255
+ }
+}

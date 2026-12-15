@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "EqQBCqEBAVjVB3tdHPEFbwH1UrL2ZIW8O2LjHzcOGTmGTaEFzQmDq4DCbfzFyEwYOGAgArroFyp7RCfCTJDrBqGHmwHLmqiOXIWmiYsSFpdF+upzs16T52WN04Jg4IcwaeiYNe62Q78t1mm2V7E7EsiVMCHy5zCUTL2Z1m0r/+hnZ05V1bbbY4jPqIS5BrT1I4/zUjG1KFvt/+yVYfrTeDI5BOYvM2M="
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"\\nSELECT \\n    p.case_id,\\n    p.net_worth,\\n    c.vendor\\nFROM (\\n    SELECT e.case_id, e.net_worth\\n    FROM events e\\n    JOIN (\\n        SELECT case_id, MIN(ts) AS first_po_ts\\n        FROM events\\n        WHERE activity = 'Create Purchase Order Item'\\n        GROUP BY case_id\\n    ) f ON e.case_id = f.case_id AND e.ts = f.first_po_ts\\n    WHERE e.activity = 'Create Purchase Order Item'\\n) p\\nJOIN cases c ON p.case_id = c.case_id\\nWHERE c.vendor = 'vendorID_0813'\\n  AND p.case_id IN (\\n    SELECT e.case_id\\n    FROM events e\\n    JOIN (\\n        SELECT case_id, MIN(ts) AS first_po_ts\\n        FROM events\\n        WHERE activity = 'Create Purchase Order Item'\\n        GROUP BY case_id\\n    ) f ON e.case_id = f.case_id\\n    WHERE e.activity IN ('Vendor creates invoice', 'Record Invoice Receipt')\\n      AND e.ts \\u003c f.first_po_ts\\n  );\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_9063834290177019783",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 294,
+  "prompt_tokens": 1016,
+  "total_tokens": 1310
+ }
+}

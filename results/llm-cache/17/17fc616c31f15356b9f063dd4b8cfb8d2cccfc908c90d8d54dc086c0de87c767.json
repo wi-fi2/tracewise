@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3urMrdMCDv0kiMGR+r2SjjQGabFV3m0VDqvahVnz6afyg4mkPOCk1GQ5JwGT6e5pRU7EPP/DzGsmV3OPyxXbvd8+8sbv1JjVI3zfOyigFtVTzz7Nlsh7BqbI9y9WSUWkx+mCkiJLdbxyqYBTEvzGcn+GkSq/sZPWuyRC6PWh/+jcKCo4jgntKtyPvvKZz2us55F21BkrHLtlKIHKElnF6hAWMiRhno+Jf8UMuGlP4l9"
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"SELECT count(*)\\nFROM (\\n    SELECT case_id\\n    FROM events\\n    WHERE case_id IN (SELECT case_id FROM cases WHERE vendor = 'vendorID_0869')\\n      AND activity = 'Record Goods Receipt'\\n    GROUP BY case_id\\n    HAVING count(*) \\u003e 1\\n) AS subquery\"}",
+     "name": "sql"
+    },
+    "id": "call_3555845642282482673",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 86,
+  "prompt_tokens": 2857,
+  "total_tokens": 2943
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\n  \"answer\": 0,\n  \"case_ids\": [],\n  \"explanation\": \"There are no cases meeting all the specified criteria for vendor vendorID_0543.\"\n}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "EqQBCqEBAVjVB3vi+un4w/bswmpcJ/+yKo++7fFT+NAw+qojGZnJcaYRbrWp6XXjT3a6U2uZkndENOWH8vVihxZQ7zDffcRNQKVrt/LefLRsEhpJadIMi46kuXskdNnqB5f0hk/RjCpluMbc/AJrKUKiIDmz8y/O+QtrwYkiTFynohpdxkUtFNl7QluokXAf5pBCE8raZn1uWW+GofsVYIMX44HtMYA="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 44,
+  "prompt_tokens": 8366,
+  "total_tokens": 8410
+ }
+}

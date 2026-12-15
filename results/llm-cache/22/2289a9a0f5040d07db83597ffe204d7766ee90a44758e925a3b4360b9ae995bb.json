@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3vqphxkAdmHcGjjmifSy5F4LfiVCTwHvjlmQdxC6ubHPGzJ59OU+Pf7RAGypJiTXpH+MdEbN0rXI71MNmVe9t+KS5HiYlirNu6bmB0y2fSAO44oh/fhBx7PFT3fEjqwETTILAz6ZqS5TLS0vRR61ToB5WYcYDomlLGG7b/tQ3hTmfMmEgdtf/Ngj6xKmOh7PHXLlRNx3xLZHzAdJH36y2OFkzH5IJVUbKrqSuTqQbHF"
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"SELECT days_diff FROM (\\n    SELECT \\n        (epoch(clear_ts) - epoch(ir_ts)) / 86400.0 as days_diff\\n    FROM case_kpis\\n    WHERE vendor = 'vendorID_0344'\\n      AND ir_ts IS NOT NULL\\n      AND clear_ts IS NOT NULL\\n      AND clear_ts \\u003e= ir_ts\\n    ORDER BY days_diff\\n)\\nLIMIT 2 OFFSET 7\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_4493136757180419278",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 118,
+  "prompt_tokens": 4332,
+  "prompt_tokens_details": {
+   "cached_tokens": 1993
+  },
+  "total_tokens": 4450
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErYBCrMBAVjVB3vjfeKNTWY8SggT/F4lluFjyuyBch96ArJnITORNhF2S64W0PvQs7sdfM8GZsJk6R6hOOQGx68SWbLrle5cI5dEPvIjCZ2x+BnFC28oF+SihAzCkuk48uU6EIMbyiwxLHupQBAzABQdeis/duO4Wafm2ICWdIfqWls4301b38tdrHV7GFjAfjor2gKIB9rw72ThBrKcxiwM2R2pPmitpVOY6W1VwRGABVJXi26yhB8="
+     }
+    },
+    "function": {
+     "arguments": "{\"case_ids\":[\"4507017392_00020\",\"4507011731_00040\",\"4507017392_00030\",\"4507011731_00030\"],\"answer\":\"4\",\"explanation\":\"I identified cases for vendor 'vendorID_0778' where the earliest invoice-related event ('Vendor creates invoice' or 'Record Invoice Receipt') occurred before the 'Create Purchase Order Item' event. There are 4 such cases.\"}",
+     "name": "final_answer"
+    },
+    "id": "call_13809930939042450011",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 151,
+  "prompt_tokens": 1194,
+  "total_tokens": 1345
+ }
+}

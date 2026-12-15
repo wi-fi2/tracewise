@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3t8n5wh1BMR3mQO/0c6Kguv6RsjcFCUhVr6t5471ZX4vCnCwysuqLszWXZvddb2g/IDteGZtlm3rO6gKoBMnqd+z89eoenUOl8ee/2p+9x9PKd5mCGpmUhi6ppZ96G+Eaz33yRSnWwlaNixBct4KsVmGxbd3YS/fhXouOvCWtPdd24cFcUQJTZV/O5Hhm88jX8p2oecsGeGoVmKt/KtnEckh5xwq8PP+eP0ke9V3A88"
+     }
+    },
+    "function": {
+     "arguments": "{\"case_ids\":[\"4508054324_00030\",\"4508054324_00050\",\"4508054324_00070\"],\"explanation\":\"For vendor vendorID_0592, there are three cases that each have one 'Change Price' event. I am providing one of them as the answer.\",\"answer\":\"4508054324_00030\"}",
+     "name": "final_answer"
+    },
+    "id": "call_5679801863322979205",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 131,
+  "prompt_tokens": 4456,
+  "prompt_tokens_details": {
+   "cached_tokens": 1986
+  },
+  "total_tokens": 4587
+ }
+}

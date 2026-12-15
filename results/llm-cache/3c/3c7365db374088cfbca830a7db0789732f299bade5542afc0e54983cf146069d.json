@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3uZz8Vpy8UoumDAT+9BsAsD43Zn3k6ePqUg/hfsFwqz/EAocK/0aGY+dWekYNbM9vu225CzqbgZC6+lRwYVbupXTfg43//0LuGlZnfoCwz0+1H/I1wT9h4ZDbkrjRgA3Tqyhx6T5gwVrEfEw3AnVpoGyUf8Pj/6QcyUmzi6zfqrti2mI+z3bf7pQ1WCLbCRNdpuLI31Juo90b2CeMDy2wMzYZdINjXr71y06l6pk1iF"
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"WITH FirstEvents AS (\\n    SELECT \\n        case_id, \\n        MIN(CASE WHEN activity = 'Create Purchase Order Item' THEN ts END) as first_po_ts,\\n        MIN(CASE WHEN activity IN ('Vendor creates invoice', 'Record Invoice Receipt') THEN ts END) as first_inv_ts\\n    FROM events\\n    GROUP BY case_id\\n),\\nCasesWithEarlyInvoice AS (\\n    SELECT fe.case_id\\n    FROM FirstEvents fe\\n    JOIN cases c ON fe.case_id = c.case_id\\n    WHERE c.vendor = 'vendorID_1420'\\n      AND fe.first_inv_ts \\u003c fe.first_po_ts\\n),\\nPOValues AS (\\n    SELECT e.case_id, e.net_worth\\n    FROM events e\\n    JOIN CasesWithEarlyInvoice cwei ON e.case_id = cwei.case_id\\n    WHERE e.activity = 'Create Purchase Order Item'\\n    QUALIFY ROW_NUMBER() OVER (PARTITION BY e.case_id ORDER BY e.ts, e.event_idx) = 1\\n)\\nSELECT SUM(net_worth) as total_value, list(case_id) as case_ids\\nFROM POValues\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_2395608463975216595",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 291,
+  "prompt_tokens": 634,
+  "total_tokens": 925
+ }
+}

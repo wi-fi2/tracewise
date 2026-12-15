@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\n  \"answer\": 4,\n  \"case_ids\": [\n    \"4507007146_00020\",\n    \"4507007146_00030\",\n    \"4507007146_00040\",\n    \"4507007146_00050\"\n  ],\n  \"explanation\": \"Four cases share the exact variant sequence 'Create Purchase Order Item', 'Delete Purchase Order Item', which is the most frequent variant among all cases.\"\n}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "EqQBCqEBAVjVB3uVcWk1e6xmO+adSEvDIXcRnXqJnRunifbx2LLNFI2CipgNvKjg3F7t+bZT6m4XCbAKjCXleSxBh6dI+MXebg5KDw6leAE+s3GGPvivz4Meax3QiEHZB0WbjS85wYxDFxLvXYDJxVDXJIo25Q9Fn9VKpbhlWQb8CF9DKmveD59m39MjDayrNRGrNNotOVog+ajE+7iOTDkzQwgmwfo="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 137,
+  "prompt_tokens": 3659,
+  "total_tokens": 3796
+ }
+}

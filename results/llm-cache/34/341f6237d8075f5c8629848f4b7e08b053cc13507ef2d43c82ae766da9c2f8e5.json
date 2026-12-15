@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErYBCrMBAVjVB3uxdzXGR7rPWnAPT9owhuIE9T4EdicdT2EKvVj7enXlMwi2GK9hOYAbse4ad8CYNC2JDdHVQh1j2+4Zq886VO2QjSWGYYKcmnpQIHRmZQnoBjulvee+S8F5/MxWCmztNaVsNK3ZhLQ1SxlRJFK5WGE9Kr/dHlNHSa9RZVOjUJEdQcclE+3s5wEQTLffjiA5rlKPOML/4qzd5Cc9wsshMGxfD1Tw2f2olsnKjuhUsVw="
+     }
+    },
+    "function": {
+     "arguments": "{\"case_ids\":[\"4507019119_00010\"],\"answer\":\"4507019119_00010\",\"explanation\":\"For vendor vendorID_0949, all cases with 'Change Price' events have exactly one such event; 4507019119_00010 is one of them.\"}",
+     "name": "final_answer"
+    },
+    "id": "call_1405425700892374563",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 105,
+  "prompt_tokens": 7526,
+  "prompt_tokens_details": {
+   "cached_tokens": 4017
+  },
+  "total_tokens": 7631
+ }
+}

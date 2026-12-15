@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3uFMDnefFm2eWZoNOYT1/QRjfwL2v2G05MGyNfs66DglR9oeXsn7bETQjM429o6WTNjX29EKuGjtdhWbAP285cz9kXHOanNZKn6XDe1V+adM8rjDjgwZxKoaizRrXdjIIs6RMIMWUiuFZGEdxTVXp07tTADgfDS/QSWMBH/GMDWdb7N6boPBlymGzFiqnsAcWTJoH//SyZeggXTPpmEnKV9qvx3fqi6YzHKKVRY9xeW"
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"SELECT case_id\\nFROM cases\\nWHERE vendor = 'vendorID_0485'\\n  AND item_category IN ('3-way match, invoice before GR', '3-way match, invoice after GR')\\n  AND goods_receipt = TRUE\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_11605690389679744252",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 69,
+  "prompt_tokens": 5306,
+  "prompt_tokens_details": {
+   "cached_tokens": 1996
+  },
+  "total_tokens": 5375
+ }
+}

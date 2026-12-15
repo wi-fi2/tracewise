@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\n  \"answer\": 4,\n  \"case_ids\": [\n    \"4507009927_00010\",\n    \"4507036921_00010\",\n    \"4508065256_00010\",\n    \"4508072696_00010\"\n  ],\n  \"explanation\": \"Four cases follow the most frequent activity sequence: Create Purchase Order Item, Vendor creates invoice, Record Goods Receipt, Record Invoice Receipt.\"\n}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "EqQBCqEBAVjVB3vFeJf8c+1NCUKwdVuoBntKEi/f/H98Fzu65jr2hvEGjMMD7CO8UDObF05zbTxUrPqLuIug8Zjf4UNH9Kc3jWoxVq8h3imsJQhcslVOTP7FsY9u2l0h2fVOmT60Hg0XcwlGjCiS+bGGGOV++xIPiF6FQ/ac0KGwwnligKfIEsXWaFREyyHoKSM5xMqr9nA2Io7NloRavK8ysDVRZx0="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 134,
+  "prompt_tokens": 2627,
+  "total_tokens": 2761
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3t1IqQ9MCb0/DnJpbvyztxWhrayEvdZ5P83nWLELwjrM9qP9/m4+lpLR1j2BaeenWQNSEaUGxFFmprMFR8x9stiTa8OdQWgN/c26hRfiDW2gYIBprrzjSv6hA44la/xUl1hJfuF8fHYb7sg8HUgDQeuZPDaGhC6Rab4Rl1OCah2hWh3F6yYG+PbHwwZye7wAeDGJEjftFKmV7ilgmJE3ockg5vd2P1YZQKxyQMy2h3g"
+     }
+    },
+    "function": {
+     "arguments": "{\"case_ids\":[\"4507000613_00010\"],\"explanation\":\"The case with the longest throughput time for vendor vendorID_0293 was identified by calculating the difference between the maximum and minimum timestamp for each case associated with that vendor.\",\"answer\":\"4507000613_00010\"}",
+     "name": "final_answer"
+    },
+    "id": "call_4688267725934762010",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 95,
+  "prompt_tokens": 810,
+  "total_tokens": 905
+ }
+}

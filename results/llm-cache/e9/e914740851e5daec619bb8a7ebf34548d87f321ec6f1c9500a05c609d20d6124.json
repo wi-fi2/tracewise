@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3spti/ITiQg6u8UACR8j9aTbKIfuOKuex54AehCU+G0A5QYwiysCvsoiFJ1zoRbpEQoev0hHppg3FgT/kxX9Q7w2gl30J+yY15QnzThf22d2GbNkIVOclX8o24kZr524iWHn6EYcsE1M0I8NYV8BlbbvYhzITLjpPampTFRiKqantcAEK7vUbl0uNdL9uYwh/ANjTHu+BsO/goJNmaI59FYuiU5k+2JvR8MH8CPpfI+"
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"SELECT \\n    c.case_id, \\n    MIN(e.ts) as first_event, \\n    MAX(e.ts) as last_event, \\n    (MAX(e.ts) - MIN(e.ts)) as duration\\nFROM cases c\\nJOIN events e ON c.case_id = e.case_id\\nWHERE c.vendor = 'vendorID_0187'\\nGROUP BY c.case_id\\nORDER BY duration DESC\\nLIMIT 1\"}",
+     "name": "sql"
+    },
+    "id": "call_5162193039142704876",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 122,
+  "prompt_tokens": 586,
+  "total_tokens": 708
+ }
+}

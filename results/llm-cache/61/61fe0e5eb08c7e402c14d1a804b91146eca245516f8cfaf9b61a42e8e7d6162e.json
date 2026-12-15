@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3uNSvC7/Q7/wc8DqO0z1Vy5OJoIxXL8KM7IW/q4/Phn4kJKhfUqEeBSb5Bn6vQrQGxUTOpXhOPrbMpcJbg4WNEUA614kNizLt9LzFwx8wdWbcnlr8XNBm9V+gxPoVAB/2g5cyNourkwVzEbVYmwVAYXo+/4DJgx/EDQ/mkX7p7zUeUztZwOGdRLdn9km6UcJKE468h9MOMGHbvMaSbqpijqxYBlL6/lqG3gw9LtKHhs"
+     }
+    },
+    "function": {
+     "arguments": "{\"answer\":\"1\",\"explanation\":\"I identified the first 'Create Purchase Order Item' event and the first invoice-related event ('Vendor creates invoice' or 'Record Invoice Receipt') for each case belonging to vendor 'vendorID_0254', and found one case where the invoice event occurred before the PO creation.\",\"case_ids\":[\"4507000540_00010\"]}",
+     "name": "final_answer"
+    },
+    "id": "call_5297501237435473411",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 102,
+  "prompt_tokens": 1100,
+  "total_tokens": 1202
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\"answer\": \"0\", \"case_ids\": [], \"explanation\": \"There is no vendor information provided in the event log, and none of the cases contain more than one 'Record Goods Receipt' event.\"}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "ErcBCrQBAVjVB3tyJ9XJmb5Js5T4/xjNisVElFADmOKm1cXg3aL4E55ZmwW+jmCLryseCAxzGXI/D6nuWWIkWroq+SIhgSCcvzUpF8jrrYMzizf78mTFb0P2AZvlC+thCYlNAzkFYOq06acjuCFPlYd52H8p5JSvDAOSG8/zZKWD51uPK4XqfY1xsicFBmeaXZZCQMBi1ds17p49Dpip+gNVqCoaC6DBAXo8lW9bYep0XpeqytAi2a6v"
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 44,
+  "prompt_tokens": 10676,
+  "total_tokens": 10720
+ }
+}

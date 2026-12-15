@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErYBCrMBAVjVB3sKuVAEUX73FGH08UMxaYpv8KAqBMZAkpKK5Rv/b9EH3en5bhNwlW5iijU21Mkj1DTxk0EQGP26U5Uf5x9fqnMRrL86B1naS6D1qIVuvIy/Rdu/t9LtnbVI3+AZnJWA9o4Aj/luzLRFETbEwRWiBXxf7Rts6YULVUzz2N8JEi9wONpDFUpqL/XE/si9qHxjM8OCsla2ympbk8ao25b4Y1YXgk+gNiZAsOM8ZCgtpZI="
+     }
+    },
+    "function": {
+     "arguments": "{\"case_ids\":[\"4507007146_00020\",\"4507007146_00030\",\"4507007146_00040\",\"4507007146_00050\"],\"explanation\":\"The most frequent variant for vendorID_1039 is 'Create Purchase Order Item -\\u003e Delete Purchase Order Item', which occurs in 4 cases.\",\"answer\":\"4\"}",
+     "name": "final_answer"
+    },
+    "id": "call_17811327810586168201",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 132,
+  "prompt_tokens": 3114,
+  "total_tokens": 3246
+ }
+}

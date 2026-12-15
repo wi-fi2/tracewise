@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3tQZXwMJyzhw0DMC3/eDu4YiRpgAnsaSMlJt5YMC5pAIBvv0yoV3pkV9ixkn0VEb09HWs+TIGaMCdE5ock90NOB1toxowAWUrBJPqWqVUCC+FCCv/kS7xqc53iPYDlylB87y8bRQilpmj13YhRVYDrMdoP5F7Tn4fzbv9fDk8MYNdJepVf8h+Du3ibkjfQX7cZpNsK+sj5R++RIrU8UuBg08rdlp5jEEC1Xsm5ZUOoW"
+     }
+    },
+    "function": {
+     "arguments": "{\"explanation\":\"I identified the most frequent activity sequence (variant) for vendor vendorID_1145 and counted the number of cases that follow this variant.\",\"case_ids\":[\"4507026345_00020\",\"4507026345_00010\",\"4508043428_00010\"],\"answer\":\"3\"}",
+     "name": "final_answer"
+    },
+    "id": "call_13591621932308623436",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 112,
+  "prompt_tokens": 1051,
+  "total_tokens": 1163
+ }
+}

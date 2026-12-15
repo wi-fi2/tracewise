@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "EqQBCqEBAVjVB3vb+CFOb8mJ7yMiRu9mrPICppI0erxH5IGpmFITCX2PEhkc36LiPSJUITZ10RKCKmPCZjrutcA/GHkrC3g6tFEwgG6yL7cSaiSEImmDndZezyzpcrVxp/8aQCGtN39LTWn67ffpgucs1XXWnUJD1zBC7Ap33jjpvZtJhEHKjPNG0KYeibfszIw9B3UilvmDtvMmcln1fU90Mws9jI8="
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"\\nWITH po_create AS (\\n    SELECT c.case_id, MIN(e.ts) AS po_ts\\n    FROM cases c\\n    JOIN events e ON c.case_id = e.case_id\\n    WHERE c.vendor = 'vendorID_1921' AND e.activity = 'Create Purchase Order Item'\\n    GROUP BY c.case_id\\n),\\nearly_inv AS (\\n    SELECT c.case_id\\n    FROM cases c\\n    JOIN events e ON c.case_id = e.case_id\\n    JOIN po_create p ON c.case_id = p.case_id\\n    WHERE c.vendor = 'vendorID_1921' \\n      AND e.activity IN ('Vendor creates invoice', 'Record Invoice Receipt')\\n      AND e.ts \\u003c p.po_ts\\n    GROUP BY c.case_id\\n)\\nSELECT COUNT(*) FROM early_inv;\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_279179141568696535",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 222,
+  "prompt_tokens": 601,
+  "total_tokens": 823
+ }
+}

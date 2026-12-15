@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErYBCrMBAVjVB3syiFtgG+rYYabjir1RHqk5dMATjc4LyQk61MdyMde5wZslkmQXVoKdSpbZeklkr0Tl3tVtkkIMs/ALBd31/1bTtze4nk3KuEJ3I57C2RyKLl9TRUmZxjkKMom9Y5OHlLm6k3zPBHJGupR6XXul18OwfvYOsyD3iK4CUL2f4bhcPq3kc+V/5bFZgXN/1R69GQeblc0I935kQsx1q0nBtXSumfzqiEQ444FJDCzOCXA="
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"WITH CaseVariants AS (\\n    SELECT \\n        case_id, \\n        STRING_AGG(activity, ' -\\u003e ' ORDER BY ts, event_idx) AS variant\\n    FROM events\\n    WHERE case_id IN (SELECT case_id FROM cases WHERE vendor = 'vendorID_1039')\\n    GROUP BY case_id\\n)\\nSELECT case_id\\nFROM CaseVariants\\nWHERE variant = 'Create Purchase Order Item -\\u003e Delete Purchase Order Item'\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_6360389900702597678",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 114,
+  "prompt_tokens": 786,
+  "total_tokens": 900
+ }
+}

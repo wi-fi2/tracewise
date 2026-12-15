@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\"answer\": \"11877.00\", \"case_ids\": [\"4507021433_00020\"], \"explanation\": \"Case 4507021433_00020 has a 'Vendor creates invoice' event before its 'Create Purchase Order Item' event, with a net worth of 11877.00 EUR.\"}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "EqMBCqABAVjVB3uRN9f5DRxtX12VYdVEVnJHPXGtedEFOVRjQte4LwmvLW4t/DaKCc/zr9rJLvRTB6w9PvzQ3FVq51HVY1JLf9k13S2Exa7uLUYPWBdM+DBXNv+Hpi8CHRlizl2o7PL4lB+3l67+mzponZcODm53DfZdAP+oZOxaL5ue4WrvAvA84/MbrwV4EegCitkXUJPvNHPihwyvUWHMjTdkOA=="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 93,
+  "prompt_tokens": 6031,
+  "total_tokens": 6124
+ }
+}

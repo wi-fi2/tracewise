@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\n  \"answer\": 0,\n  \"case_ids\": [],\n  \"explanation\": \"No cases for the specified vendor meet the criteria of being cleared before goods were received.\"\n}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "EqQBCqEBAVjVB3uvABRQfyMqVvzlQbGiEiHA1nelELYwLlQT9Vfa1hrI8ZgHCOX8BnAr8A2+8ODOGjSMyUGucH6912xQGtHBcOY1jFAakWittThp49ahlUFOm2+QE+Y++2F8Dw6rK1rMjOzCre/Nynt9JZXiralSXXp301pzX9oBX/YUE4RVYtE1igFi1eTLRpJathOmR4Naa1k5fp3mTHnoA5COiWw="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 42,
+  "prompt_tokens": 7432,
+  "total_tokens": 7474
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3tw6YpcmqRV8nLmUz77iYm95Yz3ByVnkCPXwOGYFdCgpJzyTjnmdRrNEw0l7PXHc8M1elbUvuFyvpQFaBWists+sm68I443Vx+FJkf28yFS3GRZv5IBjhSx843pwMZiIJqDrL33UH98H3k/0UTHpg0mUcKzOwSxS+v2/AH9+8EYA/3Tt0giE+pWYYfcP+sLihySYdFCBTnjgMtMzCo+T1cM75VhZ8yDuZCoiFSflqG3"
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"WITH FirstPO AS (\\n    SELECT case_id, MIN(ts) as first_po_ts\\n    FROM events\\n    WHERE activity = 'Create Purchase Order Item'\\n    GROUP BY case_id\\n),\\nFirstInvoice AS (\\n    SELECT case_id, MIN(ts) as first_inv_ts\\n    FROM events\\n    WHERE activity IN ('Vendor creates invoice', 'Record Invoice Receipt')\\n    GROUP BY case_id\\n)\\nSELECT COUNT(c.case_id)\\nFROM cases c\\nJOIN FirstPO fpo ON c.case_id = fpo.case_id\\nJOIN FirstInvoice fi ON c.case_id = fi.case_id\\nWHERE c.vendor = 'vendorID_1898' AND fi.first_inv_ts \\u003c fpo.first_po_ts\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_38207307655056494",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 192,
+  "prompt_tokens": 601,
+  "total_tokens": 793
+ }
+}

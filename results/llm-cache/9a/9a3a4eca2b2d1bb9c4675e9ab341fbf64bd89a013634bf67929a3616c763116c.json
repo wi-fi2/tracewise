@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\"answer\": 1, \"case_ids\": [\"4507006745_00030\"], \"explanation\": \"Only case 4507006745_00030 contains more than one 'Record Goods Receipt' event (occurring at index 2, 4, and 10).\"}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "ErcBCrQBAVjVB3sS8dWtW8kuwSG5c+BfaO6iLAHZJVsKCBn5AFg3SI+BAxkNoq/hSP081o6XzKjxoRoQCDFPdytmjb6NhRQs+o3MOaH0IjnSmQAQY77mqHoN8ESUtGMTfm6FVlLfjETp1A8h0+2wJlCQIlXQWvbBEm6mGb+aIoCsRt++U0/xfs9r9ozTtSYgF1M+aUZ/Gj+R6Pc9Ni7yUMCX1qOuSh4nBSFsieVohN7qYW7yaMhTK8x5"
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 78,
+  "prompt_tokens": 3961,
+  "total_tokens": 4039
+ }
+}

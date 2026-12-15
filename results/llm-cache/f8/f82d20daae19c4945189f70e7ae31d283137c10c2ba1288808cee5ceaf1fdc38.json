@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErYBCrMBAVjVB3ujf/scAXC5ByPQlx0WSt/bHoXqq9yBv6PnfBOHUCD14U2K5w0b9oPXFLr5EGnSWky9kfb4N/E22t5D5vnZmj+hdlJRMSJDpYYrb2hu8DKaY91jBBKMpINemqjFkikt5m+pM/OknCBVgb5gxbQVz3Puz1iydE162rYUeOoNrsxVFgq/9FPppIkTNkcrUDlOw5aaMdYSp5GaRy/9i8js9biF51IbvnM7cbfkd57VlCc="
+     }
+    },
+    "function": {
+     "arguments": "{\"answer\":\"11877.00\",\"case_ids\":[\"4507021433_00020\"],\"explanation\":\"There is only one case for vendorID_1209 where an invoice event occurred before the PO creation, and its PO value is 11877.00.\"}",
+     "name": "final_answer"
+    },
+    "id": "call_13974841994213608287",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 89,
+  "prompt_tokens": 3473,
+  "total_tokens": 3562
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3uvXf7boQfOVjzM9+m6wOsMjjlLnUW7ruYQvpnezAJaVzwMVl3lIVMck2Ax4Hcq+/fY+eGImqU4wUIL5EytURWIOzv2KcNw/rd47szuYNiHjOQ00FHusBq3MEw+qPN0UVsCzxkPDIvd0T9l2qEq8OheMhOAmA4K29pQjtVa4r6aWR1HzgDM64549Ck/Z3qJvvCHBsjyc1r31XGlLHoXFXM3g1Pe2tFi1UHIgMvnD9Nj"
+     }
+    },
+    "function": {
+     "arguments": "{\"explanation\":\"The most frequent variant for vendor vendorID_0925 is \\\"Create Purchase Order Item -\\u003e Vendor creates invoice -\\u003e Record Goods Receipt -\\u003e Record Invoice Receipt -\\u003e Change Price -\\u003e Remove Payment Block -\\u003e Clear Invoice\\\", which occurs in 3 cases.\",\"answer\":\"3\",\"case_ids\":[\"4507019310_00010\",\"4507021988_00010\",\"4507035067_00010\"]}",
+     "name": "final_answer"
+    },
+    "id": "call_4944323155929917863",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 131,
+  "prompt_tokens": 3094,
+  "total_tokens": 3225
+ }
+}

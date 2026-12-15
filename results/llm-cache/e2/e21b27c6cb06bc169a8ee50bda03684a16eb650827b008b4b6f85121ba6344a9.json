@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErcBCrQBAVjVB3tvc4NZjwEqduiXIbMHPLmy+Y/dpoRho+cm0L66RjkqkhqA4H5+cIPN5y7LjBlmK60uA7RD1V+IQx4lBorlFHxd/9VEbmU/hvcBurk5DfSPcG3mtLdBN0wORnQxG/lGO7NUxcLpGsjei7x7IFj8Z1/XyANDpEoELNtQ7OZ5v/sAu6jZs73juV1cEtsAPMt3JSRawNtgNAG3c83xZWqJAeUBw8ObBTIqseZ6unXqqYZV"
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"WITH case_events AS (\\n    SELECT case_id,\\n           MIN(CASE WHEN activity = 'Clear Invoice' THEN ts END) as first_clear_invoice,\\n           MIN(CASE WHEN activity = 'Record Goods Receipt' THEN ts END) as first_goods_receipt,\\n           MIN(CASE WHEN activity = 'Record Invoice Receipt' THEN ts END) as first_invoice_receipt\\n    FROM events\\n    WHERE case_id IN (SELECT case_id FROM cases WHERE vendor = 'vendorID_1066' AND item_category IN ('3-way match, invoice before GR', '3-way match, invoice after GR'))\\n    GROUP BY case_id\\n),\\ncancel_check AS (\\n    SELECT e.case_id\\n    FROM events e\\n    JOIN case_events ce ON e.case_id = ce.case_id\\n    WHERE e.activity = 'Cancel Invoice Receipt'\\n      AND e.ts \\u003c= ce.first_clear_invoice\\n)\\nSELECT ce.case_id\\nFROM case_events ce\\nWHERE ce.first_clear_invoice IS NOT NULL\\n  AND (ce.first_goods_receipt IS NULL OR ce.first_clear_invoice \\u003c ce.first_goods_receipt)\\n  AND ce.first_invoice_receipt \\u003c ce.first_clear_invoice\\n  AND ce.case_id NOT IN (SELECT case_id FROM cancel_check)\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_3863042209174352446",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 320,
+  "prompt_tokens": 5872,
+  "prompt_tokens_details": {
+   "cached_tokens": 2006
+  },
+  "total_tokens": 6192
+ }
+}

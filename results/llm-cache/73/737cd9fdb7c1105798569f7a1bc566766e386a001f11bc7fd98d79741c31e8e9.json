@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\n  \"answer\": \"1\",\n  \"case_ids\": [\n    \"4507010909_00010\"\n  ],\n  \"explanation\": \"Case 4507010909_00010 is the only case with multiple 'Record Goods Receipt' events (recording goods receipt multiple times after cancellations).\"\n}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "EqQBCqEBAVjVB3vHMbGkufeq0ixDQist26IbRJ6GN4qKczijoJEIuC7ZX7CDU/2MrxQDMqfC3B6nSPT7+GgANRI70zI/hjDhFn7/JOgelXVzVvvwujFJsdc5dreNrsgpNQr28zuDMj9aN3MiTmOgqLjoRD8kw7LYZhDydFJmDQSO6k6VCYWcXyIMnUJWAL7y35GdB8L2AVhLiXoqQsk6bsbdb1yDouA="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 87,
+  "prompt_tokens": 5977,
+  "total_tokens": 6064
+ }
+}

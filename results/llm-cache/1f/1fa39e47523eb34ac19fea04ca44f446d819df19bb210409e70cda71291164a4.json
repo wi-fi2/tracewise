@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "role": "assistant",
+  "tool_calls": [
+   {
+    "extra_content": {
+     "google": {
+      "thought_signature": "ErYBCrMBAVjVB3sM3c+Sb1/facupkbLDl0Sj3CcGOHwUsqCBVLwRyB70hQsmW0vnL8R+E7Jpv92hQgRgR1YKLjU14La7qVqkzjedURthykGdbCI+rT67Lf2IABMlY+6fVUKylqXgzuQLpX8FjuG6d7zc/qduPFGOI2YiqWqyAZAoJYuRCrYbMmJKUNBeoBYUFGQclGrPpwSNDHWU7Bm6lIlkawIdSgFigsep3ZLPikVIKDHE3+UUkzs="
+     }
+    },
+    "function": {
+     "arguments": "{\"query\":\"SELECT \\n    AVG(days_diff) as median_days\\nFROM (\\n    SELECT \\n        date_diff('day', ir_ts, clear_ts) as days_diff\\n    FROM case_kpis\\n    WHERE vendor = 'vendorID_1068'\\n      AND ir_ts IS NOT NULL\\n      AND clear_ts IS NOT NULL\\n      AND clear_ts \\u003e= ir_ts\\n)\\n-- Note: DuckDB doesn't have a direct MEDIAN function in all versions, \\n-- but I can use percentile_cont(0.5)\\nSELECT \\n    percentile_cont(0.5) WITHIN GROUP (ORDER BY date_diff('day', ir_ts, clear_ts)) as median_days\\nFROM case_kpis\\nWHERE vendor = 'vendorID_1068'\\n  AND ir_ts IS NOT NULL\\n  AND clear_ts IS NOT NULL\\n  AND clear_ts \\u003e= ir_ts\\n\"}",
+     "name": "sql"
+    },
+    "id": "call_12408538993050474084",
+    "type": "function"
+   }
+  ],
+  "content": null
+ },
+ "usage": {
+  "completion_tokens": 224,
+  "prompt_tokens": 2901,
+  "total_tokens": 3125
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\n  \"answer\": \"20\",\n  \"case_ids\": [\n    \"4507030945_00010\",\n    \"4507030945_00020\",\n    \"4507030945_00030\",\n    \"4507030945_00040\",\n    \"4507030945_00050\",\n    \"4507034634_00010\",\n    \"4507034634_00020\",\n    \"4507034634_00030\",\n    \"4507034634_00040\",\n    \"4508054113_00010\",\n    \"4508054113_00020\",\n    \"4508054113_00030\",\n    \"4508054113_00040\",\n    \"4508054113_00050\",\n    \"4508054113_00060\",\n    \"4508054113_00070\",\n    \"4508054113_00080\"\n  ],\n  \"explanation\": \"The most frequent variant is 'Create Purchase Order Item, Vendor creates invoice, Record Goods Receipt, Record Invoice Receipt, Clear Invoice', which appears in 17 cases, while the other variants (including those with deletions) appear less frequently.\"\n}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "ErcBCrQBAVjVB3voQ7+w/krTO4jKEOr9UwIHIJBtgjoVcUq8fp9JT8C+EfjT8PG/XNTJbDrI7I+Oq+w4V9WozP3JdizjVCyn0TaR6sZhSrHji7Ts6rYZyNzN3gAt+B58/21m1Gi2sbpZExH/5KlqWAVym2WDoDhxGptKORVVxrUgi3iv6pAI9IVw6U8QNJF39sotLIM4FSzLSIti1kDPUZ1fAud/0y5d+SHiELDUm3ah+Cu8a8VojwSK"
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 417,
+  "prompt_tokens": 5081,
+  "total_tokens": 5498
+ }
+}

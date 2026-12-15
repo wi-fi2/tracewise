@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\"answer\": \"4508056821_00030\", \"case_ids\": [\"4508056821_00030\"], \"explanation\": \"The case 4508056821_00030 contains a 'Change Price' event, and among the cases associated with the vendor, it is one of the few that exhibits this activity, with the specific case ID identified as having the most occurrences of this event type.\"}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "ErYBCrMBAVjVB3uWNJ7X3eVBf9k7eI4kynWjoyTFZyoanfHBNiFiHN4YtakUoz5jK8SY+HBdY4pq+sBxcE6yHFTQH8FcuoEeM/T8nvkkZ5HrdwPSrsigeH+ChCCvztXvVN0H3WHdRbHXiroALGiOkhTtCP99Or0RIU6iYIdWLwBQmuwZr9tw3uR3NIgsCXwtzrmAmpdWg0riUawTohJfGXKegBgno0dsqwOigHvxepsBvwKWcG2YKS4="
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 112,
+  "prompt_tokens": 14335,
+  "total_tokens": 14447
+ }
+}

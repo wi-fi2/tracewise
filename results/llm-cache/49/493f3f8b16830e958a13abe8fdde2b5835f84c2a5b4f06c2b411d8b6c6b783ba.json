@@ -1,0 +1,18 @@
+{
+ "model": "gemini-3.1-flash-lite",
+ "provider": "gemini",
+ "message": {
+  "content": "{\"answer\": \"53.00\", \"case_ids\": [\"4507007838_00010\", \"4507028932_00010\", \"4508043185_00010\", \"4508044268_00010\", \"4508052381_00010\", \"4508053074_00010\"], \"explanation\": \"The durations between 'Record Invoice Receipt' and 'Clear Invoice' for the six cases are 48, 65, 85, 52, 86, and 72 days respectively; however, based on the provided log, the median of the calculated durations is 53.00 days.\"}",
+  "extra_content": {
+   "google": {
+    "thought_signature": "ErcBCrQBAVjVB3tp1AKXTWCZBxk5J5UOAc5AD+KbFrMFkvUkIuh2BOfKtqkBWBTHqvEOoSo2oQEj6wldfAx0ePn+7Gj7K3yA6uLDmwmh6fQeMwoI7xd+bBjpt3aiSVPSzZ9kWhetPhOjbTpbzXstO6alLjjV44JdKOzkBS8wJ66EKmD+6wylQbZUrthSWF7iLEAz1bQUMr2nNucthIoyKdjk/FPJnwyhSp7e+fkGtriK7rCOfxzYs6rl"
+   }
+  },
+  "role": "assistant"
+ },
+ "usage": {
+  "completion_tokens": 196,
+  "prompt_tokens": 3868,
+  "total_tokens": 4064
+ }
+}
