@@ -45,6 +45,14 @@ CASES = [
         ("Record Goods Receipt", "2018-04-02T09:00:00.000+01:00", 10.0),
         ("Clear Invoice", "2018-04-03T09:00:00.000+01:00", 10.0),
     ]),
+    # an invoice receipt cancelled, then cleared before the goods arrived: a reversal, not a payment
+    ("4500000007_00010", "3-way match, invoice before GR", "vendorID_0002", [
+        ("Create Purchase Order Item", "2018-06-01T09:00:00.000+01:00", 20.0),
+        ("Record Invoice Receipt", "2018-06-02T09:00:00.000+01:00", 20.0),
+        ("Cancel Invoice Receipt", "2018-06-03T09:00:00.000+01:00", 20.0),
+        ("Clear Invoice", "2018-06-03T09:00:00.000+01:00", 20.0),
+        ("Record Goods Receipt", "2018-06-20T09:00:00.000+01:00", 20.0),
+    ]),
     ("4500000006_00010", "Consignment", "vendorID_0002", [
         ("Create Purchase Order Item", "2018-05-01T09:00:00.000+01:00", 5.0),
         ("Record Goods Receipt", "2018-05-02T09:00:00.000+01:00", 5.0),

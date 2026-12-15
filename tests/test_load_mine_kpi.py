@@ -33,7 +33,7 @@ def test_load_rejects_a_file_with_the_wrong_checksum(tmp_path):
 
 
 def test_loaded_tables(fixture_db):
-    assert q(fixture_db, "SELECT count(*) FROM cases") == [(6,)]
+    assert q(fixture_db, "SELECT count(*) FROM cases") == [(len(CASES),)]
     assert q(fixture_db, "SELECT count(*) FROM events") == [(sum(len(c[3]) for c in CASES),)]
     # the tie in case 5 keeps file order through event_idx
     rows = q(fixture_db, "SELECT activity FROM events WHERE case_id = '4500000005_00010' ORDER BY ts, event_idx")
@@ -41,7 +41,7 @@ def test_loaded_tables(fixture_db):
 
 
 def flags(db, case_id):
-    return q(db, f"SELECT invoice_before_po, invoice_before_gr, clear_before_gr, rework FROM case_kpis WHERE case_id = '{case_id}'")[0]
+    return q(db, f"SELECT invoice_before_po, invoice_before_gr, paid_before_gr, rework FROM case_kpis WHERE case_id = '{case_id}'")[0]
 
 
 def test_kpi_flags_per_case(fixture_db):
@@ -49,6 +49,8 @@ def test_kpi_flags_per_case(fixture_db):
     assert flags(fixture_db, "4500000002_00010") == (False, True, False, False)
     assert flags(fixture_db, "4500000003_00010") == (True, False, False, True)
     assert flags(fixture_db, "4500000004_00010") == (False, False, True, False)
+    # cleared before goods receipt, but the clearing follows a cancelled invoice: a reversal, not a payment
+    assert flags(fixture_db, "4500000007_00010") == (False, False, False, False)
 
 
 def test_equal_timestamps_are_not_out_of_order(fixture_db):
@@ -79,7 +81,7 @@ def test_totals_and_summary(fixture_db):
 def test_variants_dfg_rework_throughput(fixture_db):
     con = duckdb.connect(str(fixture_db), read_only=True)
     v = mine.variants(con, CaseFilter(), top=10)
-    assert sum(r[1] for r in v.rows) == 6
+    assert sum(r[1] for r in v.rows) == len(CASES)
     dfg = mine.directly_follows(con, CaseFilter(), from_activity="Record Goods Receipt")
     pairs = {(r[0], r[1]): r[2] for r in dfg.rows}
     assert pairs[("Record Goods Receipt", "Record Goods Receipt")] == 1
@@ -96,9 +98,9 @@ def test_conformance_rules(fixture_db):
     res = mine.conformance(con, CaseFilter())
     by = {r[0]: r for r in res.rows}
     assert by["invoice_before_gr"][3] == ["4500000002_00010"]
-    assert by["clear_before_gr"][3] == ["4500000004_00010"]
+    assert by["paid_before_gr"][3] == ["4500000004_00010"]
     assert by["invoice_before_po"][3] == ["4500000003_00010"]
-    assert by["conforming (no rule violated)"][1] == 3
+    assert by["conforming (no rule violated)"][1] == 4
     assert "clear_before_invoice" not in by
 
 

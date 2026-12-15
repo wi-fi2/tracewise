@@ -23,7 +23,7 @@ PO, GR, IR, VI, CLEAR = (
     "Vendor creates invoice",
     "Clear Invoice",
 )
-CHANGE_PRICE, CHANGE_QTY = "Change Price", "Change Quantity"
+CHANGE_PRICE, CHANGE_QTY, CANCEL_IR = "Change Price", "Change Quantity", "Cancel Invoice Receipt"
 CAT_AFTER_GR = "3-way match, invoice after GR"
 CAT_BEFORE_GR = "3-way match, invoice before GR"
 
@@ -38,6 +38,7 @@ WITH m AS (
         min(ts) FILTER (WHERE activity = '{IR}')    AS ir_ts,
         min(ts) FILTER (WHERE activity = '{VI}')    AS vi_ts,
         min(ts) FILTER (WHERE activity = '{CLEAR}') AS clear_ts,
+        min(ts) FILTER (WHERE activity = '{CANCEL_IR}') AS cancel_ir_ts,
         arg_min(net_worth, event_idx) FILTER (WHERE activity = '{PO}') AS po_value,
         count(*) FILTER (WHERE activity = '{CHANGE_PRICE}') AS n_change_price,
         count(*) FILTER (WHERE activity = '{CHANGE_QTY}')   AS n_change_qty,
@@ -47,7 +48,8 @@ WITH m AS (
 SELECT c.case_id, c.vendor, c.company, c.item_category, c.spend_area, m.* EXCLUDE (case_id),
     coalesce(least(m.vi_ts, m.ir_ts) < m.po_ts, false) AS invoice_before_po,
     (c.item_category = '{CAT_AFTER_GR}' AND m.ir_ts IS NOT NULL AND (m.gr_ts IS NULL OR m.ir_ts < m.gr_ts)) AS invoice_before_gr,
-    (c.item_category LIKE '3-way%' AND m.clear_ts IS NOT NULL AND (m.gr_ts IS NULL OR m.clear_ts < m.gr_ts)) AS clear_before_gr,
+    coalesce(c.item_category LIKE '3-way%' AND m.ir_ts < m.clear_ts AND (m.cancel_ir_ts IS NULL OR m.cancel_ir_ts > m.clear_ts)
+        AND (m.gr_ts IS NULL OR m.clear_ts < m.gr_ts), false) AS paid_before_gr,
     (m.n_change_price + m.n_change_qty) > 0 AS rework,
     CASE WHEN m.clear_ts >= m.ir_ts THEN date_diff('second', m.ir_ts, m.clear_ts) / 86400.0 END AS invoice_to_clear_days,
     date_diff('second', m.start_ts, m.end_ts) / 86400.0 AS throughput_days
@@ -57,7 +59,7 @@ FROM cases c JOIN m USING (case_id)
 FLAGS = {
     "invoice_before_po": "An invoice (vendor invoice date or recorded invoice receipt) is earlier than the PO item's creation",
     "invoice_before_gr": f"'{CAT_AFTER_GR}' item whose invoice receipt was recorded before any goods receipt",
-    "clear_before_gr": "3-way-match item whose invoice was cleared (paid) before any goods receipt",
+    "paid_before_gr": "3-way-match item whose recorded, uncancelled invoice was cleared (paid) before any goods receipt",
     "rework": "PO item whose price or quantity was changed after creation",
 }
 
@@ -65,7 +67,7 @@ FLAGS = {
 RULES = {
     "invoice_before_po": "no invoice before the purchase order item exists (all categories)",
     "invoice_before_gr": "invoice receipt only after goods receipt (3-way match, invoice after GR)",
-    "clear_before_gr": "payment only after goods receipt (both 3-way-match categories)",
+    "paid_before_gr": "payment of a recorded, uncancelled invoice only after goods receipt (both 3-way-match categories)",
     "clear_before_invoice": "payment only after an invoice receipt is recorded (all but consignment)",
     "invoice_on_consignment": "no invoice receipt on consignment items (invoiced outside the PO)",
 }
@@ -215,7 +217,7 @@ v AS (
     SELECT case_id, unnest([
         CASE WHEN invoice_before_po THEN 'invoice_before_po' END,
         CASE WHEN invoice_before_gr THEN 'invoice_before_gr' END,
-        CASE WHEN clear_before_gr THEN 'clear_before_gr' END,
+        CASE WHEN paid_before_gr THEN 'paid_before_gr' END,
         CASE WHEN item_category <> 'Consignment' AND clear_ts IS NOT NULL AND (ir_ts IS NULL OR clear_ts < ir_ts)
              THEN 'clear_before_invoice' END,
         CASE WHEN item_category = 'Consignment' AND ir_ts IS NOT NULL THEN 'invoice_on_consignment' END

@@ -21,6 +21,11 @@ def default_db() -> Path:
 
 def connect(path: Path | str | None, read_only: bool = False) -> duckdb.DuckDBPyConnection:
     con = duckdb.connect(":memory:" if path is None else str(path), read_only=read_only)
-    con.execute(f"SET memory_limit = '{MEMORY_LIMIT}'")
-    con.execute(f"SET threads = {THREADS}")
+    try:
+        con.execute(f"SET memory_limit = '{MEMORY_LIMIT}'")
+        con.execute(f"SET threads = {THREADS}")
+    except duckdb.InvalidInputException:
+        # DuckDB shares one database instance per file within a process; an earlier read-only tool
+        # connection (tools.open_readonly) has already applied these settings and locked them.
+        pass
     return con

@@ -18,7 +18,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime
 
-from .mine import CAT_AFTER_GR, CAT_BEFORE_GR, CHANGE_PRICE, CHANGE_QTY, CLEAR, GR, IR, PO, VI
+from .mine import CANCEL_IR, CAT_AFTER_GR, CAT_BEFORE_GR, CHANGE_PRICE, CHANGE_QTY, CLEAR, GR, IR, PO, VI
 
 ORDER = "(order events within a case by timestamp, then by event_idx)"
 
@@ -168,13 +168,17 @@ def g_repeated_gr(traces: Traces, p: dict) -> Gold | None:
     return Gold(str(len(ids)), "int", support=ids) if ids else None
 
 
-def g_clear_before_gr(traces: Traces, p: dict) -> Gold | None:
+def g_paid_before_gr(traces: Traces, p: dict) -> Gold | None:
+    """Paid before goods received: a recorded invoice cleared before any goods receipt, with no invoice cancellation
+    at or before the clearing (which would make the clearing a reversal, not a payment)."""
     ids = []
     for c, evs in traces.items():
         if evs[0].item_category not in (CAT_AFTER_GR, CAT_BEFORE_GR):
             continue
-        clear, gr = _first(evs, CLEAR), _first(evs, GR)
-        if clear is not None and (gr is None or clear < gr):
+        clear, gr, ir, cancel = _first(evs, CLEAR), _first(evs, GR), _first(evs, IR), _first(evs, CANCEL_IR)
+        if clear is None or ir is None or not ir < clear or (cancel is not None and cancel <= clear):
+            continue
+        if gr is None or clear < gr:
             ids.append(c)
     return Gold(str(len(ids)), "int", support=sorted(ids)) if ids else None
 
@@ -229,9 +233,11 @@ TEMPLATES = [
              f"a case's full sequence of activities {ORDER}?", g_top_variant_count),
     Template("repeated_goods_receipt", "test", "For vendor {vendor}, how many cases have more than one 'Record Goods Receipt' event?",
              g_repeated_gr),
-    Template("clear_before_gr", "test", "For vendor {vendor}, how many cases with item category '3-way match, invoice before GR' or "
-             "'3-way match, invoice after GR' have their first 'Clear Invoice' event strictly earlier than their first 'Record Goods "
-             "Receipt' event, or a 'Clear Invoice' event and no 'Record Goods Receipt' at all?", g_clear_before_gr),
+    Template("paid_before_gr", "test", "For vendor {vendor}, how many cases with item category '3-way match, invoice before GR' or "
+             "'3-way match, invoice after GR' were paid before goods were received? Count a case when its first 'Clear Invoice' event "
+             "is strictly earlier than its first 'Record Goods Receipt' event (or it has no 'Record Goods Receipt'), its first "
+             "'Record Invoice Receipt' is strictly earlier than that first 'Clear Invoice', and it has no 'Cancel Invoice Receipt' "
+             "event at or before that first 'Clear Invoice'.", g_paid_before_gr),
 ]
 TEMPLATE_BY_ID = {t.id: t for t in TEMPLATES}
 

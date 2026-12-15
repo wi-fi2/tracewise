@@ -32,9 +32,10 @@ Key activities: 'Create Purchase Order Item', 'Vendor creates invoice', 'Record 
 
 KPI_VIEW_DOC = """\
 - case_kpis: one row per case with case_id, vendor, company, item_category, spend_area, po_ts, gr_ts, ir_ts, vi_ts, clear_ts
-  (first timestamp of PO creation, goods receipt, invoice receipt, vendor invoice, clear invoice), po_value (net_worth on the
+  (first timestamp of PO creation, goods receipt, invoice receipt, vendor invoice, clear invoice), cancel_ir_ts,
+  po_value (net_worth on the
   first 'Create Purchase Order Item' event), n_change_price, n_change_qty, start_ts, end_ts, n_events, and flags
-  invoice_before_po, invoice_before_gr, clear_before_gr, rework, invoice_to_clear_days, throughput_days."""
+  invoice_before_po, invoice_before_gr, paid_before_gr, rework, invoice_to_clear_days, throughput_days."""
 
 
 class SQLError(ValueError):
@@ -61,8 +62,13 @@ def check_sql(query: str) -> str:
 def open_readonly(db_path) -> duckdb.DuckDBPyConnection:
     """Read-only connection that also cannot touch the file system or change its own settings."""
     con = connect(db_path, read_only=True)
-    con.execute("SET enable_external_access = false")
-    con.execute("SET lock_configuration = true")
+    try:
+        con.execute("SET enable_external_access = false")
+        con.execute("SET lock_configuration = true")
+    except duckdb.InvalidInputException:
+        pass  # this process already opened the file through here: the shared instance is locked
+    if con.execute("SELECT current_setting('enable_external_access')").fetchone()[0]:
+        raise RuntimeError(f"{db_path} is already open in this process with file access enabled")
     return con
 
 

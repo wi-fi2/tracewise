@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 import duckdb
 import pytest
 
@@ -6,15 +9,18 @@ from tracewise.evaluate import answer_correct, bootstrap, paired_bootstrap, scop
 from tracewise.mine import CaseFilter
 from tracewise.questions import (
     build_questions,
-    g_clear_before_gr,
     g_ibp_count,
     g_ibp_value,
     g_longest_throughput,
     g_median_itc,
+    g_paid_before_gr,
     g_repeated_gr,
     g_top_variant_count,
     scope_events,
 )
+
+ROOT = Path(__file__).resolve().parents[1]
+FULL_DB, QUESTIONS = ROOT / "data" / "full" / "tracewise.duckdb", ROOT / "results" / "eval" / "questions.jsonl"
 
 
 @pytest.fixture(scope="module")
@@ -28,33 +34,40 @@ def vendors(con):
     return [r[0] for r in rows.fetchall()]
 
 
-def test_gold_python_agrees_with_tool_sql_on_real_vendors(con, vendors):
+def crosscheck(con, v):
     """Gold answers (plain Python) and the agent's tools (SQL) are separate implementations; they must agree."""
-    checked = 0
-    for v in vendors:
-        traces = scope_events(con, vendor=v)
-        f = CaseFilter(vendor=v)
-        summ = {r[0]: r for r in kpi.summary(con, f).rows}
-        for gold_fn, flag in ((g_ibp_count, "invoice_before_po"), (g_clear_before_gr, "clear_before_gr")):
-            g = gold_fn(traces, {})
-            assert (int(g.answer) if g else 0) == summ[flag][1], (v, flag)
-            if g:
-                ids = kpi.flagged_cases(con, f, flag, limit=200).case_ids
-                assert sorted(ids) == g.support
-        if g := g_ibp_value(traces, {}):
-            assert float(g.answer) == pytest.approx(summ["invoice_before_po"][3])
-        if g := g_median_itc(traces, {}):
-            assert float(g.answer) == pytest.approx(summ["invoice_to_clear_days (median)"][3], abs=0.006)
-        g = g_top_variant_count(traces, {})
+    traces = scope_events(con, vendor=v)
+    f = CaseFilter(vendor=v)
+    summ = {r[0]: r for r in kpi.summary(con, f).rows}
+    for gold_fn, flag in ((g_ibp_count, "invoice_before_po"), (g_paid_before_gr, "paid_before_gr")):
+        g = gold_fn(traces, {})
+        assert (int(g.answer) if g else 0) == summ[flag][1], (v, flag)
         if g:
-            assert int(g.answer) == mine.variants(con, f, top=1).rows[0][1]
-        g = g_longest_throughput(traces, {})
-        assert mine.throughput(con, f).rows[0][5] in g.accept
-        g = g_repeated_gr(traces, {})
-        rw = {r[0]: r[1] for r in mine.rework(con, f, top=50).rows}
-        assert (int(g.answer) if g else 0) == rw.get("Record Goods Receipt", 0)
-        checked += 1
-    assert checked >= 20
+            assert sorted(kpi.flagged_cases(con, f, flag, limit=200).case_ids) == g.support
+    if g := g_ibp_value(traces, {}):
+        assert float(g.answer) == pytest.approx(summ["invoice_before_po"][3])
+    if g := g_median_itc(traces, {}):
+        assert float(g.answer) == pytest.approx(summ["invoice_to_clear_days (median)"][3], abs=0.006)
+    if g := g_top_variant_count(traces, {}):
+        assert int(g.answer) == mine.variants(con, f, top=1).rows[0][1]
+    assert mine.throughput(con, f).rows[0][5] in g_longest_throughput(traces, {}).accept
+    g = g_repeated_gr(traces, {})
+    rw = {r[0]: r[1] for r in mine.rework(con, f, top=50).rows}
+    assert (int(g.answer) if g else 0) == rw.get("Record Goods Receipt", 0)
+
+
+def test_gold_python_agrees_with_tool_sql_on_sample_vendors(con, vendors):
+    assert len(vendors) >= 20
+    for v in vendors:
+        crosscheck(con, v)
+
+
+@pytest.mark.skipif(not FULL_DB.exists() or not QUESTIONS.exists(), reason="needs the full log (tracewise load)")
+def test_gold_python_agrees_with_tool_sql_on_every_evaluation_vendor():
+    con = duckdb.connect(str(FULL_DB), read_only=True)
+    vendors = sorted({json.loads(line)["scope"].get("vendor") for line in QUESTIONS.read_text().splitlines()} - {None})
+    for v in vendors:
+        crosscheck(con, v)
 
 
 def test_build_questions_is_deterministic_and_scoped(con):

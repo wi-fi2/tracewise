@@ -58,7 +58,7 @@ def exception_queue(con, limit: int = 500):
     flags = list(FLAGS)
     sql = f"""
 SELECT case_id, vendor, item_category, po_value,
-       list_filter([{', '.join(f"CASE WHEN {x} THEN '{x}' END" for x in flags)}], x -> x IS NOT NULL) AS flags,
+       [f FOR f IN [{', '.join(f"CASE WHEN {x} THEN '{x}' END" for x in flags)}] IF f IS NOT NULL] AS flags,
        round(invoice_to_clear_days, 2) AS invoice_to_clear_days
 FROM case_kpis WHERE {' OR '.join(flags)}
 ORDER BY po_value DESC NULLS LAST, case_id LIMIT {int(limit)}"""
@@ -81,7 +81,7 @@ def totals(con) -> dict:
     out["all_cases"] = {"n_cases": n_all, "po_value_eur": v_all}
     scope = {
         "invoice_before_gr": "item_category = '3-way match, invoice after GR'",
-        "clear_before_gr": "item_category LIKE '3-way%'",
+        "paid_before_gr": "item_category LIKE '3-way%'",
     }
     for flag, cond in scope.items():
         out[flag]["n_cases_in_scope"] = con.execute(f"SELECT count(*) FROM case_kpis WHERE {cond}").fetchone()[0]
