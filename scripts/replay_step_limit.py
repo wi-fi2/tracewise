@@ -8,7 +8,8 @@ recorded "no final answer within the step limit" outputs that could have affecte
 Tool results are recomputed on the full log (data/full). Some agent queries have no total order
 (e.g. no ORDER BY), so DuckDB's multi-threaded row order can differ from the run; each tool call is
 re-executed until the next model request is found in the cache, which reproduces the exact transcript.
-Tool results come from the current code: the mining tools have since gained an
+Tool descriptions are pinned to their as-run text (AS_RUN_DESCRIPTIONS). Tool results come from the
+current code: the mining tools have since gained an
 `example_case_ids_shown` column, so a transcript that called one of them would not reproduce (the
 script then stops with an error). The 10 recorded failures used only `sql` and `case_events`.
 For a SQL call that returned case IDs, the first candidate puts the rows in the order the run recorded
@@ -32,6 +33,11 @@ from tracewise.llm import DEFAULT_MODEL, LLM, request_key
 from tracewise.tools import KPI_VIEW_DOC, MAX_ROWS, SCHEMA_DOC, TOOLSETS, FinalAnswer, check_sql, open_readonly, result_for_llm
 
 MAX_STEPS, TRIES = 10, 300
+# Tool descriptions as they were during the run. They are part of every request, so of its cache key.
+AS_RUN_DESCRIPTIONS = {
+    "variants": "Most frequent variants (full ordered activity sequences) with case counts and example case IDs."
+                " Filter fields: vendor, company, item_category, spend_area, case_ids.",
+}
 STEP_LIMIT = "no final answer within the step limit"
 
 
@@ -59,6 +65,8 @@ def recorded_order(con, query: str, case_ids: list[str]) -> dict | None:
 def replay(llm: LLM, con, question: str, arm: str, evidence: list[dict]) -> dict:
     tools = {t.name: t for t in TOOLSETS[arm]}
     specs = [t.spec() for t in tools.values()]
+    for spec in specs:
+        spec["function"]["description"] = AS_RUN_DESCRIPTIONS.get(spec["function"]["name"], spec["function"]["description"])
     schema = SCHEMA_DOC + ("\n" + KPI_VIEW_DOC if arm == "pm" else "")
     msgs = [{"role": "system", "content": SYSTEM.format(schema=schema)}, {"role": "user", "content": question}]
     for step in range(1, MAX_STEPS + 1):
