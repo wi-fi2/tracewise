@@ -1,5 +1,7 @@
 # tracewise
 
+**Live site:** https://wi-fi2.github.io/tracewise/
+
 **A process-mining agent over a real purchase-to-pay event log, and a measured test of whether
 process-mining tools make it better.** tracewise loads the BPI Challenge 2019 log (251,734 purchase
 order items, 1,595,923 events) into DuckDB, mines variants, directly-follows graphs, throughput,
@@ -296,6 +298,10 @@ discordant questions (for the headline and for answer correctness alone).
 pip install -e ".[dev,demo]"
 pytest -q && ruff check .
 ```
+
+The project page in `site/` (Vite, no framework) is built from committed files only: `results/**`, plus
+`results/site/`, which `python scripts/export_site.py` writes from the committed sample and evaluation
+outputs. `cd site && npm ci && npm run build`.
 
 The tests use a hand-written XES fixture and the committed sample; one more test runs on the full
 log when `data/full` exists. CI runs without any API key.
