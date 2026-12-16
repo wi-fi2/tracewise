@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tracewise: an audit of a purchase-to-pay ledger</title>
+<meta name="description" content="{{invoice_before_po_n}} invoices dated before their purchase order, found in {{events}} real P2P events with cited SQL, and a measured test of whether process-mining tools help an LLM agent. They did not.">
+<meta name="theme-color" content="#F4F1EA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="tracewise: {{invoice_before_po_n}} invoices dated before their purchase order">
+<meta property="og:description" content="A process-mining agent over the BPI Challenge 2019 log, with an evaluation that says the process-mining tools did not help.">
+<meta property="og:url" content="https://wi-fi2.github.io/tracewise/">
+<meta property="og:image" content="https://wi-fi2.github.io/tracewise/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/tracewise/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://wi-fi2.github.io/tracewise/">
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="masthead">
+  <span class="wordmark">tracewise</span>
+  <span class="filing">Case file: BPI Challenge 2019, purchase to pay</span>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-h">
+  <div class="margin">
+    <p class="note">Source ledger: {{cases}} purchase order items, {{events}} events, a large multinational, POs created in 2018.</p>
+  </div>
+  <div class="body">
+    <h1 id="hero-h">[[invoice_before_po_n]] invoices are dated before the purchase order they bill.</h1>
+    <p class="lede">In a real purchase-to-pay ledger of [[events]] events, those items carry <mark class="hl">[[invoice_before_po_eur]] of PO item value</mark>. tracewise finds them in SQL, cites the case behind every answer, and tests whether an LLM agent answers better with process-mining tools. It does not.</p>
+    <figure class="exhibit-wrap">
+      {{chart:hero}}
+      <figcaption>Exhibit A, from the hand audit: [[audit_ibp]] sampled after-the-fact POs were genuine.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section aria-labelledby="problem-h">
+  <div class="margin">
+    <p class="note">Three-way match: an order, a goods receipt and an invoice must agree before money leaves.</p>
+  </div>
+  <div class="body">
+    <h2 id="problem-h">The problem: exceptions live in the order of events</h2>
+    <p>Purchase to pay is supposed to run in one order: someone raises a purchase order, the goods arrive, the vendor invoices, the invoice is cleared. Most controls are about that order. An invoice dated before its PO means the order was raised after the fact to cover a purchase already made. A payment before the goods arrive means money left for something not yet received.</p>
+    <p>Neither shows up in a total. Each case's events have to be sorted and compared, one ledger line against another, across {{cases}} items. Then the finding has to point at the cases, or nobody can check it.</p>
+    <p>That is the job a process-mining platform sells. tracewise does a small, open version of it on a public log and then asks a narrower question: does an LLM agent do this better when you hand it process-mining tools, or when you hand it SQL?</p>
+  </div>
+</section>
+
+<section aria-labelledby="how-h">
+  <div class="margin">
+    <p class="note">The whole log, not a subset. Load measured at [[load_s]] s and a [[peak_mb]] MB peak on a shared M1.</p>
+  </div>
+  <div class="body">
+    <h2 id="how-h">How it works</h2>
+    <ol class="chain">
+      <li><strong>XES</strong><span>The [[xes_mb]] MB event log, streamed one trace at a time, its MD5 and SHA-256 checked.</span></li>
+      <li><strong>DuckDB</strong><span>A <code>cases</code> table, an <code>events</code> table and one <code>case_kpis</code> view that holds every exception flag.</span></li>
+      <li><strong>Tools</strong><span>Read-only: variants, directly-follows, throughput, rework, conformance, flagged cases, raw SQL. Each returns the SQL it ran and the case IDs it found.</span></li>
+      <li><strong>LangGraph agent</strong><span>Model and tools in a loop until it calls <code>final_answer</code>: an answer, cited case IDs, and the evidence the graph recorded.</span></li>
+    </ol>
+    <p>A flag is one line of SQL in the view. This is the after-the-fact PO:</p>
+    <pre class="sql"><code>{{sql_ibp}}</code></pre>
+    <p class="small">Timestamps have minute precision and <code>'Vendor creates invoice'</code> carries a date, so it always sits at 23:59 local time. An invoice dated the same day as its PO is never flagged.</p>
+  </div>
+</section>
+
+<section id="try" class="try" aria-labelledby="try-h">
+  <div class="body wide">
+    <h2 id="try-h">Try it: the exception queue, and every recorded answer</h2>
+    <p class="intro">Two views over committed files. The queue uses the sample of the log that ships in the repository ([[sample_cases]] items, [[sample_share]]% of the log). The replay shows what each arm of the evaluation actually answered; nothing runs live.</p>
+    <div id="app" class="app" data-queue="/tracewise/data/queue.json" data-questions="/tracewise/data/questions.json">
+      <noscript><p class="empty">The queue and the replay need JavaScript. The same data is in <a href="https://github.com/{{repo}}/tree/{{sha}}/results/site">results/site</a>.</p></noscript>
+      <p class="loading" aria-hidden="true">Loading the case files…</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="res-h">
+  <div class="margin">
+    <p class="note">Value is the PO item's net worth at creation, summed over flagged items. It is not an amount paid.</p>
+  </div>
+  <div class="body">
+    <h2 id="res-h">Results</h2>
+    <h3>Exceptions in the full log</h3>
+    <div class="table-scroll">
+    <table>
+      <caption>Every case in the log, measured by <code>tracewise value</code>.</caption>
+      <thead><tr><th scope="col">Exception</th><th scope="col" class="num">Cases</th><th scope="col" class="num">Flagged PO item value</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Invoice dated before the PO item</th><td class="num">[[invoice_before_po_n]]</td><td class="num">[[invoice_before_po_eur]]</td></tr>
+        <tr><th scope="row">Paid before goods received</th><td class="num">[[paid_before_gr_n]]</td><td class="num">[[paid_before_gr_eur]]</td></tr>
+        <tr><th scope="row">Invoice receipt before goods receipt, where the category forbids it</th><td class="num">[[invoice_before_gr_n]] of [[invoice_before_gr_scope]]</td><td class="num">[[invoice_before_gr_eur]]</td></tr>
+        <tr><th scope="row">Price or quantity changed after the PO</th><td class="num">[[rework_n]]</td><td class="num">[[rework_eur]]</td></tr>
+        <tr class="total"><th scope="row">Any of the above</th><td class="num">[[any_flag_n]]</td><td class="num">[[any_flag_eur]]</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="small">Invoice to clear: median [[i2c_median]] days, 90th percentile [[i2c_p90]] days, over [[i2c_n]] cases.</p>
+
+    <h3>Does the agent need process-mining tools?</h3>
+    <p>Three arms, one model (<code>gemini-3.1-flash-lite</code>, temperature 0), the same [[n_q]] held-out questions from [[n_templates]] templates with answers computed by code. A question counts when the answer is right <em>and</em> every cited case ID supports it.</p>
+    <figure class="chart-wrap">
+      {{chart:eval}}
+      <figcaption>Correct with gold-matching citations. Whiskers are 95% bootstrap intervals over questions.</figcaption>
+      <details class="datatable"><summary>Show the chart as a table</summary>{{chart:evaltable}}</details>
+    </figure>
+    <p>Text-to-SQL scored [[sql_pct]], the process-mining-tool agent [[pm_pct]], flat CSV [[flat_pct]]. The gap between the two agents is [[pmsql_diff]] (95% CI [[pmsql_ci]]), from <mark class="hl">[[pmsql_disc]] questions only one of them got right, exact McNemar p = [[pmsql_p]]</mark>. On answer correctness alone it is [[pmsql_disc_ans]], p = [[pmsql_p_ans]]. That is not enough to call the tools worse, and nowhere near enough to call them better.</p>
+    <details class="datatable"><summary>Show the per-template scores</summary><div class="table-scroll">{{chart:templates}}</div></details>
+  </div>
+</section>
+
+<section aria-labelledby="lim-h">
+  <div class="margin">
+    <p class="note">Each of these is in the README's own account of what did not go to plan.</p>
+  </div>
+  <div class="body">
+    <h2 id="lim-h">Honest limits</h2>
+    <dl class="limits">
+      <dt>The tools did not help.</dt>
+      <dd>The agent that had them called a process-mining tool on only [[pm_tool_qs]] questions ([[pm_tool_calls]] calls); otherwise it wrote SQL like the other arm, with a longer prompt. It ran out of its [[max_steps]] steps on [[pm_noans]] questions (text-to-SQL: [[sql_noans]]). On [[pm_variant_miscite]] variant questions it cited more case IDs than the tool had shown it, and invented the rest. The <code>variants</code> tool now says how many IDs it left out; the results are as run, not rescored.</dd>
+      <dt>The flagged amount is not money lost.</dt>
+      <dd>It is PO item value at creation. For "paid before goods received", [[paid_before_gr_eur]] is the PO value of the [[paid_before_gr_n]] items, not what was paid. [[pbg_block_release]] of the [[paid_before_gr_n]] had a payment block released by hand before clearing.</dd>
+      <dt>Timestamps tie.</dt>
+      <dd>[[tied_cases]] cases have events with equal timestamps. Events are ordered by timestamp, then position in the file (the file has [[inversions]] inversions), and comparisons are strict, so tied milestones are never "before" each other. [[ibp_pre2017]] after-the-fact POs carry invoice dates before 2017, most likely wrong or reused dates.</dd>
+      <dt>The flags were checked by hand, and one failed.</dt>
+      <dd>The first "invoice cleared before goods receipt" rule flagged [[first_def_n]] cases, and only [[audit_first_def]] read by hand were payments for undelivered goods. It was replaced by "paid before goods received", which held up on [[audit_pbg]] of a fresh sample. A sample of {{audit_n}} is a sanity check, not a precision estimate.</dd>
+      <dt>Questions were dropped by quota.</dt>
+      <dd>The free-tier daily quota ran out with [[not_run_n]] questions (<code>{{not_run_ids}}</code>) left in the PM arm, so they are left out of every arm. On them flat CSV scored [[not_run_flat]] and text-to-SQL [[not_run_sql]].</dd>
+      <dt>One small model, small scopes.</dt>
+      <dd>Every question is about one vendor or one case, so the flat-CSV arm always had the complete data. A stronger model may use the tools better, or need them less. Log-wide questions were not tested.</dd>
+    </dl>
+  </div>
+</section>
+
+<section aria-labelledby="links-h">
+  <div class="body">
+    <h2 id="links-h">Links</h2>
+    <ul class="links">
+      <li><a href="https://github.com/{{repo}}">Source code and README</a></li>
+      <li><a href="https://github.com/{{repo}}/tree/{{sha}}/results">Results, every recorded model response included</a></li>
+      <li><a href="https://github.com/{{repo}}/blob/{{sha}}/docs/audit.md">The hand audit of the flags</a></li>
+      <li><a href="https://github.com/{{repo}}/blob/{{sha}}/docs/value-case.md">The value case and its assumptions</a></li>
+      <li><a href="https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1">BPI Challenge 2019 event log</a></li>
+    </ul>
+    <p class="small">Data: BPI Challenge 2019, van Dongen, B.F. (2019), 4TU.ResearchData, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The queue above shows a subset of it (whole purchase orders whose document MD5 starts with 00, 01 or 02), converted to JSON; see <a href="https://github.com/{{repo}}/blob/{{sha}}/data/sample/NOTICE">the NOTICE</a>. Code MIT.</p>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <p>Vaibhav Arya · <a href="https://github.com/wi-fi2">GitHub ↗</a> · <a href="https://github.com/{{repo}}/tree/{{sha}}/site">Source for this page</a> · Numbers from <a href="https://github.com/{{repo}}/tree/{{sha}}/results">results/ @ {{sha7}}</a></p>
+</footer>
+</body>
+</html>
